@@ -1,0 +1,37 @@
+import NeuraleseVerify
+
+#print axioms Neuralese.SSPJ.sspj_iterate_principal
+#print axioms Neuralese.SSPJ.pythagoras
+#print axioms Neuralese.AxiomShark.sspj_all_n_hops_invariance
+#print axioms Neuralese.Holo.shift4_unbind_roundtrip
+#print axioms Neuralese.Holo.unbind_exact_abstract
+#print axioms Neuralese.Holo.rot_norm
+#print axioms Neuralese.Topos.omega_card
+#print axioms Neuralese.Topos.heyting_adjunction_729
+#print axioms Neuralese.Topos.glivenko_double_negation
+#print axioms Neuralese.Topos.heyting_adjunction_general
+#print axioms Neuralese.Sheaf.cochain_complex
+#print axioms Neuralese.Sheaf.exact_coexact_orthogonal
+#print axioms Neuralese.Sheaf.frustrated_holonomy_kills_H0
+#print axioms Neuralese.YangMills.mul_assoc
+#print axioms Neuralese.YangMills.plaquette_gauge_invariant
+#print axioms Neuralese.YangMills.rot3_orthogonal
+#print axioms Neuralese.YangMills.rg_decimation_conserves_charge
+#print axioms Neuralese.QuantumFisher.bell_chsh_violates_classical_bound
+#print axioms Neuralese.QuantumFisher.dephase_preserves_zz
+#print axioms Neuralese.QuantumFisher.dephased_chsh_within_classical_bound
+#print axioms Neuralese.AdSCFT.boost_preserves_Q
+#print axioms Neuralese.AdSCFT.givens_reconstructs
+#print axioms Neuralese.Koopman.edmd_exact_linearization
+#print axioms Neuralese.Koopman.koopman_linearity_add
+#print axioms Neuralese.Koopman.nash_population_mass_conserved
+#print axioms Neuralese.JKO.jko_step_dissipates
+#print axioms Neuralese.JKO.jko_trajectory_energy_nonincreasing
+#print axioms Neuralese.JEPA.cauchy_schwarz_2
+#print axioms Neuralese.JEPA.canonical_corr_sq_le_one
+#print axioms Neuralese.JEPA.collapsed_spectrum_zero
+#print axioms Neuralese.SDK.specV01_mac_valid
+#print axioms Neuralese.SDK.specV01_tamper_rejected
+#print axioms Neuralese.PocketLab.x25519_rfc7748_vector1
+#print axioms Neuralese.PocketLab.x25519_rfc7748_dh
+#print axioms Neuralese.PocketLab.x25519_low_order_zero

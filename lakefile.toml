@@ -1,0 +1,11 @@
+name = "neuralese-lean-verify"
+version = "0.1.0"
+defaultTargets = ["neuralese-verify"]
+
+[[lean_lib]]
+name = "NeuraleseVerify"
+
+[[lean_exe]]
+name = "neuralese-verify"
+root = "Main"
+moreLinkArgs = ["-Wl,--dynamic-linker=/data/user/0/ai.antigem/files/usr/glibc/lib/ld-linux-aarch64.so.1"]
