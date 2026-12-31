@@ -189,3 +189,98 @@ theorem sspjn_kills_tail {n r : Nat} (h xi : Vn n) :
   funext i; by_cases hi : i.val < r <;> simp [Qn, sspjn, hi] <;> grind
 
 end Neuralese.SSPJ
+
+namespace Neuralese.SSPJ
+
+def dotN {n : Nat} (u v : Vn n) : Rat :=
+  (List.finRange n).foldl (fun acc i => acc + u i * v i) 0
+
+theorem foldl_congr_rat {α : Type} (l : List α) (f g : Rat → α → Rat)
+    (hfg : ∀ acc a, f acc a = g acc a) (init : Rat) :
+    l.foldl f init = l.foldl g init := by
+  induction l generalizing init with
+  | nil => rfl
+  | cons a as ih =>
+    simp only [List.foldl]
+    rw [hfg init a]
+    exact ih (g init a)
+
+theorem dotN_congr {n : Nat} (u1 v1 u2 v2 : Vn n)
+    (h : ∀ i, u1 i * v1 i = u2 i * v2 i) : dotN u1 v1 = dotN u2 v2 := by
+  apply foldl_congr_rat _ _ _ _ 0
+  intro acc i
+  rw [h i]
+
+theorem foldl_zero_rat {α : Type} (l : List α) (init : Rat) :
+    l.foldl (fun acc (_ : α) => acc + (0 : Rat)) init = init := by
+  induction l generalizing init with
+  | nil => rfl
+  | cons a as ih => simp only [List.foldl]; exact ih (init + 0) |>.trans (by grind)
+
+theorem dotN_PQ_orthogonal {n r : Nat} (h : Vn n) :
+    dotN (Pn r h) (Qn r h) = 0 := by
+  unfold dotN
+  have hz : (List.finRange n).foldl
+      (fun acc i => acc + Pn r h i * Qn r h i) 0 =
+      (List.finRange n).foldl (fun acc (_ : Fin n) => acc + (0 : Rat)) 0 := by
+    apply foldl_congr_rat _ _ _ _ 0
+    intro acc i
+    by_cases hi : i.val < r <;> simp [Pn, Qn, hi]
+  rw [hz, foldl_zero_rat]
+
+theorem dotN_self_eq_sq {n : Nat} (h : Vn n) :
+    dotN h h = (List.finRange n).foldl (fun acc i => acc + h i ^ 2) 0 := by
+  unfold dotN
+  apply foldl_congr_rat _ _ _ _ 0
+  intro acc i
+  grind
+
+theorem foldl_add_split {α : Type} (l : List α) (a b : α → Rat) (ia ib : Rat) :
+    l.foldl (fun acc x => acc + (a x + b x)) (ia + ib) =
+      l.foldl (fun acc x => acc + a x) ia +
+      l.foldl (fun acc x => acc + b x) ib := by
+  induction l generalizing ia ib with
+  | nil => grind
+  | cons x xs ih =>
+    simp only [List.foldl]
+    have hsum : ia + ib + (a x + b x) = (ia + a x) + (ib + b x) := by grind
+    rw [hsum, ih]
+
+theorem dotN_pythagoras {n r : Nat} (h : Vn n) :
+    dotN h h = dotN (Pn r h) (Pn r h) + dotN (Qn r h) (Qn r h) := by
+  rw [dotN_self_eq_sq h, dotN_self_eq_sq (Pn r h), dotN_self_eq_sq (Qn r h)]
+  have hterm : ∀ i : Fin n, h i ^ 2 = Pn r h i ^ 2 + Qn r h i ^ 2 := by
+    intro i
+    by_cases hi : i.val < r <;> simp [Pn, Qn, hi] <;> grind
+  have e : (List.finRange n).foldl (fun acc i => acc + h i ^ 2) 0 =
+      (List.finRange n).foldl (fun acc i => acc + (Pn r h i ^ 2 + Qn r h i ^ 2)) 0 := by
+    apply foldl_congr_rat _ _ _ _ 0
+    intro acc i
+    rw [hterm i]
+  rw [e]
+  have hsplit := foldl_add_split (List.finRange n)
+    (fun i => Pn r h i ^ 2) (fun i => Qn r h i ^ 2) 0 0
+  rw [show (0 : Rat) + 0 = 0 by grind] at hsplit
+  exact hsplit
+
+theorem dotN_projection_contraction {n r : Nat} (h : Vn n) :
+    dotN (Pn r h) (Pn r h) ≤ dotN h h := by
+  have hp := dotN_pythagoras (r := r) h
+  have hq : 0 ≤ dotN (Qn r h) (Qn r h) := by
+    rw [dotN_self_eq_sq]
+    have hnonneg : ∀ i : Fin n, 0 ≤ Qn r h i ^ 2 := fun i => rat_sq_nonneg _
+    -- sum of nonnegative squares is nonnegative
+    have hsum : ∀ (l : List (Fin n)) (init : Rat), 0 ≤ init →
+        (l.foldl (fun acc i => acc + Qn r h i ^ 2) init) ≥ 0 := by
+      intro l
+      induction l with
+      | nil => intro init hi; simpa using hi
+      | cons x xs ih =>
+        intro init hi
+        simp only [List.foldl]
+        apply ih
+        exact Rat.add_nonneg (a := init) (b := Qn r h x ^ 2) hi (hnonneg x)
+    exact hsum (List.finRange n) 0 (by grind)
+  grind
+
+end Neuralese.SSPJ

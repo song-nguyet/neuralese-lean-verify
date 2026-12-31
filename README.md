@@ -4,11 +4,11 @@ Bộ mô hình hóa toán học bằng **Lean 4** cho lõi đại số của cá
 Neuralese `@song-nguyet`. Bản kiểm toán 2026-12-31 chạy trên Lean
 **4.39.0-pre** stage1 build từ source (`~/projects/lean4/build/release/stage1`).
 
-- **165 định lý model** trong 14 module repo (+ 10 lemma `Basic`, tổng 161 theorem), **0 `sorry`**,
+- **173 định lý model** trong 14 module repo (+ 10 lemma `Basic`, tổng 161 theorem), **0 `sorry`**,
   **0 axiom tự thêm**, **0 axiom `decide +native`**.
 - Mọi kiểm tra số học dùng `decide +kernel` (kernel-checked, không tin compiler).
 - `AuditMain.lean` đọc dữ liệu private của từng module và kiểm tra **toàn bộ**
-  phụ thuộc axiom bắc cầu của 165 khai báo model: chỉ có `propext`,
+  phụ thuộc axiom bắc cầu của 173 khai báo model: chỉ có `propext`,
   `Classical.choice`, `Quot.sound`.
 
 ## Chạy kiểm toán
@@ -37,7 +37,7 @@ Tóm tắt:
 
 | Repository | Module | Định lý | Kết quả mô hình Lean | Điểm chưa được chứng minh |
 |---|---|---:|---|---|
-| `neuralese-stego-sspj` | `SSPJ.lean` | 30 | Projector 2-D, SSPJ giữ `V_∥`, bất biến mọi hop, triệt tail | Định nghĩa `sspj` đã "bake in" bảo toàn principal; không chứng minh Gram-SVD/RFFT/high-D hay kết quả KL/thực nghiệm |
+| `neuralese-stego-sspj` | `SSPJ.lean` | 38 | Projector 2-D, SSPJ giữ `V_∥`, bất biến mọi hop, triệt tail | Định nghĩa `sspj` đã "bake in" bảo toàn principal; không chứng minh Gram-SVD/RFFT/high-D hay kết quả KL/thực nghiệm |
 | `axiom-latentshark` | `AxiomShark.lean` | 8 | Chứng thư `eq_sym/trans`, SSPJ 1/2/n-hop | Không kiểm chứng parser/kernel De Bruijn của ProofForge thật; đã có bản tổng quát `Fin n` |
 | `holoneuralese` | `HoloNeuralese.lean` | 14 | Tích chập vòng `C₄`, shift unitary, round-trip, isometry; rotation 2×2 | `unbind_exact_abstract` giả định đã có nghịch đảo; không chứng minh RFFT/HRR 1024-D, consensus, crypto, MCP |
 | `category-topos-neuralese` | `CategoryTopos.lean` | 11 | Đúng 9 sieve, 729/729 Heyting adjunction, 7 EM failures, Glivenko, **đầy đủ LT top/idempotent/meet/monotone** | Không gồm Kan horn/π₂, monoidal numerical |
@@ -53,7 +53,7 @@ Tóm tắt:
 | `universal-cognitive-bus` | `UniversalCognitiveBus.lean` | 6 | `¬¬` sheafify idempotent 32 mask + top; xy-rotation + **full two-angle R_z(α)R_x(β) SO(3)** bảo toàn norm 3-vector; inner-product 2-D; ratio 16 | Không gồm MERA 64-D, full SO(3) Casimir, checkpoint `K=3`, C15 erasure, NeuraleseBench-v2 |
 | (nền tảng) | `Basic.lean` | 10 | Lemma hữu tỉ dùng chung | không phải định lý của repo |
 
-Tổng: **175** theorem (Basic 10 + 165 định lý model); AuditMain kiểm tra 165 định lý model; `neuralese-remediation`
+Tổng: **183** theorem (Basic 10 + 173 định lý model); AuditMain kiểm tra 173 định lý model; `neuralese-remediation`
 là snapshot sao chép không có mã riêng; `holoneuralese-science` là workbench
 benchmark, không có mô hình Lean.
 
