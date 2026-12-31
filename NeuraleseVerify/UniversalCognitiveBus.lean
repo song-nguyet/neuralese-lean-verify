@@ -54,4 +54,19 @@ theorem orthogonal_inner_product_invariant (c s x1 y1 x2 y2 : Rat)
 /-- The 64 → 4 bulk compression ratio is `16×`. -/
 theorem bulk_compression_ratio : 64 / 4 = 16 := by decide
 
+def rotSO3 (ca sa cb sb x y z : Rat) : Rat × Rat × Rat :=
+  let (y1, z1) := Holo.rot cb sb y z
+  let (x2, y2) := Holo.rot ca sa x y1
+  (x2, y2, z1)
+
+theorem so3_two_angle_norm_invariant (ca sa cb sb x y z : Rat)
+    (ha : ca^2 + sa^2 = 1) (hb : cb^2 + sb^2 = 1) :
+    let r := rotSO3 ca sa cb sb x y z
+    r.1^2 + r.2.1^2 + r.2.2^2 = x^2 + y^2 + z^2 := by
+  simp only [rotSO3]
+  have h1 := Holo.rot_norm cb sb y z hb
+  have h2 := Holo.rot_norm ca sa x (Holo.rot cb sb y z).1 ha
+  grind
+
+
 end Neuralese.UCB

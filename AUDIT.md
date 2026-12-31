@@ -8,7 +8,7 @@
 
 1. Rebuilt and audited every Lean theorem in this repository with
    `decide +kernel` instead of `decide +native`.
-2. Checked **all 151 model declarations** with a Lean program
+2. Checked **all 152 model declarations** with a Lean program
    (`AuditMain.lean`) that reads private module data and collects transitive
    axioms. Result: **0 errors**, only Lean's standard axioms
    `propext`, `Classical.choice`, `Quot.sound`; no `sorryAx`, no native
@@ -217,8 +217,9 @@ workbench, not one of the 13 core repos.
 
 ### 14. `universal-cognitive-bus` — `UniversalCognitiveBus.lean`
 - **Proved (new):** double-negation sheafification idempotent on all 32
-  masks and fixes top; `rot3` xy-block preserves 3-vector norm; orthogonal
-  2-D transport preserves inner product; `64/4=16`.
+  masks and fixes top; `rot3` xy-block and the full two-angle `R_z(α)R_x(β)`
+  rotation preserve 3-vector norm; orthogonal 2-D transport preserves inner
+  product; `64/4=16`.
 - **Audit finding:** 64-D MERA, full SO(3) two-angle rotation/Casimir
   descriptor, Lawvere–Tierney meet axiom, `K=3` learned multi-slot bus,
   checkpoint, C15 erasure experiment, and NeuraleseBench-v2 are not covered.
@@ -241,7 +242,7 @@ workbench, not one of the 13 core repos.
    invariance, Holo abstract unbinding's inverse premise, JKO quadratic
    potential, UCB 2-D blocks). They are valid Lean theorems, but their evidence
    strength for the implemented systems is limited.
-3. **No native axioms remain:** all 151 live model theorem declarations use only
+3. **No native axioms remain:** all 152 live model theorem declarations use only
    `propext`, `Classical.choice`, and `Quot.sound` (plus no `sorryAx`).
    The previous `decide +native` annotations were converted to `decide +kernel`
    and the full transitive audit passes.
