@@ -4,11 +4,11 @@ Bộ mô hình hóa toán học bằng **Lean 4** cho lõi đại số của cá
 Neuralese `@song-nguyet`. Bản kiểm toán 2026-12-31 chạy trên Lean
 **4.39.0-pre** stage1 build từ source (`~/projects/lean4/build/release/stage1`).
 
-- **188 định lý model** trong 14 module repo (+ 10 lemma `Basic`, tổng 161 theorem), **0 `sorry`**,
+- **191 định lý model** trong 14 module repo (+ 10 lemma `Basic`, tổng 161 theorem), **0 `sorry`**,
   **0 axiom tự thêm**, **0 axiom `decide +native`**.
 - Mọi kiểm tra số học dùng `decide +kernel` (kernel-checked, không tin compiler).
 - `AuditMain.lean` đọc dữ liệu private của từng module và kiểm tra **toàn bộ**
-  phụ thuộc axiom bắc cầu của 188 khai báo model: chỉ có `propext`,
+  phụ thuộc axiom bắc cầu của 191 khai báo model: chỉ có `propext`,
   `Classical.choice`, `Quot.sound`.
 
 ## Chạy kiểm toán
@@ -48,12 +48,12 @@ Tóm tắt:
 | `koopman-neuralese` | `KoopmanMFG.lean` | 11 | Pullback tuyến tính, EDMD conditional exact linearization, policy chuẩn hóa, mass 2-cell | `T(Ψx)=Ψ(Fx)` là giả thiết; không chứng minh fit EDMD/ridge/hồi quy hay Nash exploitability |
 | `jko-neuralese` | `JKO.lean` | 9 | Thế bậc hai `kx²/2`: proximal step, tiêu tán năng lượng mọi bước; mass 2-cell; Gibbs 2-outcome | Không có log entropy/Helmholtz thực, double-well Kramers, PDE 1D/2D, Schrödinger bridge/Sinkhorn, W2 |
 | `jepa-neuralese` (satellite) | `JEPA.lean` | 5 | Cauchy–Schwarz 2-sample, canonical corr `≤1`, collapse 0, residual variance `≥0` | Không chứng minh Rust f32 Jacobi/whitening/CCA đa chiều, transfer tasks hay benchmark 20-seed; working tree có sửa đổi sẵn |
-| `neuralese-sdk` | `NeuraleseSDK.lean` | 12 | Layout 52/76B, header `SPEC_V01`, port `keyed_mac64` khớp tag + tamper | Chỉ v0.1; chưa port HMAC-SHA256 v0.2, HKDF/ChaCha20-Poly1305 v0.3, X25519/epoch v0.4, proxy/safetensors/MCP |
+| `neuralese-sdk` | `NeuraleseSDK.lean` | 15 | Layout 52/76B, header `SPEC_V01`, port `keyed_mac64` khớp tag + tamper | Chỉ v0.1; chưa port HMAC-SHA256 v0.2, HKDF/ChaCha20-Poly1305 v0.3, X25519/epoch v0.4, proxy/safetensors/MCP |
 | `neuralese-pocket-lab` | `PocketLab.lean` | 8 | X25519 vector RFC 7748 §5.2, DH §6.1, public keys, low-order zero; header `VEC_V02/03/04` | Repo tuyên bố 15/15 self-test; mới 4 nhóm crypto/header; thiếu HMAC/HKDF/ChaCha20/Poly1305/AEAD/decrypt/reflection + app Android |
 | `universal-cognitive-bus` | `UniversalCognitiveBus.lean` | 6 | `¬¬` sheafify idempotent 32 mask + top; xy-rotation + **full two-angle R_z(α)R_x(β) SO(3)** bảo toàn norm 3-vector; inner-product 2-D; ratio 16 | Không gồm MERA 64-D, full SO(3) Casimir, checkpoint `K=3`, C15 erasure, NeuraleseBench-v2 |
 | (nền tảng) | `Basic.lean` | 10 | Lemma hữu tỉ dùng chung | không phải định lý của repo |
 
-Tổng: **198** theorem (Basic 10 + 188 định lý model); AuditMain kiểm tra 188 định lý model; `neuralese-remediation`
+Tổng: **201** theorem (Basic 10 + 191 định lý model); AuditMain kiểm tra 191 định lý model; `neuralese-remediation`
 là snapshot sao chép không có mã riêng; `holoneuralese-science` là workbench
 benchmark, không có mô hình Lean.
 
