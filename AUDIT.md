@@ -296,7 +296,13 @@ core tests and CLI `verify-all` commands were executed successfully:
 | `neuralese-pocket-lab` | Node 15/15 crypto vectors + 7/7 academy assets | exit 0 |
 | `neuralese-sdk` | Python `test_ntp04_x25519_conformance.py` | exact parity + HTTP interop checks OK |
 
-No failure was observed in these real-code checks. `jepa-neuralese` Rust
+A full `cargo test --release` (including integration/doc tests) across all Rust
+repositories found one real failure in `jepa-neuralese`:
+`jepa-bench --test bench` expected 22 tasks but its expected name vector omitted
+`T21`. Fixed the test vector locally (working tree already contained other
+pre-existing JEPA modifications, so it was not committed by this audit); after
+the fix `cargo test --release` passes (bench 2/2, workspace all green).
+No other failure was observed in these real-code checks. `jepa-neuralese` Rust
 `cargo test --release --lib` exit 0, spectral 4/4, world 15/15,
 `jepa-cli verify-all ./artifacts` exit 0, and Python artifact suite 16/16
 passed. The real `jko-neuralese/python/full_30layer_latent_cot_benchmark.py` (SmolLM2-135M
