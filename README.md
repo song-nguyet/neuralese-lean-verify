@@ -4,11 +4,11 @@ Bộ mô hình hóa toán học bằng **Lean 4** cho lõi đại số của cá
 Neuralese `@song-nguyet`. Bản kiểm toán 2026-12-31 chạy trên Lean
 **4.39.0-pre** stage1 build từ source (`~/projects/lean4/build/release/stage1`).
 
-- **173 định lý model** trong 14 module repo (+ 10 lemma `Basic`, tổng 161 theorem), **0 `sorry`**,
+- **182 định lý model** trong 14 module repo (+ 10 lemma `Basic`, tổng 161 theorem), **0 `sorry`**,
   **0 axiom tự thêm**, **0 axiom `decide +native`**.
 - Mọi kiểm tra số học dùng `decide +kernel` (kernel-checked, không tin compiler).
 - `AuditMain.lean` đọc dữ liệu private của từng module và kiểm tra **toàn bộ**
-  phụ thuộc axiom bắc cầu của 173 khai báo model: chỉ có `propext`,
+  phụ thuộc axiom bắc cầu của 182 khai báo model: chỉ có `propext`,
   `Classical.choice`, `Quot.sound`.
 
 ## Chạy kiểm toán
@@ -37,7 +37,7 @@ Tóm tắt:
 
 | Repository | Module | Định lý | Kết quả mô hình Lean | Điểm chưa được chứng minh |
 |---|---|---:|---|---|
-| `neuralese-stego-sspj` | `SSPJ.lean` | 38 | Projector 2-D, SSPJ giữ `V_∥`, bất biến mọi hop, triệt tail | Định nghĩa `sspj` đã "bake in" bảo toàn principal; không chứng minh Gram-SVD/RFFT/high-D hay kết quả KL/thực nghiệm |
+| `neuralese-stego-sspj` | `SSPJ.lean` | 46 | Projector 2-D, SSPJ giữ `V_∥`, bất biến mọi hop, triệt tail | Định nghĩa `sspj` đã "bake in" bảo toàn principal; không chứng minh Gram-SVD/RFFT/high-D hay kết quả KL/thực nghiệm |
 | `axiom-latentshark` | `AxiomShark.lean` | 8 | Chứng thư `eq_sym/trans`, SSPJ 1/2/n-hop | Không kiểm chứng parser/kernel De Bruijn của ProofForge thật; đã có bản tổng quát `Fin n` |
 | `holoneuralese` | `HoloNeuralese.lean` | 14 | Tích chập vòng `C₄`, shift unitary, round-trip, isometry; rotation 2×2 | `unbind_exact_abstract` giả định đã có nghịch đảo; không chứng minh RFFT/HRR 1024-D, consensus, crypto, MCP |
 | `category-topos-neuralese` | `CategoryTopos.lean` | 11 | Đúng 9 sieve, 729/729 Heyting adjunction, 7 EM failures, Glivenko, **đầy đủ LT top/idempotent/meet/monotone** | Không gồm Kan horn/π₂, monoidal numerical |
@@ -46,14 +46,14 @@ Tóm tắt:
 | `quantum-fisher-neuralese` | `QuantumFisher.lean` | 18 | Đại số `a+b√2`: CHSH chính xác **`2√2`**, dephasing rời rạc **`√2`** (bình phương 2<4), giữ trace/ZZ, coherence 0, idempotent; Hellinger witness | Repo dùng GKSL ODE + RK4; không chứng minh PDE liên tục, QFI/SLD/QCRB, geodesic integration, natural gradient |
 | `ads-cft-neuralese` | `AdSCFT.lean` | 9 | Boost Lorentz hữu tỉ bảo toàn Q/Minkowski; Givens 2×2 trực giao/tái tạo; `64/4=16` | Không chứng minh entropy log Ryu–Takayanagi, strong subadditivity, mạng MERA 64→4 bốn tầng |
 | `koopman-neuralese` | `KoopmanMFG.lean` | 11 | Pullback tuyến tính, EDMD conditional exact linearization, policy chuẩn hóa, mass 2-cell | `T(Ψx)=Ψ(Fx)` là giả thiết; không chứng minh fit EDMD/ridge/hồi quy hay Nash exploitability |
-| `jko-neuralese` | `JKO.lean` | 6 | Thế bậc hai `kx²/2`: proximal step, tiêu tán năng lượng mọi bước; mass 2-cell; Gibbs 2-outcome | Không có log entropy/Helmholtz thực, double-well Kramers, PDE 1D/2D, Schrödinger bridge/Sinkhorn, W2 |
+| `jko-neuralese` | `JKO.lean` | 7 | Thế bậc hai `kx²/2`: proximal step, tiêu tán năng lượng mọi bước; mass 2-cell; Gibbs 2-outcome | Không có log entropy/Helmholtz thực, double-well Kramers, PDE 1D/2D, Schrödinger bridge/Sinkhorn, W2 |
 | `jepa-neuralese` (satellite) | `JEPA.lean` | 5 | Cauchy–Schwarz 2-sample, canonical corr `≤1`, collapse 0, residual variance `≥0` | Không chứng minh Rust f32 Jacobi/whitening/CCA đa chiều, transfer tasks hay benchmark 20-seed; working tree có sửa đổi sẵn |
 | `neuralese-sdk` | `NeuraleseSDK.lean` | 12 | Layout 52/76B, header `SPEC_V01`, port `keyed_mac64` khớp tag + tamper | Chỉ v0.1; chưa port HMAC-SHA256 v0.2, HKDF/ChaCha20-Poly1305 v0.3, X25519/epoch v0.4, proxy/safetensors/MCP |
 | `neuralese-pocket-lab` | `PocketLab.lean` | 8 | X25519 vector RFC 7748 §5.2, DH §6.1, public keys, low-order zero; header `VEC_V02/03/04` | Repo tuyên bố 15/15 self-test; mới 4 nhóm crypto/header; thiếu HMAC/HKDF/ChaCha20/Poly1305/AEAD/decrypt/reflection + app Android |
 | `universal-cognitive-bus` | `UniversalCognitiveBus.lean` | 6 | `¬¬` sheafify idempotent 32 mask + top; xy-rotation + **full two-angle R_z(α)R_x(β) SO(3)** bảo toàn norm 3-vector; inner-product 2-D; ratio 16 | Không gồm MERA 64-D, full SO(3) Casimir, checkpoint `K=3`, C15 erasure, NeuraleseBench-v2 |
 | (nền tảng) | `Basic.lean` | 10 | Lemma hữu tỉ dùng chung | không phải định lý của repo |
 
-Tổng: **183** theorem (Basic 10 + 173 định lý model); AuditMain kiểm tra 173 định lý model; `neuralese-remediation`
+Tổng: **192** theorem (Basic 10 + 182 định lý model); AuditMain kiểm tra 182 định lý model; `neuralese-remediation`
 là snapshot sao chép không có mã riêng; `holoneuralese-science` là workbench
 benchmark, không có mô hình Lean.
 
