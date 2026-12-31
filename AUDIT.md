@@ -8,14 +8,15 @@
 
 1. Rebuilt and audited every Lean theorem in this repository with
    `decide +kernel` instead of `decide +native`.
-2. Checked **all 144 model declarations** with a Lean program
+2. Checked **all 151 model declarations** with a Lean program
    (`AuditMain.lean`) that reads private module data and collects transitive
    axioms. Result: **0 errors**, only Lean's standard axioms
    `propext`, `Classical.choice`, `Quot.sound`; no `sorryAx`, no native
    evaluation axiom, no custom `axiom`.
 3. Added `UniversalCognitiveBus.lean` for the 13th core repository
    (`universal-cognitive-bus`) that was missing from the earlier 13-module suite.
-4. Compared each Lean model against the corresponding Rust/Python/JavaScript
+4. Fixed three audit gaps in the Lean suite: added the Lawvere–Tierney meet axiom, an explicit Sheaf triangle Hodge decomposition, and exact `√2` CHSH/dephasing algebra in `Q2 = ℚ[√2]`.
+5. Compared each Lean model against the corresponding Rust/Python/JavaScript
    implementation and recorded the limitations below. This is a **model audit**,
    not a proof of implementation equivalence or an empirical reproduction.
 
@@ -96,25 +97,26 @@ workbench, not one of the 13 core repos.
 - **Proved:** exact 5-world causal site: 9 sieves, 729/729 Heyting adjunction
   triples, 7 excluded-middle failures, Glivenko double negation, Lawvere-Tierney
   sample properties, plus a general Heyting adjunction and Glivenko theorem.
-- **Audit finding:** `lawvere_tierney_axioms` checks `j(top)=top`,
-  idempotence, and monotonicity, but omits the meet-preservation axiom
-  `j(a ∧ b) = j(a) ∧ j(b)` (it should be added if the paper claims all LT
-  axioms). The finite model covers the 5-world Heyting algebra only; the Kan
-  horn/π₂ and monoidal adjunction numerical claims are not in the Lean model.
-- **Status:** 5-world Heyting core passes; add meet axiom for a complete LT
-  statement.
+- **Audit finding (resolved 2026-12-31):** `lawvere_tierney_axioms` previously
+  omitted meet preservation. Added and proved
+  `lawvere_tierney_meet : j(a ∧ b) = j(a) ∧ j(b)` for all sieves; the combined
+  theorem now covers top, idempotence, meet preservation, and monotonicity.
+  The finite model covers the 5-world Heyting algebra only; Kan horn/π₂ and
+  monoidal numerical claims are still not in Lean.
+- **Status:** 5-world Heyting core + complete LT axioms pass.
 
 ### 5. `sheaf-neuralese` — `SheafCohomology.lean`
 - **Proved:** scalar triangle sheaf cochain complex `δ₁∘δ₀=0`; `H⁰` constant
   iff `δ₀=0`; exact/coexact orthogonality; conditional Hodge energy split;
   90°-rotation holonomy has trivial fixed space.
-- **Audit finding:** this is a 3-vertex scalar (identity restrictions) toy
-  model. The actual `sheaf_hodge.rs` supports arbitrary graphs, products of
-  `O(d)` restriction maps, numerical pseudoinverse projections, and rank-based
-  Betti numbers. Orthogonality for the exact/coexact pair is proved for the
-  scalar triangle only; the general Hodge decomposition is stated conditionally
-  (`y=e+c+h` + pairwise orthogonality), not constructed.
-- **Status:** cochain identity and triangle core pass; general O(d) sheaf
+- **Audit finding (improved 2026-12-31):** added the explicit scalar-triangle
+  Hodge decomposition `y = hodgeExact y + hodgeCoexact y` with
+  `hodgeExact y ∈ im δ₀`, `hodgeCoexact y ∈ im δ₁ᵀ`, orthogonality, and
+  Pythagorean energy conservation (`hodge_energy_decomposition`). The model is
+  still a 3-vertex scalar identity-restriction triangle; it does not prove the
+  arbitrary-graph, `O(d)`-restriction, pseudoinverse/rank/Betti claims of the
+  Rust implementation.
+- **Status:** triangle cochain + explicit Hodge core pass; general O(d) sheaf
   claims **not proved**.
 
 ### 6. `yang-mills-rg-neuralese` — `YangMillsRG.lean`
@@ -131,17 +133,18 @@ workbench, not one of the 13 core repos.
   empirical claims **not verified**.
 
 ### 7. `quantum-fisher-neuralese` — `QuantumFisher.lean`
-- **Proved:** Bell density matrix `Tr=1`, `<Z⊗Z>=1`, rational CHSH angle
-  `(3/5,4/5)` gives `14/5>2`; discrete local-Z dephasing maps Bell state to
-  diagonal, gives `6/5≤2`, preserves trace and `<Z⊗Z>`, kills `ρ03`,
-  idempotent; rational Hellinger witness (`a·b=8/9`, squared distance `2/9`).
-- **Audit finding:** repo numbers use Tsirelson angle `1/√2`: initial
-  `2√2≈2.828427`, final `√2≈1.414214` under continuous GKSL + RK4; Lean uses a
-  rational 3-4-5 CHSH witness (`14/5`, `6/5`) and a discrete 4-Kraus channel.
-  Not proved: Lindblad ODE/RK4, QFI/SLD/QCRB, Fisher-Rao geodesic numeric
-  integration, natural-gradient benchmark, or arbitrary angle. The choice is
-  mathematically valid but is a rational analogue, not the exact repo values.
-- **Status:** rational CHSH/dephasing witness passes; continuous quantum/PDE
+- **Proved (updated 2026-12-31):** in exact algebraic numbers `a+b√2` over
+  `Rat`, Bell state has `Tr=1`, `<Z⊗Z>=1`, exact CHSH value `2√2`
+  (`(2√2)²=8>4`); the four-Kraus local-Z dephasing channel maps Bell state to
+  diagonal, gives exact CHSH `√2` (`(√2)²=2≤4`), preserves trace and
+  `<Z⊗Z>`, kills `ρ03`, is idempotent; rational Hellinger witness
+  (`a·b=8/9`, squared distance `2/9`).
+- **Audit finding (remaining):** exact `2√2`/`√2` values now match the
+  repository's Tsirelson-angle CHSH values, but the model uses a discrete
+  Kraus average rather than the continuous GKSL Lindblad ODE integrated by
+  RK4. Not proved: Lindblad ODE/RK4, QFI/SLD/QCRB, Fisher-Rao geodesic numeric
+  integration, natural-gradient benchmark, arbitrary state/angle.
+- **Status:** exact algebraic Bell/dephasing values pass; continuous quantum/PDE
   implementation **not verified**.
 
 ### 8. `ads-cft-neuralese` — `AdSCFT.lean`
@@ -238,7 +241,7 @@ workbench, not one of the 13 core repos.
    invariance, Holo abstract unbinding's inverse premise, JKO quadratic
    potential, UCB 2-D blocks). They are valid Lean theorems, but their evidence
    strength for the implemented systems is limited.
-3. **No native axioms remain:** all 144 live model declarations use only
+3. **No native axioms remain:** all 151 live model theorem declarations use only
    `propext`, `Classical.choice`, and `Quot.sound` (plus no `sorryAx`).
    The previous `decide +native` annotations were converted to `decide +kernel`
    and the full transitive audit passes.

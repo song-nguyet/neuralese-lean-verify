@@ -97,3 +97,51 @@ theorem hodge_energy_split (y e c h : E3)
   grind
 
 end Neuralese.Sheaf
+
+namespace Neuralese.Sheaf
+
+/-- Explicit discrete Hodge decomposition of a scalar triangle 1-cochain:
+`y = exact (im δ₀) + coexact (im δ₁ᵀ)` with no harmonic part because the
+triangle has `H¹ = 0`. -/
+def hodgePhi (y : E3) : Rat := d1 y / 3
+
+def hodgeCoexact (y : E3) : E3 := coexact (hodgePhi y)
+
+def hodgeExact (y : E3) : E3 :=
+  ⟨y.y01 - (hodgeCoexact y).y01,
+   y.y12 - (hodgeCoexact y).y12,
+   y.y02 - (hodgeCoexact y).y02⟩
+
+def hodgePotential (y : E3) : V3 :=
+  ⟨0, (hodgeExact y).y01, (hodgeExact y).y01 + (hodgeExact y).y12⟩
+
+theorem hodge_cochain_identity (y : E3) : d1 (hodgeExact y) = 0 := by
+  cases y
+  simp [hodgeExact, hodgeCoexact, hodgePhi, d1, coexact]
+  grind
+
+theorem hodgeExact_is_exact (y : E3) : d0 (hodgePotential y) = hodgeExact y := by
+  have h := hodge_cochain_identity y
+  cases y
+  simp [d0, hodgePotential, hodgeExact, hodgeCoexact, hodgePhi, d1, coexact] at h ⊢
+  grind
+
+theorem hodge_sum (y : E3) :
+    y.y01 = (hodgeExact y).y01 + (hodgeCoexact y).y01 ∧
+    y.y12 = (hodgeExact y).y12 + (hodgeCoexact y).y12 ∧
+    y.y02 = (hodgeExact y).y02 + (hodgeCoexact y).y02 := by
+  simp [hodgeExact]; grind
+
+theorem hodge_orthogonal (y : E3) :
+    dotE (hodgeExact y) (hodgeCoexact y) = 0 := by
+  rw [← hodgeExact_is_exact y]
+  exact exact_coexact_orthogonal (hodgePotential y) (hodgePhi y)
+
+theorem hodge_energy_decomposition (y : E3) :
+    dotE y y = dotE (hodgeExact y) (hodgeExact y) +
+      dotE (hodgeCoexact y) (hodgeCoexact y) := by
+  cases y
+  simp [dotE, hodgeExact, hodgeCoexact, hodgePhi, coexact, d1]
+  grind
+
+end Neuralese.Sheaf

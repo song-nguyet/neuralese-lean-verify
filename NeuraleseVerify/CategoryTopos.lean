@@ -64,10 +64,18 @@ theorem glivenko_double_negation :
     (sieves.all (fun s => j (s ||| neg s) == top)) = true := by
   decide +kernel
 
-/-- Lawvere–Tierney axioms for `j = ¬¬` on every sieve. -/
+/-- Lawvere–Tierney closure axioms for `j = ¬¬` on every sieve:
+top, idempotence, meet preservation, and monotonicity. -/
+theorem lawvere_tierney_meet :
+    (sieves.all (fun a => sieves.all (fun b =>
+      j (a &&& b) == (j a &&& j b)))) = true := by
+  decide +kernel
+
 theorem lawvere_tierney_axioms :
     (j top == top) &&
     (sieves.all (fun a => j (j a) == j a)) &&
+    (sieves.all (fun a => sieves.all (fun b =>
+      j (a &&& b) == (j a &&& j b)))) &&
     (sieves.all (fun a => sieves.all (fun b =>
       (!subsetB a b) || subsetB (j a) (j b)))) = true := by
   decide +kernel
