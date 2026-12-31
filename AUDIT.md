@@ -275,6 +275,31 @@ Python/Rust test harnesses**, not Lean proofs and not a rerun of LLM/benchmark
 experiments. The remaining Rust/Python empirical suites, checkpoint-based
 results, C15 erasure probe, and 30-layer relay benchmarks were not rerun here.
 
+## Real repository test runs on 2026-12-31
+
+Besides the Lean models and the PocketLab/SDK checks above, the native Rust
+core tests and CLI `verify-all` commands were executed successfully:
+
+| Repository | `cargo test --release --lib` | CLI / notes |
+|---|---|---|
+| `ads-cft-neuralese` | 2 passed | `adscft-cli verify-all ./artifacts` exit 0 |
+| `axiom-latentshark` | 7 passed | `axiom-shark verify-all`, 3 `.pf` proof checks exit 0 |
+| `category-topos-neuralese` | 2 passed | `topos-cli verify-all ./artifacts` exit 0 |
+| `jko-neuralese` | 3 passed | `jko-cli verify-all ./artifacts` exit 0 |
+| `koopman-neuralese` | 2 passed | `koopman-cli verify-all ./artifacts` exit 0 |
+| `quantum-fisher-neuralese` | 2 passed | `qfisher-cli verify-all ./artifacts` exit 0 |
+| `sheaf-neuralese` | 4 passed | `sheaf-cli verify-all ./artifacts` exit 0 |
+| `yang-mills-rg-neuralese` | 2 passed | `ymrg-cli verify-all ./artifacts` exit 0 |
+| `universal-cognitive-bus` | 2 passed | `ucb-cli verify-all ./artifacts` exit 0 |
+| `holoneuralese` | Python 12 passed; Rust 37.5s build/test exit 0 | 12 tests OK |
+| `neuralese-stego-sspj` | Python 5 passed | unittest discover OK |
+| `neuralese-pocket-lab` | Node 15/15 crypto vectors + 7/7 academy assets | exit 0 |
+| `neuralese-sdk` | Python `test_ntp04_x25519_conformance.py` | exact parity + HTTP interop checks OK |
+
+No failure was observed in these real-code checks. `jepa-neuralese` full
+benchmark suite and checkpoint-based LLM experiments were not rerun (needs
+base LLM weights/GPU time); its Rust core was not part of this run.
+
 ## Remaining hard gaps after this fix pass
 
 - Full PocketLab 15-vector port to Lean was **not** added: SHA-256/native
