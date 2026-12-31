@@ -299,8 +299,13 @@ core tests and CLI `verify-all` commands were executed successfully:
 No failure was observed in these real-code checks. `jepa-neuralese` Rust
 `cargo test --release --lib` exit 0, spectral 4/4, world 15/15,
 `jepa-cli verify-all ./artifacts` exit 0, and Python artifact suite 16/16
-passed. Checkpoint-based LLM experiments (C15, 30-layer relay) were not rerun
-(need base LLM weights/download and GPU time).
+passed. The real `jko-neuralese/python/full_30layer_latent_cot_benchmark.py` (SmolLM2-135M
+30-layer BF16 safetensors, cached locally) was also rerun successfully on
+2026-12-31 (26.8 s): direct top-5 100%, COCONUT 75%, JKO 4-particle 100%,
+post-SSPJ utility 68.75%, L0→L30 bit accuracy 53.52%/52.34% before/after,
+L15→L30 81.25%/52.34%. Generated timing artifacts were restored so the
+repository working tree was not changed. The C15/bus benchmark requires a
+GPT-2 cache and was not rerun.
 
 ## Remaining hard gaps after this fix pass
 
