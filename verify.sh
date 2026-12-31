@@ -1,10 +1,6 @@
 #!/data/user/0/ai.antigem/files/usr/bin/sh
 set -eu
 cd "$(dirname "$0")"
-lake build
-./.lake/build/bin/neuralese-verify
-if grep -rnE '^\s*axiom\b|\bsorry\b' NeuraleseVerify; then
-  echo "ERROR: found axiom/sorry in Lean sources" >&2
-  exit 1
-fi
-lake env lean AxiomAudit.lean
+python3 -m unittest discover -s tests -v
+LEAN_BIN="${LEAN_BIN:-$HOME/projects/lean4/build/release/stage1/bin}"
+python3 scripts/audit.py --lean-bin "$LEAN_BIN"

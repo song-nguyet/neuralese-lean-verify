@@ -81,7 +81,7 @@ so the twisted loop has no flat nonzero section. -/
 theorem quarterTurn_iters :
     quarterTurn (quarterTurn (1, 0)) = (-1, 0) ∧
     quarterTurn (quarterTurn (quarterTurn (quarterTurn (1, 0)))) = (1, 0) := by
-  decide +native
+  decide +kernel
 
 /-- Exact/coexact orthogonality implies Pythagoras for a Hodge split
 `y = yExact + yCoexact + yHarmonic` whenever the three summands are pairwise

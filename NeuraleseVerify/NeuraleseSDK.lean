@@ -50,17 +50,17 @@ theorem wire_versions :
 theorem reserved_flag_mask : (0xE0 : Nat) = 224 := by decide
 theorem mera_flag_bit : ((0x04 : Nat) &&& 0x04) = 0x04 := by decide
 
-theorem specV01_length : specV01.length = 52 := by decide +native
+theorem specV01_length : specV01.length = 52 := by decide +kernel
 
 theorem specV01_magic :
     byteAt specV01 0 = 0x4e ∧ byteAt specV01 1 = 0x54 ∧
-    byteAt specV01 2 = 0x50 ∧ byteAt specV01 3 = 0x32 := by decide +native
+    byteAt specV01 2 = 0x50 ∧ byteAt specV01 3 = 0x32 := by decide +kernel
 
 theorem specV01_header :
     byteAt specV01 4 = 0x02 ∧ byteAt specV01 5 = 0x1f ∧
     (byteAt specV01 5 &&& 0xE0) = 0 ∧ (byteAt specV01 5 &&& 0x04) = 0x04 ∧
     u16leAt specV01 6 = 64 ∧ u16leAt specV01 8 = 4 ∧ u16leAt specV01 10 = 4 := by
-  decide +native
+  decide +kernel
 
 /-- Decoded witness word of the conformance frame. -/
 def witnessV01 : Nat := u64leAt specV01 20
@@ -68,7 +68,7 @@ def witnessV01 : Nat := u64leAt specV01 20
 theorem specV01_witness_fields :
     (witnessV01 &&& 0x3ff) = 0x3ff ∧
     ((witnessV01 >>> 16) &&& 0xffff) = 14142 ∧
-    ((witnessV01 >>> 32) &&& 0xffff) = 729 := by decide +native
+    ((witnessV01 >>> 32) &&& 0xffff) = 729 := by decide +kernel
 
 /-- 64-bit mask. -/
 def mask64 (x : Nat) : Nat := x % 2^64
@@ -104,16 +104,16 @@ def sessionKey : Nat := 0x20261216CAFEBEEF
 /-- The official NTP/2 test vector's keyed tag is reproduced bit-for-bit. -/
 theorem specV01_mac_valid :
     keyedMac64 (specV01.take 44) sessionKey = u64leAt specV01 44 := by
-  decide +native
+  decide +kernel
 
 theorem specV01_mac_expected :
     keyedMac64 (specV01.take 44) sessionKey = 0x22f6b2d92560dc5e := by
-  decide +native
+  decide +kernel
 
 /-- Flipping one payload bit invalidates the keyed tag (tamper rejection). -/
 theorem specV01_tamper_rejected :
     keyedMac64 (specV01Tamper.take 44) sessionKey ≠ u64leAt specV01 44 := by
-  decide +native
+  decide +kernel
 
 /-- NTP v0.4 adds X25519 with wire byte `0x05` and stays 76 bytes. -/
 theorem ntp_v04_wire_version : (0x05 : Nat) = 5 := by decide

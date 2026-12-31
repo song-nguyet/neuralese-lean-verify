@@ -32,9 +32,9 @@ def headerOk (v : Nat) (bs : List Nat) : Bool :=
   (Nat.land (bs.getD 5 0) 0x04) == 0x04 &&
   bs.getD 8 0 == 64 && bs.getD 10 0 == 4
 
-theorem vecV02_valid : headerOk 0x03 vecV02 = true := by decide +native
-theorem vecV03_valid : headerOk 0x04 vecV03 = true := by decide +native
-theorem vecV04_valid : headerOk 0x05 vecV04 = true := by decide +native
+theorem vecV02_valid : headerOk 0x03 vecV02 = true := by decide +kernel
+theorem vecV03_valid : headerOk 0x04 vecV03 = true := by decide +kernel
+theorem vecV04_valid : headerOk 0x05 vecV04 = true := by decide +kernel
 
 /-- Field arithmetic modulo `p = 2^255 − 19`. -/
 def P25519 : Nat := 2^255 - 19
@@ -131,30 +131,30 @@ def bobPriv : List Nat :=
 theorem x25519_rfc7748_vector1 :
     x25519Nat rfcScalar1 rfcU1 =
       0x5285a2775507b454f7711c4903cfec324f088df24dea948e90c6e99d3755dac3 := by
-  decide +native
+  decide +kernel
 
 /-- RFC 7748 §6.1 Alice/Bob Diffie–Hellman shared secret. -/
 theorem x25519_rfc7748_dh :
     x25519Nat bobPriv (natToBytes32 (x25519Nat alicePriv basePoint)) =
       0x4217161e3c9bf076339ed147c9217ee0250f3580f43b8e72e12dcea45b9d5d4a := by
-  decide +native
+  decide +kernel
 
 /-- Low-order all-zero peer public key maps to the all-zero secret, so the JS
 `x25519Dh` guard rejects it. -/
 theorem x25519_low_order_zero :
     x25519Nat (List.replicate 32 7) (List.replicate 32 0) = 0 := by
-  decide +native
+  decide +kernel
 
 /-- RFC 7748 §6.1 Alice public key. -/
 theorem x25519_alice_public :
     x25519Nat alicePriv basePoint =
       0x6a4e9baa8ea9a4ebf41a38260d3abf0d5af73eb4dc7d8b7454a7308909f02085 := by
-  decide +native
+  decide +kernel
 
 /-- RFC 7748 §6.1 Bob public key. -/
 theorem x25519_bob_public :
     x25519Nat bobPriv basePoint =
       0x4f2b886f147efcad4d67785bc843833f3735e4ecc2615bd3b4c17d7b7ddb9ede := by
-  decide +native
+  decide +kernel
 
 end Neuralese.PocketLab

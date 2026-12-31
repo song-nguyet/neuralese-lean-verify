@@ -78,7 +78,7 @@ theorem rot3_orthogonal (c s : Rat) (h : c^2 + s^2 = 1) :
     mul (trans (rot3 c s)) (rot3 c s) = id3 := by
   apply m3_ext <;> simp [mul, trans, rot3, id3] <;> grind
 
-theorem rot3_identity : rot3 1 0 = id3 := by decide +native
+theorem rot3_identity : rot3 1 0 = id3 := by decide +kernel
 
 theorem rot3_compose (c1 s1 c2 s2 : Rat) :
     mul (rot3 c1 s1) (rot3 c2 s2) = rot3 (c1*c2 - s1*s2) (s1*c2 + c1*s2) := by

@@ -44,7 +44,7 @@ theorem boost_preserves_Mink (u t1 x1 y1 t2 x2 y2 : Rat) (hu : 1 - u^2 ≠ 0) :
   grind
 
 /-- Rational point on the unit hyperbola gives the closed boost factor. -/
-theorem boost_identity_zero : boost 0 3 1 2 = (3, 1, 2) := by decide +native
+theorem boost_identity_zero : boost 0 3 1 2 = (3, 1, 2) := by decide +kernel
 
 /-- A 2x2 Givens disentangler matrix. -/
 structure G2 where
@@ -92,9 +92,9 @@ theorem givens_reconstructs (c s x y : Rat) (h : c^2 + s^2 = 1) :
 
 /-- The `64 → 4` MERA coarsening achieves the advertised `16×` KV-cache
 compression. -/
-theorem mera_compression_ratio : 64 / 4 = 16 := by decide +native
+theorem mera_compression_ratio : 64 / 4 = 16 := by decide +kernel
 
 /-- Two-level dyadic coarsening `64 → 16 → 4` (factor 4 per octave). -/
-theorem mera_two_levels : 64 / 4 = 16 ∧ 16 / 4 = 4 := by decide +native
+theorem mera_two_levels : 64 / 4 = 16 ∧ 16 / 4 = 4 := by decide +kernel
 
 end Neuralese.AdSCFT

@@ -1,0 +1,252 @@
+# Neuralese Lean 4 Audit — 2026-12-31
+
+**Auditor:** OpenCode, using source-built Lean **4.39.0-pre** at
+`~/projects/lean4/build/release/stage1` (Android ARM64, commit `67213c78`).
+**Suite:** `neuralese-lean-verify`, branch `audit-stage1-2026-12-31`.
+
+## What was checked
+
+1. Rebuilt and audited every Lean theorem in this repository with
+   `decide +kernel` instead of `decide +native`.
+2. Checked **all 144 model declarations** with a Lean program
+   (`AuditMain.lean`) that reads private module data and collects transitive
+   axioms. Result: **0 errors**, only Lean's standard axioms
+   `propext`, `Classical.choice`, `Quot.sound`; no `sorryAx`, no native
+   evaluation axiom, no custom `axiom`.
+3. Added `UniversalCognitiveBus.lean` for the 13th core repository
+   (`universal-cognitive-bus`) that was missing from the earlier 13-module suite.
+4. Compared each Lean model against the corresponding Rust/Python/JavaScript
+   implementation and recorded the limitations below. This is a **model audit**,
+   not a proof of implementation equivalence or an empirical reproduction.
+
+Reproduce:
+
+```sh
+cd ~/projects/neuralese-lean-verify
+./verify.sh
+```
+
+The audit command writes `toolchain`, theorem count, allowed axioms and error
+list to `.lake/audit-stage1/summary.json`.
+
+## Repository inventory (working tree scan)
+
+| Repository | Git HEAD | State at audit | Lean model |
+|---|---:|---|---|
+| `ads-cft-neuralese` | `e35ad82` | clean | `AdSCFT.lean` |
+| `axiom-latentshark` | `2156270` | clean | `AxiomShark.lean` |
+| `category-topos-neuralese` | `8f9c5bb` | clean | `CategoryTopos.lean` |
+| `holoneuralese` | `c6d30b4` | clean | `HoloNeuralese.lean` |
+| `holoneuralese-science` | `b6dacb5` | clean | none (empirical-only lab) |
+| `jepa-neuralese` | `48c4271` | **pre-existing modified working tree** | `JEPA.lean` (satellite) |
+| `jko-neuralese` | `83b9416` | clean + 2 untracked Python files | `JKO.lean` |
+| `koopman-neuralese` | `0bcd547` | clean | `KoopmanMFG.lean` |
+| `neuralese-pocket-lab` | `60635e5` | clean | `PocketLab.lean` |
+| `neuralese-sdk` | `9e71522` | **pre-existing modified working tree** | `NeuraleseSDK.lean` |
+| `neuralese-stego-sspj` | `b4be764` | clean | `SSPJ.lean` |
+| `quantum-fisher-neuralese` | `9288c59` | clean | `QuantumFisher.lean` |
+| `sheaf-neuralese` | `fcf3b91` | clean | `SheafCohomology.lean` |
+| `universal-cognitive-bus` | `9e38c37` | clean | `UniversalCognitiveBus.lean` |
+| `yang-mills-rg-neuralese` | `9597c00` | clean | `YangMillsRG.lean` |
+| `song-nguyet.github.io` (hub) | `ec9b891` | clean | none |
+
+`neuralese-remediation` is a non-git snapshot copy of the 13 core repositories;
+it has no independent code to verify. `holoneuralese-science` is a benchmark
+workbench, not one of the 13 core repos.
+
+## Findings by repository
+
+### 1. `neuralese-stego-sspj` — `SSPJ.lean`
+- **Proved:** 2-D rational projector `P(h)=(h.par,0)`, `Q(h)=(0,h.perp)`;
+  idempotence, orthogonality, Pythagoras, contraction; abstract `sspj` channel
+  `D(h)=(h.par, γ h.perp + σ ξ.perp)`; principal invariance; all-hop invariance;
+  tail annihilation for `γ=σ=0`.
+- **Audit finding (important):** the Lean `sspj` definition **bakes in**
+  principal preservation by defining the first coordinate as unchanged.
+  `P(D h)=P h` is therefore close to a definitional identity, not a proof about
+  the high-dimensional Gram-SVD implementation in `spectral_geometry.py` /
+  `defenses.py`. The model does not cover floating-point error, rank selection,
+  STMS/QIM, KL bounds, adaptive-rank attacks, or the empirical 100%/5% results.
+- **Status:** algebraic model passes; implementation equivalence **not proved**.
+
+### 2. `axiom-latentshark` — `AxiomShark.lean`
+- **Proved:** equality symmetry/transitivity/congruence; one-hop, double-hop and
+  all-n-hop SSPJ principal invariance by induction on `Nat`.
+- **Audit finding:** these mirror `proofs/sspj_certificates.pf` and
+  `proofs/inductive_nat_sspj.pf`, but use the concrete 2-D `SSPJ.lean` operator.
+  They do **not** verify the Rust `proofs/*.pf` parser, De Bruijn kernel,
+  `crosscoder-gdb`, or the ProofForge implementation. As in SSPJ, one-step
+  invariance is true by construction of the model.
+- **Status:** certificate statements pass in Lean; ProofForge implementation
+  remains untested here.
+
+### 3. `holoneuralese` — `HoloNeuralese.lean`
+- **Proved:** `C₄` cyclic convolution with delta/shift inverse, exact round-trip
+  unbinding, isometry and injectivity; abstract group theorem
+  `unbind_exact_abstract`; 2×2 rational rotation norm/inverse/composition.
+- **Audit finding:** `unbind_exact_abstract` assumes the inverse law
+  `op u uinv = delta` as a hypothesis; it does not prove that
+  `sample_unitary_vector` produces a convolution inverse in the actual RFFT
+  implementation (arbitrary even dimension). Concrete proofs use only the
+  shift element of `C₄`, not arbitrary unitary Fourier phases, 1024-D vectors,
+  Weiszfeld consensus, `ntp1-zk://` cryptography, or MCP tools.
+- **Status:** algebraic fragments pass; full RFFT/HRR claim **not proved**.
+
+### 4. `category-topos-neuralese` — `CategoryTopos.lean`
+- **Proved:** exact 5-world causal site: 9 sieves, 729/729 Heyting adjunction
+  triples, 7 excluded-middle failures, Glivenko double negation, Lawvere-Tierney
+  sample properties, plus a general Heyting adjunction and Glivenko theorem.
+- **Audit finding:** `lawvere_tierney_axioms` checks `j(top)=top`,
+  idempotence, and monotonicity, but omits the meet-preservation axiom
+  `j(a ∧ b) = j(a) ∧ j(b)` (it should be added if the paper claims all LT
+  axioms). The finite model covers the 5-world Heyting algebra only; the Kan
+  horn/π₂ and monoidal adjunction numerical claims are not in the Lean model.
+- **Status:** 5-world Heyting core passes; add meet axiom for a complete LT
+  statement.
+
+### 5. `sheaf-neuralese` — `SheafCohomology.lean`
+- **Proved:** scalar triangle sheaf cochain complex `δ₁∘δ₀=0`; `H⁰` constant
+  iff `δ₀=0`; exact/coexact orthogonality; conditional Hodge energy split;
+  90°-rotation holonomy has trivial fixed space.
+- **Audit finding:** this is a 3-vertex scalar (identity restrictions) toy
+  model. The actual `sheaf_hodge.rs` supports arbitrary graphs, products of
+  `O(d)` restriction maps, numerical pseudoinverse projections, and rank-based
+  Betti numbers. Orthogonality for the exact/coexact pair is proved for the
+  scalar triangle only; the general Hodge decomposition is stated conditionally
+  (`y=e+c+h` + pairwise orthogonality), not constructed.
+- **Status:** cochain identity and triangle core pass; general O(d) sheaf
+  claims **not proved**.
+
+### 6. `yang-mills-rg-neuralese` — `YangMillsRG.lean`
+- **Proved:** 3×3 rational matrix associativity/identity/cyclic trace;
+  `SO(2)`-in-`SO(3)` xy-rotation orthogonal and compositional; Wilson
+  plaquette trace gauge invariance for arbitrary invertible `G_i`; pair-sum
+  decimation charge conservation.
+- **Audit finding:** `rot3` is a single rotation in the xy plane, not full
+  Rodrigues `SO(3)` with arbitrary axis-angle and `so(3)` gradient flow; the
+  RG theorem is a 4→2 pair-sum toy, not the repository's 5-octave RG
+  decimation. Numerical gauge drift, annealing, and 99.99% UV-suppression
+  results are not formalised.
+- **Status:** lattice gauge algebraic core passes; full SO(3)/RG runtime and
+  empirical claims **not verified**.
+
+### 7. `quantum-fisher-neuralese` — `QuantumFisher.lean`
+- **Proved:** Bell density matrix `Tr=1`, `<Z⊗Z>=1`, rational CHSH angle
+  `(3/5,4/5)` gives `14/5>2`; discrete local-Z dephasing maps Bell state to
+  diagonal, gives `6/5≤2`, preserves trace and `<Z⊗Z>`, kills `ρ03`,
+  idempotent; rational Hellinger witness (`a·b=8/9`, squared distance `2/9`).
+- **Audit finding:** repo numbers use Tsirelson angle `1/√2`: initial
+  `2√2≈2.828427`, final `√2≈1.414214` under continuous GKSL + RK4; Lean uses a
+  rational 3-4-5 CHSH witness (`14/5`, `6/5`) and a discrete 4-Kraus channel.
+  Not proved: Lindblad ODE/RK4, QFI/SLD/QCRB, Fisher-Rao geodesic numeric
+  integration, natural-gradient benchmark, or arbitrary angle. The choice is
+  mathematically valid but is a rational analogue, not the exact repo values.
+- **Status:** rational CHSH/dephasing witness passes; continuous quantum/PDE
+  implementation **not verified**.
+
+### 8. `ads-cft-neuralese` — `AdSCFT.lean`
+- **Proved:** rational Lorentz boost preserves `Q=t²−x²−y²` and Minkowski
+  bilinear form; 2×2 Givens orthogonal, norm-preserving, inverse reconstructs;
+  `64/4=16`.
+- **Audit finding:** the integration `integrate_rt_geodesic_length` /
+  Calabrese-Cardy log/trig entropy, strong subadditivity, and 64→4 4-layer
+  Givens/Haar tensor network are not proved. MERA model only checks a single
+  2×2 Givens and an arithmetic ratio.
+- **Status:** hyperbolic boost/Givens algebra passes; RT entropy and full MERA
+  network **not verified**.
+
+### 9. `koopman-neuralese` — `KoopmanMFG.lean`
+- **Proved:** pullback `K_F g = g∘F` linearity and iteration; EDMD conditional
+  exact linearization (`T(Ψ x)=Ψ(F x) ⇒ Tⁿ(Ψx)=Ψ(Fⁿx)`); Boltzmann policy
+  normalization; two-cell Fokker-Planck mass; 9-element lift length.
+- **Audit finding:** `T` exactness is an assumption; the Lean model does not
+  implement the EDMD Gram/ridge/Gaussian-elimination fit or prove its RMSE
+  precision gain. Mean-field game is two-state toy mass conservation, not
+  HJB/Fokker-Planck Nash exploitability.
+- **Status:** abstract linearization identity passes; fitted EDMD and MFG
+  numerics **not verified**.
+
+### 10. `jko-neuralese` — `JKO.lean`
+- **Proved:** quadratic-potential proximal step `x/(1+τk)` energy-dissipation
+  identity; per-step and finite-trajectory energy monotonicity; 2-cell mass;
+  two-outcome Gibbs normalization.
+- **Audit finding:** the repository claims Helmholtz free energy with
+  `ρ log ρ`, Kramers double-well tunneling, 1D/2D JKO ADI, entropic
+  Schrödinger bridge/Sinkhorn, and W2 costs. The Lean `V=kx²/2` model contains
+  no log entropy, no double well, no PDE discretisation, and no W2 coupling;
+  `gibbs2` is an auxiliary 2-state model not used by the Rust core.
+- **Status:** convex quadratic proximal algebra passes; claimed thermodynamic
+  JKO/Schrödinger implementation **not verified**.
+
+### 11. `jepa-neuralese` — `JEPA.lean` (satellite, not core 13)
+- **Proved:** 2-sample rational Cauchy-Schwarz; squared canonical correlation
+  bound `≤1` with positive product assumption; zero-covariance collapse;
+  residual variance nonnegative.
+- **Audit finding:** only 2-D zero-mean rational covariance. Actual Rust
+  spectral solver uses f32 Jacobi eigensolver, arbitrary dimensions, ridge
+  whitening, canonical correlations, transfer tasks and 20-seed benchmarks.
+  The repository has pre-existing modified files at audit time (not touched).
+- **Status:** 2-D inequality model passes; Rust spectral implementation and
+  empirical claims **not verified**.
+
+### 12. `neuralese-sdk` — `NeuraleseSDK.lean`
+- **Proved:** field-sum frame lengths 52/76 arithmetic; wire versions
+  `0x02..0x05`; `SPEC_V01` magic/version/flags/dimensions/witness fields;
+  ported `keyed_mac64` matches official v0.1 tag and rejects one-bit payload
+  tamper; v0.4 wire version constant.
+- **Audit finding:** v0.1 only concretely tested. NTP v0.2 HMAC-SHA-256,
+  v0.3 HKDF/ChaCha20-Poly1305 AEAD, v0.4 X25519/epoch ratchet, Python wheel,
+  proxy, safetensors, MCP, WGSL are not ported/verified here. Repository has
+  pre-existing modified core files at audit time (not touched).
+- **Status:** v0.1 header/MAC vector passes; v0.2–v0.4 codecs and ecosystem
+  implementation **not verified**.
+
+### 13. `neuralese-pocket-lab` — `PocketLab.lean`
+- **Proved:** ported RFC 7748 X25519: §5.2 vector #1, §6.1 Alice/Bob DH and
+  public keys, low-order all-zero result; 76-byte/header checks for
+  `VEC_V02/03/04`.
+- **Audit finding:** README claims 15/15 crypto vectors; Lean checks 4 broad
+  items (X25519 family + 3 frame headers). HMAC-SHA-256, HKDF, ChaCha20,
+  Poly1305, AEAD tag/open, v0.2/03/04 decrypt parity, tamper/reflection
+  rejection, Tuned Lens, Android app and Tuned Lens UI are not verified here.
+- **Status:** X25519/header subset passes; remaining 11 self-test items and
+  APK behavior **not verified**.
+
+### 14. `universal-cognitive-bus` — `UniversalCognitiveBus.lean`
+- **Proved (new):** double-negation sheafification idempotent on all 32
+  masks and fixes top; `rot3` xy-block preserves 3-vector norm; orthogonal
+  2-D transport preserves inner product; `64/4=16`.
+- **Audit finding:** 64-D MERA, full SO(3) two-angle rotation/Casimir
+  descriptor, Lawvere–Tierney meet axiom, `K=3` learned multi-slot bus,
+  checkpoint, C15 erasure experiment, and NeuraleseBench-v2 are not covered.
+- **Status:** algebraic fragments pass; learned/empirical claims **not
+  verified**.
+
+### 15. `holoneuralese-science` and hub
+- `holoneuralese-science` is a benchmark/falsification workbench with JSONL
+  outputs; no Lean model and no formal theorem claimed. `song-nguyet.github.io`
+  is the documentation/claims hub; its claim ledger is empirical, not a Lean
+  target.
+
+## Cross-cutting findings
+
+1. **Do not read `lake build` success as full repository verification.** The
+   Lean models prove algebraic identities about hand-written simplified
+   definitions; none mechanically extracts or refines the Rust, Python, C,
+   WASM or JavaScript implementations.
+2. **Some theorems are tautological by model design** (notably SSPJ principal
+   invariance, Holo abstract unbinding's inverse premise, JKO quadratic
+   potential, UCB 2-D blocks). They are valid Lean theorems, but their evidence
+   strength for the implemented systems is limited.
+3. **No native axioms remain:** all 144 live model declarations use only
+   `propext`, `Classical.choice`, and `Quot.sound` (plus no `sorryAx`).
+   The previous `decide +native` annotations were converted to `decide +kernel`
+   and the full transitive audit passes.
+4. **Empirical claims were not rerun in this audit:** benchmark scores, LLM
+   probe percentages, RMSE, timings, 15/15 JS vectors, and published 30-layer
+   relay results require running the respective Rust/Python/Node suites with
+   their data/weights; this is outside a Lean proof audit.
+5. **Working-tree hygiene:** JEPA and SDK had pre-existing modifications, and
+   JKO had two untracked Python files at audit time. The audit did not modify
+   them; results strictly apply to the clean commit SHAs above, not to those
+   dirty changes.

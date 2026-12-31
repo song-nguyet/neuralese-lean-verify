@@ -3,7 +3,7 @@ import NeuraleseVerify
 /-!
 # Neuralese Lean 4 Verification Suite
 
-Runs a summary of the 13-repository, machine-checked Lean 4 verification suite.
+Runs a summary of the 14-repository, machine-checked Lean 4 model suite (13 core + JEPA satellite).
 Every theorem imported here is checked by Lean's kernel during `lake build`.
 -/
 
@@ -20,7 +20,8 @@ def entries : List (String × String) :=
     ("jko-neuralese", "JKO.lean: JKO dissipation identity, per-step/trajectory energy monotonicity, Gibbs & FP mass"),
     ("jepa-neuralese", "JEPA.lean: Cauchy–Schwarz canonical correlation ≤1, zero-covariance collapse, residual variance ≥0"),
     ("neuralese-sdk", "NeuraleseSDK.lean: 52/76-byte wire layouts, SPEC_V01 header decode, keyed_mac64 tag + tamper rejection"),
-    ("neuralese-pocket-lab", "PocketLab.lean: X25519 RFC 7748 vectors #1 + DH + low-order zero, VEC_V02/03/04 headers") ]
+    ("neuralese-pocket-lab", "PocketLab.lean: X25519 RFC 7748 vectors #1 + DH + low-order zero, VEC_V02/03/04 headers"),
+    ("universal-cognitive-bus", "UniversalCognitiveBus.lean: ¬¬ sheafification idempotent on 32 masks, SO(3) Casimir norm invariance, orthogonal inner-product invariance, 16x bulk ratio") ]
 
 def main : IO Unit := do
   IO.println "Neuralese Lean 4 verification suite — machine-checked core theorems"

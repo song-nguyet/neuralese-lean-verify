@@ -1,73 +1,71 @@
 # Neuralese Lean 4 Verification Suite
 
-Bộ kiểm chứng hình thức bằng **Lean 4** cho lõi toán học của **13 repository**
-trong hệ sinh thái Neuralese `@song-nguyet` (chạy native trên Android ARM64,
-Lean v4.37.1, không cần Mathlib).
+Bộ mô hình hóa toán học bằng **Lean 4** cho lõi đại số của các repository
+Neuralese `@song-nguyet`. Bản kiểm toán 2026-12-31 chạy trên Lean
+**4.39.0-pre** stage1 build từ source (`~/projects/lean4/build/release/stage1`).
 
-- Tổng cộng: **139 định lý** trong 14 module (chưa kể 10 lemma phụ trợ trong `Basic.lean`),
-  **0 `sorry`**, **0 axiom tự thêm**.
-- Mọi định lý được kernel Lean kiểm tra khi chạy `lake build`.
-- Các phép kiểm tra số học cụ thể (ma trận hữu tỉ, vector test vector, X25519,
-  bộ lọc hữu hạn 5 thế giới, keyed MAC) dùng `decide +native` (native evaluator
-  của Lean); các định lý cấu trúc dùng chứng minh thuần (`grind`, quy nạp, `simp`).
+- **144 định lý/khai báo** trong 15 module (`Basic` + 14 module repo), **0 `sorry`**,
+  **0 axiom tự thêm**, **0 axiom `decide +native`**.
+- Mọi kiểm tra số học dùng `decide +kernel` (kernel-checked, không tin compiler).
+- `AuditMain.lean` đọc dữ liệu private của từng module và kiểm tra **toàn bộ**
+  phụ thuộc axiom bắc cầu của 144 khai báo: chỉ có `propext`,
+  `Classical.choice`, `Quot.sound`.
 
-## Chạy kiểm chứng
+## Chạy kiểm toán
 
 ```sh
 cd ~/projects/neuralese-lean-verify
 ./verify.sh
 ```
 
-`verify.sh` thực hiện:
-1. `lake build` — biên dịch toàn bộ module và kiểm tra kernel.
-2. Chạy executable `neuralese-verify` in bảng tổng hợp 13 repo.
-3. Kiểm tra không có `axiom`/`sorry` trong `NeuraleseVerify/`.
-4. `lake env lean AxiomAudit.lean` — in axiom của 32 định lý tiêu biểu
-   (xác nhận không có `sorryAx`; chỉ có axiom chuẩn của Lean và axiom
-   `decide +native` cho kiểm tra hữu hạn).
+`verify.sh`:
+1. Chạy unit test cho gate kiểm toán (`tests/`).
+2. `scripts/check_source.py` — fail nếu có `sorry`, `axiom` tự khai báo,
+   `decide +native`, `unsafe`, `@[implemented_by]`, `@[extern]`.
+3. Build toàn bộ model vào `.lake/audit-stage1/build` và chạy `AuditMain`.
+4. Kiểm tra danh sách khai báo khớp danh sách rút từ source, không thiếu/thừa/
+   trùng, và xuất `.lake/audit-stage1/summary.json`.
 
-## Độ bao phủ theo repository
+Có thể chọn toolchain: `LEAN_BIN=/path/to/lean/bin ./verify.sh`.
 
-| Repository | Module Lean | Số định lý | Nội dung được kiểm chứng |
-|---|---|---:|---|
-| `neuralese-stego-sspj` | `SSPJ.lean` | 20 | Projector trực giao `P/Q`: idempotent, `P⊥Q`, Pythagoras `‖h‖²=‖Ph‖²+‖Qh‖²`, co rút `‖Ph‖²≤‖h‖²`; SSPJ `D_{γ,σ}` giữ nguyên thành phần chính `P(Dh)=Ph`; bất biến qua mọi số hop `P(Dⁿh)=Ph`; triệt tiêu tail khi `γ=σ=0`; phân rã affine của tail. |
-| `axiom-latentshark` | `AxiomShark.lean` | 7 | Chứng thư ProofForge: `eq_sym`, `eq_trans`, `congr_arg`, `sspj_principal_zero_distortion`, `sspj_double_cascade_invariance`, `sspj_all_n_hops_invariance` theo quy nạp trên `Nat`. |
-| `holoneuralese` | `HoloNeuralese.lean` | 14 | Đại số tích chập vòng `C₄`: phần tử delta, nghịch đảo shift, `unbind` chính xác không self-noise, isometry `‖u*x‖=‖x‖`, tính nội xạ của bind; định lý trừu tượng `unbind_exact` cho mọi chiều; nhóm quay hữu tỉ `[[c,-s],[s,c]]` bảo toàn norm, hợp thành và nghịch đảo. |
-| `category-topos-neuralese` | `CategoryTopos.lean` | 10 | Mô hình 5 thế giới: đúng **9** sieve trong `Ω`; **729/729** triple thỏa Heyting exponential adjunction; đúng **7** witness phá loại trừ trung `EM`; Glivenko `¬¬(S∪¬S)=⊤`; axiom Lawvere–Tierney; chứng minh tổng quát cho poset bất kỳ (adjunction + Glivenko). |
-| `sheaf-neuralese` | `SheafCohomology.lean` | 7 | Phức đối dây chuyền `δ₁∘δ₀=0`; `H⁰=ker δ₀` đúng bằng các 0-cochain hằng; trực giao exact/coexact `⟨δ₀x, δ₁ᵀφ⟩=φ·δ₁δ₀x=0`; Hodge năng lượng Pythagoras; holonomy quay 90° không có section toàn cục khác 0. |
-| `yang-mills-rg-neuralese` | `YangMillsRG.lean` | 13 | Ma trận 3×3 hữu tỉ: `mul_assoc`, `trace_mul_comm`, cyclic trace; `SO(2)⊂SO(3)` trực giao và hợp thành; **bất biến gauge của vết Wilson plaquette** dưới `G_i` khả nghịch tùy ý; decimation Kadanoff–Wilson bảo toàn tổng điện tích. |
-| `quantum-fisher-neuralese` | `QuantumFisher.lean` | 17 | Trạng thái Bell `|Φ⁺⟩`: `Tr=1`, `<Z⊗Z>=1`, CHSH hữu tỉ góc `(3/5,4/5)` = **14/5 > 2**; kênh dephasing `Z` cục bộ (jump `Z_A, Z_B` giao hoán với `Z⊗Z`) → trạng thái chéo, CHSH = **6/5 ≤ 2**, coherence `ρ₀₃=0`, giữ `Tr=1`, `<Z⊗Z>=1`, idempotent; witness Hellinger hữu tỉ `a·b=8/9` ⇒ `d_H²=2/9`. |
-| `ads-cft-neuralese` | `AdSCFT.lean` | 9 | Boost Lorentz hữu tỉ bảo toàn dạng hyperboloid `Q=t²−x²−y²` và dạng song tuyến Minkowski (bất biến khoảng cách hyperbolic); Givens `[[c,-s],[s,c]]` trực giao, bảo toàn norm, nghịch đảo tái tạo chính xác biên (MERA holographic reconstruction); tỉ lệ nén MERA `64/4=16`. |
-| `koopman-neuralese` | `KoopmanMFG.lean` | 11 | Toán tử Koopman `K_F g = g∘F` tuyến tính; `K_Fⁿ g = g∘Fⁿ`; **EDMD exact linearization**: nếu `T(Ψ(x))=Ψ(F(x))` thì `Tⁿ(Ψ(x))=Ψ(Fⁿ(x))` cho mọi `n`; Boltzmann policy chuẩn hóa tổng 1; bảo toàn khối lượng Fokker–Planck; lift 9 chiều có độ dài 9. |
-| `jko-neuralese` | `JKO.lean` | 6 | Bước proximal JKO cho thế bậc hai `V=kx²/2`: `x⁺=x/(1+τk)`; đẳng thức tiêu tán `V(x)−V(x⁺)−(x⁺−x)²/(2τ)=τk²(x⁺)²(1+τk)/2 ≥ 0`; năng lượng không tăng dọc mọi quỹ đạo hữu hạn; bảo toàn khối lượng; Gibbs 2 trạng thái chuẩn hóa. |
-| `jepa-neuralese` | `JEPA.lean` | 5 | Cauchy–Schwarz hữu tỉ 2 chiều; hệ quả tương quan chuẩn hóa sau whitening `ρ² ≤ 1`; chế độ collapse: cross-covariance bằng 0 ⇒ phổ chuẩn hóa bằng 0; phương sai dư của predictor tuyến tính tối ưu `≥ 0`. |
-| `neuralese-sdk` | `NeuraleseSDK.lean` | 12 | Độ dài khung 52B (v0.1) và 76B (v0.2–v0.4) từ phân rã trường; phiên bản dây `0x02..0x05`; giải mã header `SPEC_V01_HEX` (magic `NTP2`, version `0x02`, flags `0x1f`, dims `(64,4,4)`, witness mask `0x3ff`, CHSH×10⁴ `14142`, Heyting `729`); cảng Lean của `keyed_mac64` khớp tag `0x22f6b2d92560dc5e` và **từ chối frame đã lật 1 bit payload**. |
-| `neuralese-pocket-lab` | `PocketLab.lean` | 8 | Cảng Lean RFC 7748 X25519: vector #1 (RFC 7748 §5.2), bí mật chung Alice/Bob (§6.1), public key Alice/Bob, khóa công khai low-order toàn 0 → bí mật toàn 0 (guard từ chối); header 3 vector nhúng `VEC_V02/03/04`: đủ 76B, magic `NTP2`, version `0x03/0x04/0x05`, flags `0x1f`, bit MERA bật, dims 64/4. |
-| (nền tảng) | `Basic.lean` | 10 | Lemma hữu tỉ dùng chung: bình phương không âm, thương không âm/dương, thứ tự hiệu. |
+## Phạm vi và kết quả kiểm toán
 
-`neuralese-remediation` là bản snapshot sao chép của 13 repo trên (không có mã
-riêng), nên được kiểm chứng bởi chính 13 module này. `holoneuralese-science`
-(remote mới, chỉ chứa script thực nghiệm benchmark) không nằm trong 13 repo lõi
-và không được mô hình hóa ở đây.
+Báo cáo chi tiết theo từng repo, commit SHA, phát hiện và giới hạn:
+**[AUDIT.md](AUDIT.md)**.
 
-## Kết quả kiểm chứng
+Tóm tắt:
 
-```
-lake build → Build completed successfully (52 jobs)     (~15 s, 7 nhân ARM64)
-./.lake/build/bin/neuralese-verify → Repositories covered: 13
-AxiomAudit.lean → 32 định lý tiêu biểu, không có sorryAx
-```
+| Repository | Module | Định lý | Kết quả mô hình Lean | Điểm chưa được chứng minh |
+|---|---|---:|---|---|
+| `neuralese-stego-sspj` | `SSPJ.lean` | 20 | Projector 2-D, SSPJ giữ `V_∥`, bất biến mọi hop, triệt tail | Định nghĩa `sspj` đã "bake in" bảo toàn principal; không chứng minh Gram-SVD/RFFT/high-D hay kết quả KL/thực nghiệm |
+| `axiom-latentshark` | `AxiomShark.lean` | 7 | Chứng thư `eq_sym/trans`, SSPJ 1/2/n-hop | Không kiểm chứng parser/kernel De Bruijn của ProofForge thật; dùng model SSPJ 2-D |
+| `holoneuralese` | `HoloNeuralese.lean` | 14 | Tích chập vòng `C₄`, shift unitary, round-trip, isometry; rotation 2×2 | `unbind_exact_abstract` giả định đã có nghịch đảo; không chứng minh RFFT/HRR 1024-D, consensus, crypto, MCP |
+| `category-topos-neuralese` | `CategoryTopos.lean` | 10 | Đúng 9 sieve, 729/729 Heyting adjunction, 7 EM failures, Glivenko, một phần LT | Thiếu axiom meet-preservation của Lawvere–Tierney trong `lawvere_tierney_axioms`; không gồm Kan horn/π₂, monoidal numerical |
+| `sheaf-neuralese` | `SheafCohomology.lean` | 7 | Triangle vô hướng: `δ₁δ₀=0`, `H⁰` hằng, exact/coexact ±, Hodge split có điều kiện, holonomy 90° | Không chứng minh sheaf `O(d)` tổng quát, pseudoinverse/rank/Betti, Hodge decomposition được xây dựng thực sự |
+| `yang-mills-rg-neuralese` | `YangMillsRG.lean` | 13 | Ma trận 3×3: cyclic trace, gauge invariance của Wilson plaquette, `SO(2)` xy rotation, pair-sum bảo toàn | Không gồm full SO(3) Rodrigues, gradient flow, RG 5-octave thật, kết quả annealing 99.99% |
+| `quantum-fisher-neuralese` | `QuantumFisher.lean` | 17 | CHSH hữu tỉ 3-4-5: `14/5>2`; dephase rời rạc: `6/5≤2`, giữ trace/ZZ, idempotent; Hellinger witness | Repo dùng `2√2`/`√2` với GKSL ODE + RK4; không chứng minh PDE, QFI/SLD/QCRB, geodesic integration, natural gradient |
+| `ads-cft-neuralese` | `AdSCFT.lean` | 9 | Boost Lorentz hữu tỉ bảo toàn Q/Minkowski; Givens 2×2 trực giao/tái tạo; `64/4=16` | Không chứng minh entropy log Ryu–Takayanagi, strong subadditivity, mạng MERA 64→4 bốn tầng |
+| `koopman-neuralese` | `KoopmanMFG.lean` | 11 | Pullback tuyến tính, EDMD conditional exact linearization, policy chuẩn hóa, mass 2-cell | `T(Ψx)=Ψ(Fx)` là giả thiết; không chứng minh fit EDMD/ridge/hồi quy hay Nash exploitability |
+| `jko-neuralese` | `JKO.lean` | 6 | Thế bậc hai `kx²/2`: proximal step, tiêu tán năng lượng mọi bước; mass 2-cell; Gibbs 2-outcome | Không có log entropy/Helmholtz thực, double-well Kramers, PDE 1D/2D, Schrödinger bridge/Sinkhorn, W2 |
+| `jepa-neuralese` (satellite) | `JEPA.lean` | 5 | Cauchy–Schwarz 2-sample, canonical corr `≤1`, collapse 0, residual variance `≥0` | Không chứng minh Rust f32 Jacobi/whitening/CCA đa chiều, transfer tasks hay benchmark 20-seed; working tree có sửa đổi sẵn |
+| `neuralese-sdk` | `NeuraleseSDK.lean` | 12 | Layout 52/76B, header `SPEC_V01`, port `keyed_mac64` khớp tag + tamper | Chỉ v0.1; chưa port HMAC-SHA256 v0.2, HKDF/ChaCha20-Poly1305 v0.3, X25519/epoch v0.4, proxy/safetensors/MCP |
+| `neuralese-pocket-lab` | `PocketLab.lean` | 8 | X25519 vector RFC 7748 §5.2, DH §6.1, public keys, low-order zero; header `VEC_V02/03/04` | Repo tuyên bố 15/15 self-test; mới 4 nhóm crypto/header; thiếu HMAC/HKDF/ChaCha20/Poly1305/AEAD/decrypt/reflection + app Android |
+| `universal-cognitive-bus` | `UniversalCognitiveBus.lean` | 5 | `¬¬` sheafify idempotent 32 mask + top; xy-rotation bảo toàn norm 3-vector; inner-product 2-D; ratio 16 | Không gồm MERA 64-D, full SO(3) Casimir, checkpoint `K=3`, C15 erasure, NeuraleseBench-v2 |
+| (nền tảng) | `Basic.lean` | 10 | Lemma hữu tỉ dùng chung | không phải định lý của repo |
 
-## Giới hạn (trung thực)
+Tổng: **144** khai báo (Basic 10 + 134 định lý repo/model); `neuralese-remediation`
+là snapshot sao chép không có mã riêng; `holoneuralese-science` là workbench
+benchmark, không có mô hình Lean.
 
-- Đây là **mô hình hóa lõi toán học** trên `Rat`/mô hình hữu hạn chính xác,
-  không phải chứng minh toàn bộ mã nguồn Rust/Python/WASM/Android của từng repo.
-- Các tuyên bố thực nghiệm (RMSE, phần trăm, thời gian, benchmark trên LLM thật,
-  kết quả huấn luyện, đo TPR/FPR...) **không** được Lean xác nhận; chúng phụ
-  thuộc dữ liệu/trọng số và tái lập thực nghiệm.
-- Một số định lý số học cụ thể dùng `decide +native`; axiom native tương ứng
-  được liệt kê tường minh trong `AxiomAudit.lean`.
-- `neuralese-pocket-lab`: 4/15 mục crypto self-test được cảng sang Lean (X25519
-  RFC vectors + 3 vector khung NTP); 11 mục còn lại (HMAC/HKDF/ChaCha20/
-  Poly1305/AEAD/decrypt vectors) vẫn do bộ test JS gốc kiểm tra, chưa cảng đủ
-  sang Lean.
+## Giới hạn quan trọng
+
+- Đây là **mô hình toán học rút gọn**, không phải chứng minh refinement/implementation
+  equivalence với Rust/Python/JavaScript/WASM/Android.
+- Một số định lý gần như tautology theo thiết kế model (ví dụ SSPJ giữ nguyên
+  thành phần principal, JKO chỉ thế bậc hai, Holo giả định nghịch đảo).
+  `AUDIT.md` ghi rõ từng trường hợp.
+- Kết quả thực nghiệm (benchmark, LLM, RMSE, thời gian, accuracy, 15/15 vector,
+  TPR/FPR...) **không được Lean xác nhận** và chưa được chạy lại trong audit này.
+- Tại thời điểm audit, `jepa-neuralese` và `neuralese-sdk` có sửa đổi working
+  tree từ trước, `jko-neuralese` có file untracked; audit không động vào chúng.
+- Đã nâng từ 13 repo ban đầu lên đủ 13 core repo + satellite JEPA = 14 module repo.

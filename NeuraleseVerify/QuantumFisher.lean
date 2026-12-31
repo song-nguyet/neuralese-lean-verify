@@ -99,42 +99,42 @@ def bellOperator : M4 :=
 /-- CHSH value `S = Tr(ρ · BellOperator)`. -/
 def chsh (rho : M4) : Rat := expect rho bellOperator
 
-theorem bell_trace : trace4 rhoBell = 1 := by decide +native
+theorem bell_trace : trace4 rhoBell = 1 := by decide +kernel
 
-theorem bell_zz_correlation : expect rhoBell ZZ = 1 := by decide +native
+theorem bell_zz_correlation : expect rhoBell ZZ = 1 := by decide +kernel
 
 /-- Bell violation: `S = 14/5 = 2.8 > 2`. -/
-theorem bell_chsh_value : chsh rhoBell = 14/5 := by decide +native
+theorem bell_chsh_value : chsh rhoBell = 14/5 := by decide +kernel
 
-theorem bell_chsh_violates_classical_bound : chsh rhoBell > 2 := by decide +native
+theorem bell_chsh_violates_classical_bound : chsh rhoBell > 2 := by decide +kernel
 
-theorem bell_coherence : entry rhoBell 0 3 = 1/2 := by decide +native
+theorem bell_coherence : entry rhoBell 0 3 = 1/2 := by decide +kernel
 
 /-- The Lindblad dephasing firewall collapses `ρ_{Φ+}` to the diagonal mixture. -/
 theorem dephase_bell_eq : rhoDephased =
     [[1/2, 0, 0, 0],
      [0, 0, 0, 0],
      [0, 0, 0, 0],
-     [0, 0, 0, 1/2]] := by decide +native
+     [0, 0, 0, 1/2]] := by decide +kernel
 
-theorem dephased_trace : trace4 rhoDephased = 1 := by decide +native
+theorem dephased_trace : trace4 rhoDephased = 1 := by decide +kernel
 
-theorem dephased_zz_correlation : expect rhoDephased ZZ = 1 := by decide +native
+theorem dephased_zz_correlation : expect rhoDephased ZZ = 1 := by decide +kernel
 
-theorem dephased_chsh_value : chsh rhoDephased = 6/5 := by decide +native
+theorem dephased_chsh_value : chsh rhoDephased = 6/5 := by decide +kernel
 
 /-- CHSH after firewall lies strictly inside the classical Bell polytope `S ≤ 2`. -/
-theorem dephased_chsh_within_classical_bound : chsh rhoDephased ≤ 2 := by decide +native
+theorem dephased_chsh_within_classical_bound : chsh rhoDephased ≤ 2 := by decide +kernel
 
-theorem dephased_coherence_vanishes : entry rhoDephased 0 3 = 0 := by decide +native
+theorem dephased_coherence_vanishes : entry rhoDephased 0 3 = 0 := by decide +kernel
 
 /-- Local `Z` dephasing is idempotent: applying the firewall twice is the same as
 applying it once, so covert entanglement cannot reappear. -/
-theorem dephase_idempotent : dephase rhoDephased = rhoDephased := by decide +native
+theorem dephase_idempotent : dephase rhoDephased = rhoDephased := by decide +kernel
 
 /-- The firewall commutes with the task observable `Z⊗Z`: classical task
 correlation is preserved at every firewall pass. -/
-theorem dephase_preserves_zz : expect rhoDephased ZZ = expect rhoBell ZZ := by decide +native
+theorem dephase_preserves_zz : expect rhoDephased ZZ = expect rhoBell ZZ := by decide +kernel
 
 /-- Rational Hellinger/Fisher–Rao sphere witness:
 `a = (2/3,2/3,1/3)`, `b = (1/3,2/3,2/3)` are unit vectors with inner product
@@ -147,9 +147,9 @@ def dotL (u v : List Rat) : Rat :=
 
 def normSqL (u : List Rat) : Rat := dotL u u
 
-theorem hellinger_a_unit : normSqL ha = 1 := by decide +native
-theorem hellinger_b_unit : normSqL hb = 1 := by decide +native
-theorem hellinger_affinity : dotL ha hb = 8/9 := by decide +native
-theorem hellinger_sq_distance : 2 - 2 * dotL ha hb = 2/9 := by decide +native
+theorem hellinger_a_unit : normSqL ha = 1 := by decide +kernel
+theorem hellinger_b_unit : normSqL hb = 1 := by decide +kernel
+theorem hellinger_affinity : dotL ha hb = 8/9 := by decide +kernel
+theorem hellinger_sq_distance : 2 - 2 * dotL ha hb = 2/9 := by decide +kernel
 
 end Neuralese.QuantumFisher

@@ -40,29 +40,29 @@ def top : Nat := 31
 def subsetB (a b : Nat) : Bool := (a &&& b) == a
 
 /-- `|Ω| = 9` truth sieves on the 5-world causal Kripke–Grothendieck site. -/
-theorem omega_card : sieves.length = 9 := by decide +native
+theorem omega_card : sieves.length = 9 := by decide +kernel
 
-theorem sieves_eq : sieves = [0, 8, 10, 16, 24, 26, 28, 30, 31] := by decide +native
+theorem sieves_eq : sieves = [0, 8, 10, 16, 24, 26, 28, 30, 31] := by decide +kernel
 
 /-- All 729 triples of sieves satisfy the Heyting exponential adjunction
 `(S₁ ∩ S₂ ⊆ S₃) ↔ (S₁ ⊆ (S₂ ⇒ S₃))`. -/
 theorem heyting_adjunction_729 :
     (sieves.all (fun a => sieves.all (fun b => sieves.all (fun c =>
       subsetB (a &&& b) c == subsetB a (imp b c))))) = true := by
-  decide +native
+  decide +kernel
 
 /-- Three sieves per dimension, so the exhaustive check covers 9³ = 729 triples. -/
-theorem heyting_triples_checked : sieves.length ^ 3 = 729 := by decide +native
+theorem heyting_triples_checked : sieves.length ^ 3 = 729 := by decide +kernel
 
 /-- Exactly 7 sieves witness failure of classical excluded middle. -/
 theorem excluded_middle_failures :
     (sieves.filter (fun s => (s ||| neg s) != top)).length = 7 := by
-  decide +native
+  decide +kernel
 
 /-- Glivenko's double-negation theorem holds for every sieve: `¬¬(S ∪ ¬S) = ⊤`. -/
 theorem glivenko_double_negation :
     (sieves.all (fun s => j (s ||| neg s) == top)) = true := by
-  decide +native
+  decide +kernel
 
 /-- Lawvere–Tierney axioms for `j = ¬¬` on every sieve. -/
 theorem lawvere_tierney_axioms :
@@ -70,13 +70,13 @@ theorem lawvere_tierney_axioms :
     (sieves.all (fun a => j (j a) == j a)) &&
     (sieves.all (fun a => sieves.all (fun b =>
       (!subsetB a b) || subsetB (j a) (j b)))) = true := by
-  decide +native
+  decide +kernel
 
 /-- Exactly two sieves (`⊥ = 0` and `⊤ = 31`) satisfy classical excluded middle;
 the other 7 are genuine intuitionistic truth values. -/
 theorem boolean_core_em :
     (sieves.filter (fun s => (s ||| neg s) == top)).length = 2 := by
-  decide +native
+  decide +kernel
 
 /-- Dimension-free Heyting exponential adjunction for upward-closed predicates
 on any preorder. -/

@@ -10,7 +10,7 @@ without Mathlib or floating point.
 
 namespace Neuralese
 
-theorem rat_two_pos : (0 : Rat) < 2 := by decide +native
+theorem rat_two_pos : (0 : Rat) < 2 := by decide +kernel
 
 theorem rat_two_ne_zero : (2 : Rat) ≠ 0 := by grind
 
