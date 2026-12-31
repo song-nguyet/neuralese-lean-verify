@@ -42,4 +42,10 @@ theorem sspj_all_n_hops_zero_distortion (gamma sigma : Rat) (xi h : V2) (n : Nat
   rw [sspj_all_n_hops_invariance]
   rfl
 
+/-- All-n-hop firewall principal invariance in arbitrary finite dimension
+`Fin n → Rat` (generalizing the 2-D ProofForge certificate). -/
+theorem sspj_all_n_hops_general {n r : Nat} (gamma sigma : Rat) (xi h : Vn n) (k : Nat) :
+    Pn r (iterN (sspjn r gamma sigma · xi) k h) = Pn r h :=
+  sspjn_iterate_principal gamma sigma xi h k
+
 end Neuralese.AxiomShark

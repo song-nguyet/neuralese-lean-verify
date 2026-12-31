@@ -114,3 +114,78 @@ theorem sspj_additive (gamma sigma : Rat) (u v xi : V2) :
   grind
 
 end Neuralese.SSPJ
+
+namespace Neuralese.SSPJ
+
+/-! ### General finite-dimensional SSPJ model
+
+The 2-D `V2` model above is kept for the minimal examples; these definitions
+model an arbitrary finite coordinate space `Fin n → Rat` with a principal
+subspace cut at coordinate `r` (0 ≤ r ≤ n).  All facts below are pointwise and
+therefore kernel-checkable without any sum/eigenbasis machinery. -/
+
+abbrev Vn (n : Nat) := Fin n → Rat
+
+def Pn {n : Nat} (r : Nat) (h : Vn n) : Vn n :=
+  fun i => if i.val < r then h i else 0
+
+def Qn {n : Nat} (r : Nat) (h : Vn n) : Vn n :=
+  fun i => if i.val < r then 0 else h i
+
+def addn {n : Nat} (u v : Vn n) : Vn n := fun i => u i + v i
+def smuln {n : Nat} (c : Rat) (u : Vn n) : Vn n := fun i => c * u i
+
+def sspjn {n : Nat} (r : Nat) (gamma sigma : Rat) (h xi : Vn n) : Vn n :=
+  fun i => if i.val < r then h i else gamma * h i + sigma * xi i
+
+theorem Pn_idem {n r : Nat} (h : Vn n) : Pn r (Pn r h) = Pn r h := by
+  funext i; by_cases hi : i.val < r <;> simp [Pn, hi] <;> grind
+
+theorem Qn_idem {n r : Nat} (h : Vn n) : Qn r (Qn r h) = Qn r h := by
+  funext i; by_cases hi : i.val < r <;> simp [Qn, hi] <;> grind
+
+theorem Pn_Qn_zero {n r : Nat} (h : Vn n) : Pn r (Qn r h) = fun _ => 0 := by
+  funext i; by_cases hi : i.val < r <;> simp [Pn, Qn, hi] <;> grind
+
+theorem Qn_Pn_zero {n r : Nat} (h : Vn n) : Qn r (Pn r h) = fun _ => 0 := by
+  funext i; by_cases hi : i.val < r <;> simp [Pn, Qn, hi] <;> grind
+
+theorem Pn_add {n r : Nat} (u v : Vn n) : Pn r (addn u v) = addn (Pn r u) (Pn r v) := by
+  funext i; by_cases hi : i.val < r <;> simp [Pn, addn, hi] <;> grind
+
+theorem Qn_add {n r : Nat} (u v : Vn n) : Qn r (addn u v) = addn (Qn r u) (Qn r v) := by
+  funext i; by_cases hi : i.val < r <;> simp [Qn, addn, hi] <;> grind
+
+theorem Pn_smul {n r : Nat} (c : Rat) (u : Vn n) :
+    Pn r (smuln c u) = smuln c (Pn r u) := by
+  funext i; by_cases hi : i.val < r <;> simp [Pn, smuln, hi] <;> grind
+
+theorem Qn_smul {n r : Nat} (c : Rat) (u : Vn n) :
+    Qn r (smuln c u) = smuln c (Qn r u) := by
+  funext i; by_cases hi : i.val < r <;> simp [Qn, smuln, hi] <;> grind
+
+theorem orth_decomp_n {n r : Nat} (h : Vn n) : h = addn (Pn r h) (Qn r h) := by
+  funext i; by_cases hi : i.val < r <;> simp [Pn, Qn, addn, hi] <;> grind
+
+theorem sspjn_principal_invariance {n r : Nat} (gamma sigma : Rat) (h xi : Vn n) :
+    Pn r (sspjn r gamma sigma h xi) = Pn r h := by
+  funext i; by_cases hi : i.val < r <;> simp [Pn, sspjn, hi] <;> grind
+
+def iterN {α : Type} (f : α → α) : Nat → α → α
+  | 0, x => x
+  | k + 1, x => f (iterN f k x)
+
+theorem sspjn_iterate_principal {n r : Nat} (gamma sigma : Rat) (xi h : Vn n) (k : Nat) :
+    Pn r (iterN (sspjn r gamma sigma · xi) k h) = Pn r h := by
+  induction k generalizing h with
+  | zero => rfl
+  | succ k ih =>
+    simp only [iterN]
+    rw [sspjn_principal_invariance]
+    exact ih h
+
+theorem sspjn_kills_tail {n r : Nat} (h xi : Vn n) :
+    Qn r (sspjn r 0 0 h xi) = fun _ => 0 := by
+  funext i; by_cases hi : i.val < r <;> simp [Qn, sspjn, hi] <;> grind
+
+end Neuralese.SSPJ
