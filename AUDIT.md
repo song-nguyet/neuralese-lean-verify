@@ -294,7 +294,7 @@ core tests and CLI `verify-all` commands were executed successfully:
 | `holoneuralese` | Python 12 passed; Rust 37.5s build/test exit 0 | 12 tests OK |
 | `neuralese-stego-sspj` | Python 5 passed | unittest discover OK |
 | `neuralese-pocket-lab` | Node 15/15 crypto vectors + 7/7 academy assets | exit 0 |
-| `neuralese-sdk` | Python `test_ntp04_x25519_conformance.py` | exact parity + HTTP interop checks OK |
+| `neuralese-sdk` | Rust `cargo test --release` 42/42 passed | Python `test_ntp04_x25519_conformance.py` exact parity + HTTP interop checks OK |
 
 A full `cargo test --release` (including integration/doc tests) across all Rust
 repositories found one real failure in `jepa-neuralese`:
