@@ -296,9 +296,11 @@ core tests and CLI `verify-all` commands were executed successfully:
 | `neuralese-pocket-lab` | Node 15/15 crypto vectors + 7/7 academy assets | exit 0 |
 | `neuralese-sdk` | Python `test_ntp04_x25519_conformance.py` | exact parity + HTTP interop checks OK |
 
-No failure was observed in these real-code checks. `jepa-neuralese` full
-benchmark suite and checkpoint-based LLM experiments were not rerun (needs
-base LLM weights/GPU time); its Rust core was not part of this run.
+No failure was observed in these real-code checks. `jepa-neuralese` Rust
+`cargo test --release --lib` exit 0, spectral 4/4, world 15/15,
+`jepa-cli verify-all ./artifacts` exit 0, and Python artifact suite 16/16
+passed. Checkpoint-based LLM experiments (C15, 30-layer relay) were not rerun
+(need base LLM weights/download and GPU time).
 
 ## Remaining hard gaps after this fix pass
 
