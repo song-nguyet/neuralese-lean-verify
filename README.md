@@ -69,4 +69,5 @@ benchmark, không có mô hình Lean.
 - Tại thời điểm audit, `jepa-neuralese` và `neuralese-sdk` có sửa đổi working
   tree từ trước, `jko-neuralese` có file untracked; audit không động vào chúng.
 - Đã nâng từ 13 repo ban đầu lên đủ 13 core repo + satellite JEPA = 14 module repo.
+- Đã chạy thêm functional checks upstream (2026-12-31): Pocket Lab Node `15/15 crypto vectors` và `7/7 academy assets`; SDK Python `test_ntp04_x25519_conformance.py` pass (RFC 7748 exact, Rust/Python frame parity, HTTP handshake/replay/tamper/reflection/epoch checks). Chi tiết trong [AUDIT.md](AUDIT.md).
 - Đã sửa trong audit 2026-12-31: thêm meet-preservation LT, Hodge decomposition tường minh cho Sheaf triangle, CHSH `√2` chính xác thay cho witness hữu tỉ.

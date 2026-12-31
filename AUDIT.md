@@ -253,3 +253,35 @@ workbench, not one of the 13 core repos.
    JKO had two untracked Python files at audit time. The audit did not modify
    them; results strictly apply to the clean commit SHAs above, not to those
    dirty changes.
+
+## Upstream functional checks run on 2026-12-31
+
+In addition to the Lean model audit, the following existing repository checks
+were executed on the machine and passed:
+
+```text
+cd neuralese-pocket-lab && node tests/ntp_inspector.test.js
+  → ntp_inspector: 15/15 crypto vectors + Android hardening + claim scope OK
+cd neuralese-pocket-lab && node tests/academy_assets.test.js
+  → academy_assets: 7/7 mirror files, 8 manifest entries, ... OK
+cd neuralese-sdk && PYTHONPATH=python python3 tests/test_ntp04_x25519_conformance.py
+  → x25519_rfc7748_exact true; ntp04 Rust/Python epoch0 seq1 byte-exact true;
+    live HTTP handshake, low-order reject, replay/tamper/reflection/epoch rotate tests true
+```
+
+These are **functional/interoperability checks of the existing JavaScript and
+Python/Rust test harnesses**, not Lean proofs and not a rerun of LLM/benchmark
+experiments. The remaining Rust/Python empirical suites, checkpoint-based
+results, C15 erasure probe, and 30-layer relay benchmarks were not rerun here.
+
+## Remaining hard gaps after this fix pass
+
+- Full PocketLab 15-vector port to Lean was **not** added: SHA-256/native
+  crypto over the Lean kernel evaluator is too slow for `decide +kernel`, and
+  the model gate rejects native axioms. The JS suite above is the evidence for
+  those 15 vectors; the Lean module covers X25519 and the three frame headers.
+- Full SDK NTP v0.2–v0.4 codec/proxy/safetensors/MCP verification remains open.
+- Continuous GKSL ODE/RK4, QCRB/QFI, RT entropy, JKO log-entropy/PDE,
+  full SO(3) Rodrigues/RG, general O(d) sheaf, EDMD fitting/ridge, and
+  learned-bus/LLM empirical claims remain outside the current Lean model.
+
