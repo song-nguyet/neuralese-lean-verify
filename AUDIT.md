@@ -304,8 +304,12 @@ passed. The real `jko-neuralese/python/full_30layer_latent_cot_benchmark.py` (Sm
 2026-12-31 (26.8 s): direct top-5 100%, COCONUT 75%, JKO 4-particle 100%,
 post-SSPJ utility 68.75%, L0→L30 bit accuracy 53.52%/52.34% before/after,
 L15→L30 81.25%/52.34%. Generated timing artifacts were restored so the
-repository working tree was not changed. The C15/bus benchmark requires a
-GPT-2 cache and was not rerun.
+repository working tree was not changed. The C15/bus benchmark (`universal-cognitive-bus/python/run_neuralesebench_v2_and_split_privacy.py`)
+was also rerun successfully (239.6 s, cached GPT-2/Qwen2.5/SmolLM2 embeddings):
+blind top1/top5 0.0/0.0, unit Procrustes 0.0/6.25, trained K=3 bus 31.25/68.75,
+oracle text 68.75/87.5; split privacy raw L4 inversion 81.25% → scrubbed 0.0%,
+raw split L29 top1/top5 68.75/87.5 → scrubbed 68.75/81.25, checkpoint 10.22 MB.
+Generated JSON/PNG artifacts were restored so the working tree was not changed.
 
 ## Remaining hard gaps after this fix pass
 
