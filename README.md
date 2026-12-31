@@ -82,4 +82,4 @@ build thành công bằng stage1 4.39.0-pre. Các repo đã push lên `main`:
 `neuralese-pocket-lab`, `neuralese-stego-sspj`, `quantum-fisher-neuralese`,
 `sheaf-neuralese`, `yang-mills-rg-neuralese`; `neuralese-sdk` và
 `universal-cognitive-bus` được đẩy qua nhánh `lean-verification` do working tree
-có thay đổi sẵntrên nhánh `main`.
+có thay đổi sẵn trên nhánh `main`.
