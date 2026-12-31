@@ -71,3 +71,15 @@ benchmark, không có mô hình Lean.
 - Đã nâng từ 13 repo ban đầu lên đủ 13 core repo + satellite JEPA = 14 module repo.
 - Đã chạy thêm functional checks upstream (2026-12-31): Pocket Lab Node `15/15 crypto vectors` và `7/7 academy assets`; SDK Python `test_ntp04_x25519_conformance.py` pass; toàn bộ Rust core tests + CLI verify-all của 9 repo core pass; `holoneuralese` Python 12/12, `neuralese-stego-sspj` Python 5/5; JEPA Rust tests + spectral 4/4 + world 15/15 + CLI + Python 16/16 pass. Chi tiết trong [AUDIT.md](AUDIT.md).
 - Đã sửa trong audit 2026-12-31: thêm meet-preservation LT, Hodge decomposition tường minh cho Sheaf triangle, CHSH `√2` chính xác thay cho witness hữu tỉ.
+
+## Đóng góp vào từng repository
+
+Mỗi repo Neuralese đã có thư mục `lean/` riêng chứa module Lean tương ứng,
+`Basic.lean`, `lakefile.toml`, `.gitignore` và README hướng dẫn; tất cả đã được
+build thành công bằng stage1 4.39.0-pre. Các repo đã push lên `main`:
+`ads-cft-neuralese`, `axiom-latentshark`, `category-topos-neuralese`,
+`holoneuralese`, `jepa-neuralese`, `jko-neuralese`, `koopman-neuralese`,
+`neuralese-pocket-lab`, `neuralese-stego-sspj`, `quantum-fisher-neuralese`,
+`sheaf-neuralese`, `yang-mills-rg-neuralese`; `neuralese-sdk` và
+`universal-cognitive-bus` được đẩy qua nhánh `lean-verification` do working tree
+có thay đổi sẵntrên nhánh `main`.
