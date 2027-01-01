@@ -59,3 +59,17 @@ example {n : Nat} (u v : Fin n → Rat) (lambda : Rat) :
 example {n : Nat} (u v : Fin n → Rat) (lambda : Rat) (h : 0 < lambda) :
     ridgeCorrSq u v lambda = 0 ↔ dotFin u v = 0 := ridge_corr_sq_eq_zero_iff u v lambda h
 example : dotFin zeroPredictor ridgeTarget = 0 := by decide +kernel
+example {n : Nat} (u w v : Fin n → Rat) :
+    dotFin (fun i => u i + w i) v = dotFin u v + dotFin w v := dotFin_add_left u w v
+example {n : Nat} (c : Rat) (u v : Fin n → Rat) :
+    dotFin (fun i => c * u i) v = c * dotFin u v := dotFin_smul_left c u v
+example {n : Nat} (c : Rat) (u v : Fin n → Rat) :
+    dotFin u (fun i => c * v i) = c * dotFin u v := dotFin_smul_right c u v
+example {n : Nat} (u v : Fin n → Rat) (lambda : Rat) :
+    ridgeCorrSq (fun i => -u i) v lambda = ridgeCorrSq u v lambda :=
+  ridge_corr_sq_neg_left u v lambda
+example {n : Nat} (u v : Fin n → Rat) (lambda : Rat) :
+    ridgeCorrSq u (fun i => -v i) lambda = ridgeCorrSq u v lambda :=
+  ridge_corr_sq_neg_right u v lambda
+example : ridgeCorrSq (fun i => -predictor i) ridgeTarget 1 = 4 / 9 := by decide +kernel
+example : ridgeCorrSq predictor (fun i => -ridgeTarget i) 1 = 4 / 9 := by decide +kernel
