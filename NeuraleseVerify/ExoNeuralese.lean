@@ -336,4 +336,52 @@ theorem admitPacket_preserves_seen (seen : List Nat) (id x : Nat)
   · simp [admitPacket, hid]
   · exact List.mem_cons_of_mem _ hx
 
+theorem admitPacket_new_nodup (seen : List Nat) (id : Nat)
+    (hnd : seen.Nodup) (h : id ∉ seen) :
+    ∃ seen', admitPacket seen id = some seen' ∧ seen'.Nodup := by
+  refine ⟨id :: seen, ?_, ?_⟩
+  · simp [admitPacket, h]
+  · exact List.nodup_cons.mpr ⟨h, hnd⟩
+
+theorem admitPacket_new_length (seen : List Nat) (id : Nat)
+    (h : id ∉ seen) :
+    ∃ seen', admitPacket seen id = some seen' ∧ seen'.length = seen.length + 1 := by
+  refine ⟨id :: seen, ?_, ?_⟩
+  · simp [admitPacket, h]
+  · simp
+
+/-- Byte offsets of the nine Exo-Neuralese frame fields. -/
+def fieldOffset : Nat → Nat
+  | 0 => 0
+  | 1 => 4
+  | 2 => 5
+  | 3 => 6
+  | 4 => 10
+  | 5 => 14
+  | 6 => 22
+  | 7 => 46
+  | 8 => 52
+  | _ => 64
+
+/-- Byte widths of the nine Exo-Neuralese frame fields. -/
+def fieldSize : Nat → Nat
+  | 0 => 4
+  | 1 => 1
+  | 2 => 1
+  | 3 => 4
+  | 4 => 4
+  | 5 => 8
+  | 6 => 24
+  | 7 => 6
+  | 8 => 12
+  | _ => 0
+
+/-- Consecutive frame fields are contiguous: each offset plus its size is the
+next field's offset. -/
+theorem frame_field_offsets_contiguous :
+    (List.range 9).all (fun i => fieldOffset i + fieldSize i == fieldOffset (i + 1)) = true := by
+  decide +kernel
+
+theorem frame_field_offsets_end : fieldOffset 9 = 64 := by decide
+
 end Neuralese.Exo
