@@ -48,7 +48,7 @@ theorem encXor_recover_12 (a b : Nat) :
 def parity4 (x : Nat) : Nat :=
   ((x % 2) + ((x / 2) % 2) + ((x / 4) % 2) + ((x / 8) % 2)) % 2
 
-def flipBit (x b : Nat) : Nat := Nat.xor x (2^b)
+def flipBit (x b : Nat) : Nat := x ^^^ 2^b
 
 /-- Any single-bit radiation flip changes the parity of a 4-bit word. -/
 theorem parity_detects_single_flip :
@@ -238,6 +238,43 @@ theorem parityW_flip_bit (w x b : Nat) (hb : b < w) :
       have hih := ih hbw
       simp only [parityW, hih, htop]
       exact Bool.not_xor (parityW w x) (x.testBit w)
+
+def oddB : Nat → Bool
+  | 0 => false
+  | n + 1 => !oddB n
+
+/-- Radiation model: applying a list of in-range bit flips toggles parity exactly
+when the number of flips is odd. -/
+theorem parityW_fold_flip (w x : Nat) (bs : List Nat)
+    (hall : ∀ b ∈ bs, b < w) :
+    parityW w (bs.foldl flipBit x) =
+      Bool.xor (parityW w x) (oddB bs.length) := by
+  induction bs generalizing x with
+  | nil => simp [oddB]
+  | cons b bs ih =>
+    have hb : b < w := hall b List.mem_cons_self
+    have htail : ∀ c ∈ bs, c < w := by
+      intro c hc
+      exact hall c (List.mem_cons_of_mem _ hc)
+    have ih' := ih (x ^^^ 2^b) htail
+    change parityW w (List.foldl flipBit (x ^^^ 2^b) bs) =
+      Bool.xor (parityW w x) (!oddB bs.length)
+    rw [ih']
+    change Bool.xor (parityW w (x ^^^ 2^b)) (oddB bs.length) =
+      Bool.xor (parityW w x) (!oddB bs.length)
+    rw [parityW_flip_bit w x b hb]
+    rw [Bool.not_xor, Bool.xor_not]
+
+theorem parityW_odd_flips_detected (w x : Nat) (bs : List Nat)
+    (hall : ∀ b ∈ bs, b < w) (hodd : oddB bs.length = true) :
+    parityW w (bs.foldl flipBit x) = !(parityW w x) := by
+  rw [parityW_fold_flip w x bs hall, hodd]
+  rfl
+
+theorem parityW_even_flips_restore (w x : Nat) (bs : List Nat)
+    (hall : ∀ b ∈ bs, b < w) (heven : oddB bs.length = false) :
+    parityW w (bs.foldl flipBit x) = parityW w x := by
+  rw [parityW_fold_flip w x bs hall, heven, Bool.xor_false]
 
 /-- Majority-of-3 is correct for every pair agreement over arbitrary `0/1`
 natural bits (symbolic version of the finite lookup theorem). -/
