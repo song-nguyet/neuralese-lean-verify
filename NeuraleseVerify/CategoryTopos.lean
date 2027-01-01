@@ -157,4 +157,26 @@ theorem j_bit_agrees :
                 !(leqB v w) || !(bit a w)))))) = true := by
   decide +kernel
 
+/-- The nine truth sieves are closed under meet, join, implication,
+negation and double negation. -/
+theorem sieves_meet_closed :
+    (sieves.all (fun a => sieves.all fun b => isSieveB (a &&& b))) = true := by
+  decide +kernel
+
+theorem sieves_join_closed :
+    (sieves.all (fun a => sieves.all fun b => isSieveB (a ||| b))) = true := by
+  decide +kernel
+
+theorem sieves_imp_closed :
+    (sieves.all (fun a => sieves.all fun b => isSieveB (imp a b))) = true := by
+  decide +kernel
+
+theorem sieves_neg_closed :
+    (sieves.all (fun a => isSieveB (neg a))) = true := by
+  decide +kernel
+
+theorem sieves_j_closed :
+    (sieves.all (fun a => isSieveB (j a))) = true := by
+  decide +kernel
+
 end Neuralese.Topos
