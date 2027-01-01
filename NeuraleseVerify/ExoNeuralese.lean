@@ -419,4 +419,32 @@ theorem deliverOne_delivered_length (p : Nat) (rest delivered : List Nat) :
   refine ⟨rest, p :: delivered, rfl, ?_⟩
   simp
 
+/-- Combined epoch ratchet and replay guard over `(epoch, packetId)` pairs. -/
+def ingestPacket (curEpoch : Nat) (seen : List (Nat × Nat)) (e id : Nat) :
+    Nat × List (Nat × Nat) :=
+  (ratchet curEpoch e,
+   if (e, id) ∈ seen then seen else (e, id) :: seen)
+
+theorem ingestPacket_epoch_ge (curEpoch : Nat) (seen : List (Nat × Nat))
+    (e id : Nat) :
+    curEpoch ≤ (ingestPacket curEpoch seen e id).1 := by
+  unfold ingestPacket
+  exact ratchet_ge curEpoch e
+
+theorem ingestPacket_advances_newer (curEpoch : Nat) (seen : List (Nat × Nat))
+    (e id : Nat) (h : curEpoch < e) :
+    (ingestPacket curEpoch seen e id).1 = e := by
+  unfold ingestPacket
+  rw [ratchet_advances curEpoch e h]
+
+theorem ingestPacket_replay_keeps_seen (curEpoch : Nat) (seen : List (Nat × Nat))
+    (e id : Nat) (h : (e, id) ∈ seen) :
+    (ingestPacket curEpoch seen e id).2 = seen := by
+  simp [ingestPacket, h]
+
+theorem ingestPacket_new_marks_pair (curEpoch : Nat) (seen : List (Nat × Nat))
+    (e id : Nat) (h : (e, id) ∉ seen) :
+    (e, id) ∈ (ingestPacket curEpoch seen e id).2 := by
+  simp [ingestPacket, h]
+
 end Neuralese.Exo
