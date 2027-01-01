@@ -50,3 +50,6 @@ example {n : Nat} (u v : Fin n → Rat) (lambda : Rat) (h : 0 < lambda) :
 example {n : Nat} (u v : Fin n → Rat) :
     ridgeCorrSq u v 0 = corrSq (dotFin u v) (dotFin u u) (dotFin v v) :=
   ridge_corr_sq_zero_ridge u v
+example : ridgeCorrSq predictor ridgeTarget 1 < 1 := by decide +kernel
+example {n : Nat} (u v : Fin n → Rat) (lambda : Rat) (h : 0 < lambda) :
+    ridgeCorrSq u v lambda < 1 := ridge_corr_sq_lt_one_fin u v lambda h
