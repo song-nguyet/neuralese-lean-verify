@@ -1,0 +1,1771 @@
+{
+  "version": 1,
+  "generatedAt": "2027-01-01T02:50:46Z",
+  "files": {
+    "README.md": {
+      "overview": "Tài liệu gốc của bộ kiểm chứng: nó tuyên bố phạm vi (mô hình Lean 4 cho lõi đại số của 14 repository Neuralese), kết quả kiểm toán (210 theorem, 0 `sorry`, 0 axiom tự thêm) và quan trọng nhất là vạch rõ ranh giới giữa cái đã được kernel chứng minh với cái chỉ là kết quả thực nghiệm. Đây là điểm vào của tour ở bước 1, và hầu như mọi tệp khác trong dự án đều được nó dẫn tới.",
+      "sections": [
+        {
+          "title": "Tiêu đề và bối cảnh kiểm toán",
+          "lineRange": [
+            1,
+            5
+          ],
+          "explanation": "Phần mở đầu xác lập hai điều kiện tái lập được của kết quả: phiên bản Lean cụ thể (`4.39.0-pre`) và nguồn toolchain (stage1 build từ source, không dùng bản phát hành chính thức). Việc ghi rõ đường dẫn `~/projects/lean4/build/release/stage1` là có chủ ý — nó cho người đọc biết kết quả phụ thuộc vào một bản build đặc thù, nên muốn kiểm chứng lại phải dựng đúng toolchain đó.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Ba tuyên bố cốt lõi",
+          "lineRange": [
+            6,
+            13
+          ],
+          "explanation": "Ba gạch đầu dòng là toàn bộ luận điểm của dự án: (1) 200 định lý model trên 14 module repo cộng 10 lemma `Basic`, không có `sorry` và không có axiom tự khai báo; (2) mọi kiểm tra số học dùng `decide +kernel` thay vì `native_decide`, nghĩa là việc tính toán được kernel xác nhận chứ không tin vào code native đã biên dịch; (3) `AuditMain.lean` truy vết phụ thuộc axiom bắc cầu và chỉ thấy ba axiom chuẩn của Lean. Điểm đáng chú ý là cách diễn đạt luôn nhấn vào *cách* kiểm chứng, không chỉ con số.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Quy trình verify.sh",
+          "lineRange": [
+            14,
+            29
+          ],
+          "explanation": "Bốn bước của `verify.sh` được liệt kê theo đúng thứ tự thực thi: unit test cho gate, rồi quét nguồn, rồi build vào thư mục riêng `.lake/audit-stage1/build`, rồi đối chiếu danh sách khai báo và xuất `summary.json`. Thư mục build riêng là chi tiết thiết kế quan trọng — nó tránh việc dùng lại artifact cũ đã build bằng toolchain khác, đảm bảo kết quả kiểm toán thực sự đến từ lần build này. Biến môi trường `LEAN_BIN` cho phép trỏ tới toolchain tùy chọn mà không sửa script.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Phạm vi và phần đầu bảng",
+          "lineRange": [
+            31,
+            40
+          ],
+          "explanation": "README chuyển sang bảng kết quả, trước hết bằng hai liên kết tới các tài liệu chi tiết hơn (`AUDIT.md` cho phát hiện theo repo, `EQUIVALENCE.md` cho mức độ tương đương với code thật). Cột thứ năm \"Điểm chưa được chứng minh\" là lựa chọn trình bày đáng chú ý: mỗi dòng của bảng đều buộc phải nêu cái mô hình *không* chứng minh, thay vì chỉ khoe phần đã chứng minh.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Bảng kết quả: sáu repo đầu",
+          "lineRange": [
+            41,
+            47
+          ],
+          "explanation": "Sáu dòng đầu bao các repo lõi: SSPJ, AxiomShark, HoloNeuralese, CategoryTopos, SheafCohomology, YangMillsRG. Định dạng mỗi dòng là (repository, module Lean, số định lý, kết quả mô hình, khoảng trống so với implementation). Chú ý cột khoảng trống thường nêu chính xác thứ bị trừu tượng hóa — ví dụ SSPJ chỉ là projector 2-D chứ không chứng minh Gram-SVD/RFFT, Holo chỉ là tích chập trên `C₄` chứ không phải 1024-D.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Bảng kết quả: phần còn lại",
+          "lineRange": [
+            48,
+            55
+          ],
+          "explanation": "Phần còn lại của bảng đi qua các module vật lý, học máy, giao thức và nền tảng `Basic.lean`. Cách đọc hữu ích là so sánh các cột: `QuantumFisher.lean` ghi \"CHSH chính xác `2√2`\" trong khi `PocketLab.lean` ghi \"X25519 vector RFC 7748 §5.2\" — cùng là số học hữu tỉ nhưng một bên chứng minh đại số, một bên port vector test. Dòng `Basic.lean` ghi rõ \"không phải định lý của repo\" để tránh tính trùng khi cộng số.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Tổng số và các repo bị loại",
+          "lineRange": [
+            56,
+            59
+          ],
+          "explanation": "Đoạn này giải thích phép cộng 210 = 10 lemma `Basic` + 200 định lý model, đồng thời nêu những repo không đóng góp theorem nào: `neuralese-remediation` là snapshot sao chép, `holoneuralese-science` là workbench benchmark. Đây là chi tiết kiểm toán quan trọng — nó giải thích tại sao danh sách 14 module repo không trùng với toàn bộ danh sách repository của tổ chức.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Giới hạn quan trọng",
+          "lineRange": [
+            61,
+            74
+          ],
+          "explanation": "Phần trung thực nhất của README. Nó tuyên bố rõ đây là *mô hình toán học rút gọn*, không phải chứng minh refinement (tương đương implementation) với Rust/Python/JavaScript/WASM/Android; nhiều định lý gần như tautology theo thiết kế model (SSPJ giữ nguyên thành phần principal, JKO chỉ xét thế bậc hai, Holo giả định đã có nghịch đảo). Các bullet cuối ghi trạng thái working tree tại thời điểm audit và những gì đã sửa — kỹ thuật ghi nhật ký này giúp người đọc phân biệt kết quả gốc với phần bổ sung sau.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Đóng góp vào từng repository",
+          "lineRange": [
+            76,
+            86
+          ],
+          "explanation": "Danh sách repo đã nhận thư mục `lean/` riêng (module Lean, `Basic.lean`, `lakefile.toml`, `.gitignore`, README) và trạng thái push. Việc tách hai nhóm — 12 repo push thẳng lên `main`, 2 repo push qua nhánh `lean-verification` vì working tree có thay đổi sẵn — cho thấy quy trình này không chỉ sinh chứng minh mà còn phân phối chúng ngược lại vào từng dự án nguồn.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "lakefile.toml": {
+      "overview": "Cấu hình build Lake cho toàn bộ bộ kiểm chứng: khai báo package, thư viện Lean `NeuraleseVerify` và executable `neuralese-verify` trỏ tới root `Main`. Tệp này là điểm vào của tour bước 2 vì nó quyết định cách Lake lắp ráp và đặt tên module — tên module Lean tương ứng 1-1 với đường dẫn tệp.",
+      "sections": [
+        {
+          "title": "Metadata package",
+          "lineRange": [
+            1,
+            3
+          ],
+          "explanation": "Ba dòng đầu khai báo tên package, phiên bản và `defaultTargets`. Việc đặt `defaultTargets = [\"neuralese-verify\"]` nghĩa là `lake build` không tham số sẽ build executable (và do đó build luôn thư viện mà nó phụ thuộc), đúng ý đồ của một bộ kiểm chứng: một lệnh build là chạy hết chuỗi phụ thuộc.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Thư viện Lean",
+          "lineRange": [
+            5,
+            6
+          ],
+          "explanation": "Một mục `[[lean_lib]]` duy nhất tên `NeuraleseVerify`. Vì tên thư viện trùng với tên tệp `NeuraleseVerify.lean` ở gốc, Lake hiểu đây là barrel module và mọi `import NeuraleseVerify.Foo` sẽ resolve tới `NeuraleseVerify/Foo.lean`. Không có `globs` hay `roots` tùy biến — cấu hình tối giản, dựa hoàn toàn vào quy ước đường dẫn.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Executable và linker args",
+          "lineRange": [
+            8,
+            11
+          ],
+          "explanation": "`lean_exe` khai báo `root = \"Main\"`, tức điểm vào là `Main.lean`. Dòng `moreLinkArgs` chèn đường dẫn `ld-linux-aarch64.so.1` của môi trường cụ thể — một chi tiết cho thấy dự án được build trên máy aarch64 (Android/Termux) với glibc riêng; nếu port sang môi trường khác, đây là dòng cần sửa hoặc bỏ trước tiên.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "lake-manifest.json": {
+      "overview": "Manifest do Lake sinh ra, ghi lại trạng thái resolve dependency. Điều đáng chú ý nhất ở đây là `packages` rỗng: toàn bộ bộ kiểm chứng chạy mà không cần Mathlib hay bất kỳ dependency ngoài nào. Đây là quyết định thiết kế then chốt mà tour bước 2 nhấn mạnh.",
+      "sections": [
+        {
+          "title": "Phiên bản manifest và danh sách package",
+          "lineRange": [
+            1,
+            3
+          ],
+          "explanation": "`version: 1.3.0` là phiên bản schema manifest của Lake, không phải phiên bản dự án. `packagesDir` chỉ nơi Lake sẽ đặt dependency nếu có, còn mảng `packages` rỗng xác nhận không có dependency nào được resolve — nghĩa là mọi chứng minh chỉ dựa vào kernel Lean và `Std`, điều này làm cho kết quả kiểm toán độc lập với chất lượng của Mathlib.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Tên package và thư mục Lake",
+          "lineRange": [
+            4,
+            6
+          ],
+          "explanation": "Tên package được Lake escape thành `«neuralese-lean-verify»` vì chứa dấu gạch nối — chi tiết cú pháp dễ gây nhầm khi so sánh với `lakefile.toml`. `lakeDir: .lake` và `fixedToolchain: false` cho biết manifest không khóa toolchain; toolchain thực tế do `lean-toolchain` hoặc biến `LEAN_BIN` quyết định, điều này giải thích tại sao README phải ghi rõ phiên bản Lean đã dùng.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "NeuraleseVerify.lean": {
+      "overview": "Barrel module của toàn bộ thư viện: 15 dòng `import`, mỗi dòng kéo vào một module con. Nhờ tệp này, bất kỳ chương trình nào viết `import NeuraleseVerify` là có trọn bộ mô hình trong tầm tay — `Main.lean` chính là client đầu tiên. Tour bước 3 giới thiệu tệp này cùng `Main.lean` như cặp barrel + entry point.",
+      "sections": [
+        {
+          "title": "Nền tảng Basic",
+          "lineRange": [
+            1,
+            1
+          ],
+          "explanation": "`Basic.lean` được import trước tiên vì mọi module sau đều dùng các lemma hữu tỉ của nó. Thứ tự import trong Lean không bắt buộc phải theo phụ thuộc (trình biên dịch tự resolve), nhưng đặt nền tảng lên đầu giúp người đọc thấy được đồ thị phụ thuộc theo chiều đọc.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Các module mô hình toán học",
+          "lineRange": [
+            2,
+            6
+          ],
+          "explanation": "Năm module lõi: SSPJ (projector), AxiomShark (certificate ProofForge), HoloNeuralese (tích chập vòng), CategoryTopos (topos Heyting), SheafCohomology (đối đồng điều sheaf). Chúng xuất hiện theo thứ tự phụ thuộc thực tế — `AxiomShark.lean` import `SSPJ.lean`, nên đặt sau là hợp lý về mặt đọc.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Vật lý, học máy và giao thức",
+          "lineRange": [
+            7,
+            14
+          ],
+          "explanation": "Tám module còn lại trải từ vật lý (YangMillsRG), lượng tử (QuantumFisher), AdS/CFT, Koopman, JKO, JEPA cho tới hai module kỹ thuật giao thức (NeuraleseSDK, PocketLab). Việc gộp mọi lĩnh vực vào một barrel duy nhất khiến `import NeuraleseVerify` trở thành thao tác nặng — nhưng đúng với mục tiêu: kiểm chứng toàn bộ suite trong một lần build.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Điểm hội tụ UniversalCognitiveBus",
+          "lineRange": [
+            15,
+            15
+          ],
+          "explanation": "Module cuối cùng là `UniversalCognitiveBus`, thứ phụ thuộc vào bốn module trước đó (`CategoryTopos`, `HoloNeuralese`, `YangMillsRG`...). Đặt nó ở dòng cuối không phải ngẫu nhiên: nó là điểm hội tụ của các ý tưởng đã học, và về mặt đồ thị phụ thuộc nó nằm sâu nhất trong barrel.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "Main.lean": {
+      "overview": "Entry point CLI của bộ kiểm chứng: import barrel module rồi in bảng tóm tắt 14 repository kèm mô tả ngắn những gì mỗi module đã chứng minh. Tệp này không chứa định lý nào — giá trị của nó là biến kết quả kernel-check thành thứ đọc được, và bản thân việc nó build thành công đã là bằng chứng mọi import trong barrel đều biên dịch.",
+      "sections": [
+        {
+          "title": "Import và module doc",
+          "lineRange": [
+            1,
+            8
+          ],
+          "explanation": "Dòng `import NeuraleseVerify` kéo toàn bộ 15 module, và comment khối `/ -! ... -/` nêu rõ điều quan trọng nhất: mọi định lý được import ở đây đều được kernel Lean kiểm tra trong `lake build`. Không có `sorry` nào có thể sống sót qua bước này, nên bản thân chương trình là một bằng chứng biên dịch.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Bảng entries 14 repository",
+          "lineRange": [
+            10,
+            24
+          ],
+          "explanation": "`entries : List (String × String)` là dữ liệu thuần, mỗi cặp là (tên repo, tóm tắt kết quả). Đây là dữ liệu trình bày chứ không phải dữ liệu được kiểm chứng — nếu một mô tả sai sự thật thì Lean không phát hiện. Chi tiết này đáng nhớ: nó cho thấy giới hạn của cách tiếp cận \"in tóm tắt\", và là lý do tồn tại của `AuditMain.lean` ở tầng kiểm toán.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Hàm main in báo cáo",
+          "lineRange": [
+            26,
+            34
+          ],
+          "explanation": "`main : IO Unit` in tiêu đề, lặp qua `entries` để in từng repo, rồi in số repository đã bao phủ bằng `entries.length` và một dòng khẳng định mọi theorem đều kernel-checked. Dùng `entries.length` thay vì hard-code `14` là chi tiết nhỏ nhưng đúng: thêm repo vào danh sách là con số tự cập nhật.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "NeuraleseVerify/Basic.lean": {
+      "overview": "Bộ helper đại số hữu tỉ dùng chung — nền tảng mà gần như mọi module khác dựa vào. Nó cung cấp đúng những lemma tối thiểu cần cho các chứng minh số học về sau: tính dương của 2, bình phương không âm, phép chia dương/không âm, và quan hệ thứ tự suy ra từ dấu của hiệu. Tour bước 4 dành riêng một bước cho tệp này vì thiết kế \"không Mathlib, không số thực\" của nó là điều kiện khả thi cho toàn bộ dự án.",
+      "sections": [
+        {
+          "title": "Import và namespace",
+          "lineRange": [
+            1,
+            11
+          ],
+          "explanation": "Chỉ `import Std` — không Mathlib, không bất kỳ dependency ngoài. Comment khối giải thích lý do: mọi repository trong hệ sinh thái đều là số học, nên dự án hình thức hóa \"bộ xương đại số\" của chúng trên `Rat` để mọi phép tính là chính xác và kernel-checkable. Toàn bộ nội dung nằm trong `namespace Neuralese` để tránh đụng tên toàn cục.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Tính dương và khác không của 2",
+          "lineRange": [
+            13,
+            15
+          ],
+          "explanation": "Hai lemma nhỏ nhưng là nền cho mọi chia cho 2 (rất phổ biến trong các công thức vật lý/lượng tử ở các module sau). `rat_two_pos` dùng `decide +kernel` — quyết định được thực thi ngay trong kernel chứ không qua code native, đúng nguyên tắc \"không tin compiler\" của dự án; `rat_two_ne_zero` dùng `grind` vì nó là suy luận chứ không phải tính toán cụ thể.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Bình phương không âm",
+          "lineRange": [
+            17,
+            28
+          ],
+          "explanation": "`rat_mul_self_nonneg` chứng minh `0 ≤ x * x` bằng cách chia trường hợp dấu: nếu `x ≥ 0` dùng `Rat.mul_nonneg`, nếu không thì lật sang `-x ≥ 0` và dùng `(-x)*(-x) = x*x`. `rat_sq_nonneg` chỉ là hệ quả sau khi đổi `x^2` thành `x*x`. Đây là lemma được dùng nhiều nhất trong dự án — mọi chứng minh Pythagoras, bảo toàn chuẩn, phương sai không âm đều quy về nó.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Chia, cộng và thứ tự",
+          "lineRange": [
+            30,
+            42
+          ],
+          "explanation": "Bốn lemma về phép chia (`rat_div_nonneg`, `rat_div_pos`) được chứng minh bằng cách mở `Rat.div_def` để đưa về phép nhân với nghịch đảo, rồi dùng `Rat.inv_pos`. Ba lemma còn lại (`rat_add_pos`, `rat_sub_nonneg_of_le`, `rat_le_of_sub_nonneg`) chuyển qua lại giữa bất đẳng thức và dấu của hiệu — cặp cuối là hai chiều của cùng một tương đương, rất tiện khi cần `grind` tự tìm hướng đúng.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Bình phương bằng 0 suy ra bằng 0",
+          "lineRange": [
+            44,
+            46
+          ],
+          "explanation": "`rat_nonneg_of_sq_zero` là lemma \"không có ước của 0\" trên `Rat`, dùng để chứng minh các đại lượng như phương sai residual hoặc chuẩn vector triệt tiêu chỉ khi vector bằng 0. Tên hơi lệch so với nội dung (nó nói về `x*x = 0 → x = 0`, không phải về tính không âm) nhưng giữ nguyên để không phá vỡ các module đang gọi nó.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "NeuraleseVerify/SSPJ.lean": {
+      "overview": "Mô hình lớn nhất của suite (385 dòng, khoảng 49 định lý): hình thức hóa Spectral-Subspace Projector Jamming của `neuralese-stego-sspj`. Tệp dựng projector trực giao `P` lên không gian chính `V_∥`, phần đuôi `Q = 1 - P`, kênh SSPJ `D_{γ,σ}(h) = P h + γ Q h + σ Q ξ`, rồi chứng minh zero principal distortion, idempotence, trực giao, phân rã năng lượng Pythagoras, contraction và bất biến principal qua mọi số hop. Tour bước 5 chọn tệp này làm ví dụ trung tâm về mô hình hóa.",
+      "sections": [
+        {
+          "title": "Header và namespace",
+          "lineRange": [
+            1,
+            13
+          ],
+          "explanation": "Import `Basic` (cần lemma bình phương không âm cho chứng minh contraction) và comment khối tóm tắt toàn bộ nội dung toán học: projector `P`, phần bù `Q`, kênh SSPJ và năm tính chất sẽ chứng minh. Đọc comment này trước khi đọc code là cách nhanh nhất để định vị từng nhóm định lý.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Mô hình 2-D: V2, P, Q và kênh SSPJ",
+          "lineRange": [
+            15,
+            34
+          ],
+          "explanation": "`structure V2` tách một latent vector thành hai toạ độ `par` (thành phần chính) và `perp` (đuôi) — đây là toàn bộ không gian vector của mô hình, không có chiều ẩn nào khác. `P` và `Q` được định nghĩa trực tiếp bằng pattern matching trên hai trường, không qua ma trận; `sspj` chỉ giữ nguyên `par` và biến đổi `perp` thành `gamma * h.perp + sigma * xi.perp`. Lưu ý `sspj` bỏ hoàn toàn `xi.par`: nhiễu chỉ được bơm vào phần đuôi, đó chính là nội dung của \"zero principal distortion\".",
+          "tourOrder": 5
+        },
+        {
+          "title": "Luật projector, Pythagoras và contraction",
+          "lineRange": [
+            36,
+            70
+          ],
+          "explanation": "Nhóm định lý này thiết lập `P`, `Q` là projector trực giao thực sự: idempotence (`P_idem`, `Q_idem` chứng minh bằng `rfl` vì cấu trúc làm điều đó hiển nhiên), triệt nhau (`P_Q_zero`, `Q_P_zero`), tuyến tính (`P_add`, `P_smul`, `Q_add`, `Q_smul`), phân rã `h = P h + Q h`, trực giao `dot (P h) (Q h) = 0`, rồi Pythagoras và contraction. Nhiều định lý đầu chứng minh bằng `rfl` — dấu hiệu tốt: định nghĩa đã \"đúng theo cấu trúc\", không cần suy luận. `projection_contraction` là chỗ duy nhất cần tới `rat_mul_self_nonneg` từ `Basic.lean`.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Bất biến principal và hành vi phần đuôi",
+          "lineRange": [
+            72,
+            90
+          ],
+          "explanation": "Bốn định lý mô tả kênh SSPJ: `sspj_principal_invariance` (P không đổi sau khi áp kênh) và dạng tương đương `sspj_principal_zero_distortion` là kết quả cốt lõi; `sspj_tail_affine` cho thấy phần đuôi biến đổi affine với hệ số `γ` và `σ`; `sspj_kills_tail` và `sspj_annihilates_pure_tail` chỉ ra rằng khi `γ = σ = 0` thì toàn bộ đuôi bị triệt tiêu. Cần nhận ra một điều mà `AUDIT.md` cũng ghi: `sspj` được định nghĩa *đã* giữ nguyên `par`, nên `sspj_principal_invariance` gần như tautology theo thiết kế — nó không chứng minh một tính chất sâu mà xác nhận định nghĩa làm đúng điều đã định.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Hàm lặp và bất biến mọi số hop",
+          "lineRange": [
+            92,
+            114
+          ],
+          "explanation": "`iter` là đệ quy tổng quát trên `Nat` áp một hàm `n` lần — công cụ để phát biểu \"sau n hop\". `sspj_iterate_principal` chứng minh bằng quy nạp trên `n` (với `generalizing h` để giữ giả thiết cho vector bất kỳ) rằng `P (iter ... n h) = P h`. Đây là định lý có nội dung toán học thực sự nhất trong tệp: nó đòi hỏi bất biến đúng ở mỗi bước, không thể suy ra từ cấu trúc. `sspj_double_cascade` là trường hợp `n = 2` viết riêng, còn `sspj_additive` kiểm tra tính cộng được của kênh khi hai đầu vào dùng chung nhiễu `xi`.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Mô hình tổng quát Fin n",
+          "lineRange": [
+            118,
+            191
+          ],
+          "explanation": "Namespace thứ hai nâng mô hình từ 2 chiều lên `Fin n → Rat` với ngưỡng cắt `r`: `Pn` giữ các toạ độ `i < r`, `Qn` giữ phần còn lại. Toàn bộ luật projector được chứng minh lại một cách pointwise bằng `funext i` rồi `by_cases i.val < r` — kỹ thuật này tránh hoàn toàn mọi máy móc về tổng, eigenbasis hay ma trận, nên vẫn kernel-checkable thuần. `sspjn` tương ứng kênh tổng quát, và `sspjn_iterate_principal` lặp lại chứng minh quy nạp ở chiều bất kỳ.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Tích vô hướng dotN và Pythagoras",
+          "lineRange": [
+            193,
+            286
+          ],
+          "explanation": "Chuyển từ luật pointwise sang đại lượng toàn cục: `dotN` định nghĩa tích vô hướng bằng `List.finRange n` và `foldl`. Phần này đáng đọc vì nó xây một bộ công cụ foldl tái sử dụng: `foldl_congr_rat` (đổi hàm trong fold khi bằng nhau từng điểm), `foldl_zero_rat` (cộng 0 liên tục), `foldl_add_split` (tách tổng của tổng). Nhờ đó `dotN_PQ_orthogonal`, `dotN_pythagoras` và `dotN_projection_contraction` chỉ là ghép các mảnh — minh hoạ tốt cho việc viết lemma phụ có mục đích thay vì để `grind` xử lý tất cả.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Projector theo tập con bất kỳ",
+          "lineRange": [
+            288,
+            335
+          ],
+          "explanation": "Tổng quát hóa lần ba: thay ngưỡng tiền tố `r` bằng một mặt nạ `S : Fin n → Bool`, nên không gian chính có thể là *tập con bất kỳ* của các toạ độ chứ không chỉ phần đầu. `PS`, `QS`, `sspjS` giữ nguyên cấu trúc, và các định lý `PS_idem`, `QS_idem`, `PS_QS_zero`, `orth_decomp_S`, `sspjS_principal_invariance`, `sspjS_iterate_principal` được chứng minh bằng cùng khuôn `funext` + `by_cases S i`. Việc giữ cả ba mô hình (2-D, tiền tố, tập con) thay vì chỉ mô hình chung nhất là để ví dụ tối thiểu vẫn đọc được.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Trực giao và năng lượng cho tập con",
+          "lineRange": [
+            337,
+            385
+          ],
+          "explanation": "Áp lại bộ công cụ `dotN` cho `PS`/`QS`: `dotN_PS_QS_orthogonal`, `dotN_PS_pythagoras`, `dotN_PS_contraction`. Điểm đáng chú ý là các chứng minh lặp lại gần như nguyên văn bản tiền tố, chỉ đổi `Pn`/`Qn` thành `PS S`/`QS S` — dấu hiệu cho thấy tệp có thể đã được trừu tượng hóa thêm một tầng nữa, nhưng tác giả chọn cách lặp để mỗi mô hình độc lập và dễ đọc hơn là dùng chung một abstraction.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "NeuraleseVerify/AxiomShark.lean": {
+      "overview": "Chứng minh lại 5 certificate SSPJ mà `axiom-latentshark` giao cho kernel ProofForge của nó, nhưng lần này trong kernel Lean thật. Tệp ngắn nhất trong nhóm mô hình nhưng quan trọng về phương pháp: nó cho thấy có thể kiểm chứng chéo một proof system tự chế bằng một kernel đáng tin hơn. Tour bước 5 giới thiệu nó ngay sau `SSPJ.lean` để minh hoạ chuỗi phụ thuộc giữa các module.",
+      "sections": [
+        {
+          "title": "Header, namespace và open",
+          "lineRange": [
+            1,
+            14
+          ],
+          "explanation": "Import `SSPJ` và `open Neuralese.SSPJ` để dùng trực tiếp `V2`, `P`, `sspj`, `sspjFun`, `iter`. Comment khối nêu bối cảnh: repo gốc ship `proofs/sspj_certificates.pf` và `proofs/inductive_nat_sspj.pf` cho Mini-Lean ProofForge; tệp này khẳng định lại cùng nội dung mà không dùng axiom nào. `open` là lựa chọn có chủ ý để các định lý đọc giống hệt certificate gốc.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Certificate về đẳng thức và congruence",
+          "lineRange": [
+            16,
+            22
+          ],
+          "explanation": "Ba định lý `eq_sym`, `eq_trans`, `congr_arg` tái lập các luật cơ bản mà ProofForge cần có như tiên đề. Ở đây chúng chỉ là bọc ngoài `Eq.symm`, `Eq.trans`, `congrArg` của Lean — nghĩa là chứng minh rằng ProofForge không cần thêm sức mạnh nào ngoài những gì kernel Lean đã có. Đây là dạng certificate \"âm tính\" có giá trị: nó chỉ ra phần nào của hệ hình thức gốc là dư thừa.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Certificate SSPJ chính",
+          "lineRange": [
+            24,
+            37
+          ],
+          "explanation": "Ba certificate có nội dung toán học: `sspj_principal_zero_distortion` (một hop), `sspj_double_cascade_invariance` (hai hop) và `sspj_all_n_hops_invariance` (mọi số hop). Cả ba chỉ gọi lại định lý tương ứng trong `SSPJ.lean` — mục đích không phải chứng minh mới mà là *đặt tên lại* theo đúng hình dạng certificate ProofForge yêu cầu. Mẫu thiết kế này rất hữu ích khi cần đối chiếu hai hệ hình thức: giữ nguyên phát biểu của bên kia, thay phần chứng minh.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Hệ quả dạng ProofForge và tổng quát Fin n",
+          "lineRange": [
+            39,
+            49
+          ],
+          "explanation": "`sspj_all_n_hops_zero_distortion` viết lại dạng đích là `P (iter ...) = P (P h)`, đúng như tệp `.pf` gốc, và chứng minh bằng cách `rw` về bất biến đã có rồi `rfl` để dùng idempotence. `sspj_all_n_hops_general` mở rộng sang `Fin n → Rat` với ngưỡng `r` — đây là phần vượt ra ngoài certificate gốc, cho thấy bản Lean mạnh hơn bản ProofForge mà nó đang kiểm tra.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "NeuraleseVerify/HoloNeuralese.lean": {
+      "overview": "Hình thức hóa lõi đại số của `holoneuralese`: tích chập tuần hoàn (bind) trên nhóm `C₄` với phần tử unitary là phép dịch, chứng minh round-trip unbinding không nhiễu và isometry chính xác; một chứng minh trừu tượng rằng mọi role vector khả nghịch đều unbind chính xác ở chiều bất kỳ; và nhóm quay hữu tỉ 2×2. Tour bước 6 dùng tệp này làm ví dụ về \"thu nhỏ lĩnh vực lớn về cấu trúc rời rạc kiểm chứng được\".",
+      "sections": [
+        {
+          "title": "Header và namespace",
+          "lineRange": [
+            1,
+            15
+          ],
+          "explanation": "Import `Basic` và comment khối liệt kê ba mảng nội dung: tích chập vòng trên `C₄` với phần tử unitary, chứng minh trừu tượng về unbinding cho chiều bất kỳ, và nhóm quay hữu tỉ. Việc tách \"ví dụ cụ thể 4 chiều\" khỏi \"định lý trừu tượng\" ngay trong mô tả cho thấy cấu trúc hai tầng của tệp.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Vec4, delta/shift và tích chập vòng",
+          "lineRange": [
+            17,
+            36
+          ],
+          "explanation": "`Vec4` là phần tử của đại số nhóm hữu tỉ của `C₄` — bốn hệ số, không phải bốn số phức. `conv4` viết tường minh công thức `(u*v)_k = Σ_i u_i v_{k-i mod 4}`, với chỉ số âm được xử lý bằng cách đảo thứ tự (ví dụ số hạng `u.a1*v.a3` cho `k-i = 3`). `shift4 = ⟨0,1,0,0⟩` là phần tử unitary được chọn làm role vector, `shift4Inv = ⟨0,0,0,1⟩` là nghịch đảo của nó. `normSq4` là tổng bình phương bốn hệ số.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Luật đại số của tích chập",
+          "lineRange": [
+            38,
+            49
+          ],
+          "explanation": "Bốn định lý thiết lập `conv4` là phép nhân giao hoán, kết hợp, có đơn vị `delta4` hai phía. Đây là phần \"thiết lập luật chơi\" trước khi chứng minh tính chất: có `conv4_assoc` và `conv4_delta_left` thì mới chứng minh được unbinding trừu tượng về sau. Cả bốn đều chứng minh bằng `cases` + `simp` + `grind`, tức để tactic tự khai triển 16 số hạng — khả thi vì `C₄` chỉ có 4 chiều.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Nghịch đảo và round-trip unbinding",
+          "lineRange": [
+            51,
+            61
+          ],
+          "explanation": "Ba định lý là trái tim của cơ chế bind/unbind: `shift4_inv_convolve` chứng minh `shift4 * shift4Inv = delta4`, rồi `shift4_unbind_roundtrip` và `shift4_unbind_other_side` chứng minh unbind từ hai phía đều trả lại vector gốc chính xác. \"Chính xác\" ở đây nghĩa là đẳng thức trong `Rat`, không có sai số — điểm khác biệt căn bản so với implementation dùng FFT số thực.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Isometry và tính đơn ánh",
+          "lineRange": [
+            63,
+            73
+          ],
+          "explanation": "`shift4_isometry` chứng minh bind bởi phần tử unitary bảo toàn chuẩn bình phương — tính chất làm nên tên \"unitary\" của role vector. `shift4_bind_injective` suy ra tính đơn ánh từ round-trip: nếu `u*x = u*y` thì áp unbind cả hai vế để được `x = y`. Đây là ví dụ đẹp của việc dùng một định lý đã có (`shift4_unbind_other_side`) thay vì tính toán lại.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Unbinding trừu tượng cho đại số bất kỳ",
+          "lineRange": [
+            75,
+            95
+          ],
+          "explanation": "Hai định lý này là phần tổng quát nhất của tệp và cũng là phần dễ bị hiểu nhầm nhất. `unbind_exact_abstract` chỉ giả thiết `op` kết hợp, `delta` là đơn vị trái và `op u uinv = delta`, rồi chứng minh `op u (op uinv x) = x` — nghĩa là round-trip đúng với *bất kỳ* role vector khả nghịch, không riêng gì shift. `unbind_injective_abstract` thêm giả thiết `op uinv u = delta` (nghịch đảo hai phía) để có đơn ánh, chứng minh bằng chuỗi `calc` sáu bước. Lưu ý README ghi rõ: kết quả này *giả định* đã có nghịch đảo, nên nó không chứng minh tồn tại unbinding cho role vector bất kỳ.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Nhóm quay hữu tỉ 2×2",
+          "lineRange": [
+            97,
+            122
+          ],
+          "explanation": "Bốn định lý về `rot c s x y = (c*x - s*y, s*x + c*y)` với giả thiết `c² + s² = 1`: bảo toàn chuẩn (`rot_norm`), nghịch đảo là quay góc âm (`rot_inv`), hợp thành hai phép quay là quay tổng góc (`rot_comp`), và tính đóng của điều kiện `c² + s² = 1` dưới phép cộng góc (`rot_comp_norm`). Điều kiện `c² + s² = 1` được truyền như *giả thiết* chứ không chứng minh — vì trên `Rat` chỉ có các điểm hữu tỉ trên đường tròn đơn vị, không phải toàn bộ `SO(2)`.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "NeuraleseVerify/SheafCohomology.lean": {
+      "overview": "Hình thức hóa đối đồng điều sheaf vô hướng trên một tam giác đầy đủ (3 đỉnh, 3 cạnh, 1 đơn hình 2 chiều): đẳng thức phức đối bờ `δ₁ ∘ δ₀ = 0`, `H⁰` gồm đúng các 0-cochain hằng, trực giao exact/coexact, holonomy `SO(2)` bị \"frustrated\", và phân rã Hodge tường minh. Tour bước 6 chọn tệp này để minh hoạ cách thu nhỏ lý thuyết sheaf tổng quát về một ví dụ kiểm chứng vét cạn được.",
+      "sections": [
+        {
+          "title": "Header và namespace",
+          "lineRange": [
+            1,
+            16
+          ],
+          "explanation": "Comment khối neo mô hình vào code thật (`crates/sheaf-core/src/sheaf_hodge.rs`) và liệt kê bốn kết quả. Chi tiết \"scalar cellular sheaf on a filled triangle\" là quyết định thiết kế then chốt: chọn sheaf vô hướng trên một tam giác để mọi phép tính là số hữu tỉ và mọi chứng minh có thể vét cạn.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Cochain, đối bờ và tích vô hướng",
+          "lineRange": [
+            18,
+            40
+          ],
+          "explanation": "`V3` là 0-cochain (giá trị tại 3 đỉnh), `E3` là 1-cochain (giá trị tại 3 cạnh có hướng). `d0` lấy hiệu hai đầu mút của mỗi cạnh, `d1 (y) = y01 + y12 - y02` là tổng có dấu quanh tam giác. `coexact phi = ⟨phi, phi, -phi⟩` là ảnh của `δ₁ᵀ` — chọn dấu `-phi` trên cạnh `02` chính là để khớp với định hướng trong `d1`, và đó là lý do `exact_coexact_orthogonal` về sau triệt tiêu được.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Phức đối bờ và H⁰",
+          "lineRange": [
+            42,
+            56
+          ],
+          "explanation": "`cochain_complex` chứng minh `d1 (d0 x) = 0` — tính chất định nghĩa của phức cochain, và ở đây nó đúng vì tổng có dấu quanh tam giác triệt tiêu. `h0_iff_constant` phát biểu `H⁰ = ker δ₀` gồm đúng các 0-cochain hằng, chứng minh hai chiều: chiều thuận rút ra ba phương trình từ `d0 x = 0` và giải, chiều đảo dùng `cases` trên các đẳng thức để mọi hiệu thành 0. Đây là ví dụ tốt về chứng minh iff có cấu trúc rõ ràng.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Trực giao exact/coexact",
+          "lineRange": [
+            58,
+            67
+          ],
+          "explanation": "`exact_coexact_orthogonal` chứng minh `⟨δ₀x, δ₁ᵀφ⟩ = 0`, tức `im δ₀ ⊥ im δ₁ᵀ` — hạt nhân đại số của phân rã Hodge rời rạc. `exact_coexact_factor` đưa ra lý do *tại sao*: tích vô hướng bằng `φ · δ₁(δ₀x)`, mà `δ₁δ₀ = 0` theo định lý trước. Cặp định lý này đẹp vì định lý thứ hai giải thích cơ chế mà định lý thứ nhất chỉ phát biểu kết quả.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Holonomy bị frustrated",
+          "lineRange": [
+            69,
+            84
+          ],
+          "explanation": "`quarterTurn v = (-v.2, v.1)` là phép quay 90° trên `Rat × Rat`, mô hình một vòng lặp có holonomy không tầm thường. `frustrated_holonomy_kills_H0` chứng minh điểm bất động duy nhất là `(0,0)`, nên không có global section khác 0. `quarterTurn_iters` kiểm tra hai lần quay bằng `-I` và bốn lần bằng `I` bằng `decide +kernel` — vì đây là tính toán cụ thể trên số hữu tỉ nên kernel quyết định được trực tiếp.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Phân rã năng lượng Hodge tổng quát",
+          "lineRange": [
+            86,
+            99
+          ],
+          "explanation": "`hodge_energy_split` là dạng trừu tượng: nếu `y = e + c + h` theo từng toạ độ và ba thành phần trực giao từng cặp, thì `‖y‖² = ‖e‖² + ‖c‖² + ‖h‖²`. Định lý nhận cả ba giả thiết cộng và ba giả thiết trực giao như tham số, nghĩa là nó không phụ thuộc vào việc `e`, `c`, `h` cụ thể là gì. Đây là bản tổng quát mà phần sau sẽ *hiện thực hóa* bằng các định nghĩa tường minh.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Phân rã Hodge tường minh",
+          "lineRange": [
+            101,
+            147
+          ],
+          "explanation": "Namespace thứ hai xây phân rã cụ thể: `hodgePhi y = d1 y / 3` là hệ số coexact (chia 3 vì tam giác có 3 cạnh), `hodgeCoexact` là phần coexact, `hodgeExact` là hiệu còn lại, và `hodgePotential` là 0-cochain có `d0` đúng bằng phần exact. Chuỗi định lý kiểm tra từng bước: `hodge_cochain_identity` (phần exact đóng), `hodgeExact_is_exact` (nó thực sự nằm trong `im δ₀`), `hodge_sum` (ba phần cộng lại bằng `y`), `hodge_orthogonal` (dùng lại định lý trực giao tổng quát), và `hodge_energy_decomposition`. Chú ý không có thành phần harmonic vì tam giác đầy đủ có `H¹ = 0` — đây là chỗ mô hình đơn giản hóa so với sheaf tổng quát.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "NeuraleseVerify/CategoryTopos.lean": {
+      "overview": "Hình thức hóa Grothendieck presheaf topos trên một site nhân quả 5 thế giới: 9 sieve chân trị đóng lên trên, kiểm tra vét cạn 729/729 adjunction Heyting, 7 nhân chứng excluded middle thất bại, Glivenko và các tiên đề Lawvere–Tierney; kèm chứng minh không phụ thuộc chiều cho preorder bất kỳ. Tour bước 6 nhấn mạnh con số 729/729 như minh chứng cho cách tiếp cận vét cạn.",
+      "sections": [
+        {
+          "title": "Header và namespace",
+          "lineRange": [
+            1,
+            15
+          ],
+          "explanation": "Comment khối neo vào `grothendieck_heyting_topos.rs` và liệt kê năm mảng: 9 sieve, 729/729 adjunction, 7 EM failure, Glivenko + Lawvere–Tierney, và phần \"dimension-free\". Việc nêu rõ \"5-world causal fork-join site\" ngay đầu là quan trọng: mọi con số trong tệp (9, 729, 7, 2) chỉ có nghĩa trong tương quan với site 5 phần tử này.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Site, bitmask và các phép toán Heyting",
+          "lineRange": [
+            17,
+            40
+          ],
+          "explanation": "`leqB` mã hóa quan hệ thứ tự của site nhân quả (0 là gốc, 3 và 4 là điểm join) bằng so sánh `Nat` thuần. `bit m u` đọc bit thứ `u` của mặt nạ `m`, nên một sieve là một số 5 bit. `isSieveB` kiểm tra tính đóng lên trên: nếu `u` thuộc tập và `u ≤ v` thì `v` cũng thuộc. `impBit`/`imp` tính Heyting implication pointwise rồi đóng gói lại thành mặt nạ; `neg`, `j` (double negation), `top = 31` và `subsetB` hoàn tất bộ công cụ. Chọn bitmask thay vì `Set Nat` là để mọi thứ trở thành tính toán cụ thể mà kernel quyết định được.",
+          "tourOrder": 6
+        },
+        {
+          "title": "9 sieve và adjunction 729/729",
+          "lineRange": [
+            42,
+            55
+          ],
+          "explanation": "`omega_card` và `sieves_eq` khẳng định có đúng 9 sieve và liệt kê chúng — kiểm tra bằng `decide +kernel` trên toàn bộ 32 mặt nạ khả dĩ. `heyting_adjunction_729` kiểm tra `(S₁ ∩ S₂ ⊆ S₃) ↔ (S₁ ⊆ (S₂ ⇒ S₃))` cho mọi bộ ba, và `heyting_triples_checked` xác nhận `9³ = 729` để con số trong tên định lý là đúng. Đây là mẫu thiết kế đáng học: định lý không chỉ khẳng định kết quả mà còn khẳng định *số lượng trường hợp đã kiểm*.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Excluded middle thất bại và Glivenko",
+          "lineRange": [
+            57,
+            65
+          ],
+          "explanation": "`excluded_middle_failures` đếm đúng 7 sieve mà `S ∪ ¬S ≠ ⊤` — nghĩa là topos này thực sự phi cổ điển, không chỉ hình thức. `glivenko_double_negation` chứng minh `¬¬(S ∪ ¬S) = ⊤` cho mọi sieve, tức dù EM thất bại thì dạng phủ định kép vẫn đúng. Cặp này là minh chứng rằng mô hình không tầm thường: có 7 phản ví dụ cụ thể chứ không phải chỉ thiếu chứng minh.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Lawvere–Tierney và lõi Boolean",
+          "lineRange": [
+            67,
+            87
+          ],
+          "explanation": "`lawvere_tierney_meet` và `lawvere_tierney_axioms` kiểm tra bốn tiên đề của một closure operator `j = ¬¬`: `j ⊤ = ⊤`, idempotence, bảo toàn meet, và đơn điệu. `boolean_core_em` đếm đúng 2 sieve thỏa EM cổ điển (`⊥ = 0` và `⊤ = 31`) — tức lõi Boolean của topos chỉ gồm hai giá trị tầm thường. Bốn tiên đề được gộp trong một định lý duy nhất bằng `&&` thay vì tách thành bốn; cách này gọn nhưng khiến thông báo lỗi khó đọc hơn nếu một phần sai.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Chứng minh không phụ thuộc chiều",
+          "lineRange": [
+            89,
+            113
+          ],
+          "explanation": "Hai định lý này là phần lý thuyết thực sự, không vét cạn. `heyting_adjunction_general` chứng minh adjunction cho *bất kỳ* preorder `le` có tính phản xạ, chỉ cần `S1` đóng lên trên — chứng minh hai chiều bằng cách dùng `up1` để nâng `S1 u` lên `S1 v`. `glivenko_general` chứng minh dạng tổng quát của Glivenko cho vị từ đóng lên trên, chứng minh bằng phản chứng với một `calc` ngầm. Đây là nơi mô hình vượt khỏi ví dụ 5 thế giới và trở thành định lý toán học thật.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Refinement bitmask ↔ ngữ nghĩa",
+          "lineRange": [
+            116,
+            136
+          ],
+          "explanation": "Ba định lý cuối là kiểm tra *tính đúng đắn của implementation*: `imp_bit_agrees` xác nhận phép tính bitmask `imp` khớp với vị từ ngữ nghĩa `impBit` cho mọi cặp 32×32 mặt nạ và mọi thế giới; `neg_bit_agrees` và `subsetB_agrees` làm điều tương tự cho phủ định và quan hệ tập con. Đây là dạng gần nhất với \"chứng minh refinement\" trong toàn bộ dự án — nó nối code cụ thể với đặc tả trừu tượng, dù chỉ trên miền hữu hạn 5 bit.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "NeuraleseVerify/YangMillsRG.lean": {
+      "overview": "Đưa các đẳng thức đại số của lattice Yang–Mills và nhóm tái chuẩn hóa về số hữu tỉ: ma trận 3×3 với trace cyclic, phép quay `SO(2) ⊂ SO(3)` trực giao tại một điểm hữu tỉ trên đường tròn đơn vị, bất biến gauge của Wilson plaquette dưới phép biến đổi cục bộ tùy ý, và decimation Kadanoff–Wilson bảo toàn tổng charge. Tour bước 7 dùng tệp này làm ví dụ đầu tiên của nhóm \"vật lý trên số hữu tỉ\".",
+      "sections": [
+        {
+          "title": "Header và namespace",
+          "lineRange": [
+            1,
+            14
+          ],
+          "explanation": "Comment khối neo vào `lattice_yang_mills.rs` và `renormalization_group.rs`, rồi liệt kê bốn kết quả. Cụm \"`SO(2) ⊂ SO(3)` rational rotation matrices\" đã ngầm báo trước một giới hạn: chỉ những góc có `(c,s)` hữu tỉ trên đường tròn đơn vị mới được biểu diễn, không phải toàn bộ nhóm quay.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Ma trận 3×3 và các phép toán cơ bản",
+          "lineRange": [
+            16,
+            46
+          ],
+          "explanation": "`M3` là một struct chín trường thay vì `Fin 3 → Fin 3 → Rat` — lựa chọn có chủ ý để mọi chứng minh diễn ra pointwise và `simp`/`grind` tự khai triển được. `mul` viết tường minh cả 9 số hạng của phép nhân ma trận, `trans` hoán vị chỉ số, `id3` là đơn vị, `trace` là tổng đường chéo. Viết tay 9 số hạng dài dòng nhưng đổi lại không cần bất kỳ abstraction ma trận nào.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Extensionality, kết hợp và trace cyclic",
+          "lineRange": [
+            48,
+            68
+          ],
+          "explanation": "`m3_ext` là công cụ then chốt: để chứng minh hai ma trận bằng nhau chỉ cần chứng minh 9 trường bằng nhau, nên mọi định lý sau đều mở đầu bằng `apply m3_ext <;> simp [...] <;> grind`. `mul_assoc`, `mul_id_left`, `mul_id_right` xác lập `M3` là monoid. `trace_mul_comm` (`tr(AB) = tr(BA)`) và `trace_mul_cyclic3` (`tr(ABC) = tr(BCA)`) là hai tính chất mà bất biến gauge của plaquette sẽ dựa vào — `trace_mul_cyclic3` được chứng minh bằng cách ghép `mul_assoc` với `trace_mul_comm`, rất gọn.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Phép quay SO(2) trong SO(3)",
+          "lineRange": [
+            70,
+            85
+          ],
+          "explanation": "`rot3 c s` nhúng ma trận quay 2×2 vào góc trên-trái của ma trận 3×3, giữ trục `z` bất động. `rot3_orthogonal` chứng minh `rot3ᵀ · rot3 = I` với giả thiết `c² + s² = 1` — điều kiện trực giao chính là điều kiện điểm `(c,s)` nằm trên đường tròn đơn vị. `rot3_identity` và `rot3_compose` kiểm tra phần tử đơn vị và tính đóng dưới hợp thành, với công thức cộng góc xuất hiện tường minh trong phát biểu.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Plaquette, gauge link và luật triệt tiêu",
+          "lineRange": [
+            87,
+            111
+          ],
+          "explanation": "`plaquette U1 U2 U3 U4` là tích bốn liên kết quanh một ô vuông theo định hướng `0→1→2→3→0`. `gaugeLink G H U = G·U·H` mô hình một liên kết sau khi đổi frame gauge tại đuôi (`G`) và đầu (`H`). `cancel_pair` chứng minh `(A H)(G B) = A B` khi `H G = 1` — đây là bước tính toán cốt lõi: các frame gauge ở đỉnh chung triệt tiêu nhau. `gaugeLink_mul_cancel` nâng luật đó lên hai gauge link liền kề, tạo thành hình mẫu \"telescoping\" cho cả vòng.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Bất biến gauge của Wilson plaquette",
+          "lineRange": [
+            113,
+            146
+          ],
+          "explanation": "Định lý lớn nhất của tệp, với 12 biến ma trận và 4 giả thiết nghịch đảo. Cấu trúc chứng minh ba tầng rõ ràng: (1) `hc1`, `hc2`, `hc3` áp `gaugeLink_mul_cancel` ba lần để gộp bốn gauge link thành một; (2) `htelescope` chứng minh plaquette đã biến đổi bằng `G0 · plaquette gốc · H0`; (3) hai bước cuối dùng `trace_mul_cyclic3` để xoay `G0` ra sau `H0` rồi dùng `H0 G0 = I` để triệt tiêu. Kỹ thuật đáng học là chia chứng minh dài thành các `have` có tên, mỗi cái là một bước vật lý rõ ràng.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Bảo toàn chuẩn và nghịch đảo",
+          "lineRange": [
+            148,
+            155
+          ],
+          "explanation": "`rot3_preserves_norm` chứng minh phép quay bảo toàn chuẩn bình phương của một 3-vector `(x,y,z)` — chỉ cần `grind` vì đây là khai triển đại số thuần. `rot3_inverse` chỉ ra nghịch đảo là quay góc âm. Cặp này bổ sung cho `rot3_orthogonal`: một bên nói về ma trận, một bên nói về tác dụng lên vector, và cả hai đều cần giả thiết `c² + s² = 1`.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Decimation Kadanoff–Wilson",
+          "lineRange": [
+            157,
+            178
+          ],
+          "explanation": "Phần cuối chuyển sang nhóm tái chuẩn hóa với hai kiểu dữ liệu: `Fine4` (4 site mịn) và `Coarse2` (2 site thô). `decimate` gộp từng cặp site liền kề bằng phép cộng, và `rg_decimation_conserves_charge` chứng minh tổng charge không đổi qua bước thô hóa. Đây là mô hình tối giản của decimation: chỉ một bước, chỉ phép cộng, không có tương tác — nhưng nó nắm đúng tính chất bảo toàn mà lược đồ RG thật cần, và đó là điều README ghi rõ là \"mô hình rút gọn\" chứ không phải RG 5-octave thực.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "NeuraleseVerify/QuantumFisher.lean": {
+      "overview": "Module này hình thức hóa phần đại số của thông tin lượng tử (Quantum Fisher) và bất đẳng thức Bell/CHSH cho repository Quantum-Fisher-Neuralese. Thay vì dùng số thực, tệp dựng vành các số đại số bậc hai hữu tỉ `a + b√2` (`Q2 = Rat × Rat`) để biểu diễn chính xác hệ số Tsirelson `1/√2`, nhờ đó CHSH của trạng thái Bell cho ra đúng `2√2` và sau kênh dephasing cho ra đúng `√2`. Đây là tệp thuộc bước tour 7 (vật lý và học máy trên số hữu tỉ), minh họa kỹ thuật chủ đạo của dự án: chọn một vành con đóng dưới các phép toán cần thiết để mọi khẳng định số học có thể được kernel Lean quyết định.",
+      "sections": [
+        {
+          "title": "Khai báo và mục tiêu module",
+          "lineRange": [
+            1,
+            15
+          ],
+          "explanation": "Khối chú thích `/-! ... -/` đóng vai trò tài liệu kiến trúc: nó nêu ba kết quả sẽ được chứng minh (CHSH của Bell bằng `2√2`, sau dephasing bằng `√2`, và nhân chứng Hellinger hữu tỉ) cùng lý do chọn vành `a + b√2`. Điểm đáng chú ý là tệp chỉ import `NeuraleseVerify.Basic`, tức toàn bộ phần đại số phải tự dựng từ các lemma hữu tỉ dùng chung, không có Mathlib. Đây là quyết định thiết kế xuyên suốt dự án: giữ chứng minh tự chứa và kernel-decidable.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Vành số a + b√2",
+          "lineRange": [
+            17,
+            30
+          ],
+          "explanation": "`Q2` là alias của `Rat × Rat`, với `qadd`, `qneg`, `qmul` cài đặt số học của vành `ℚ[√2]`; công thức nhân `(a+b√2)(c+d√2) = (ac+2bd) + (ad+bc)√2` là chỗ duy nhất xuất hiện hằng số `2`. Các hằng số `qzero`, `qone`, `qnegOne`, `qhalf` và đặc biệt `qInvSqrt2 = 0 + (1/2)√2` cho phép viết `1/√2` một cách chính xác thay vì xấp xỉ. Nhờ vậy mọi phép tính ma trận về sau vẫn nằm trong `Rat` và có thể `decide` được.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Đại số ma trận 4x4",
+          "lineRange": [
+            32,
+            52
+          ],
+          "explanation": "Ma trận được biểu diễn bằng `List (List Q2)` thay vì kiểu ma trận của Mathlib, và mọi phép toán đều dựng lại ma trận `4x4` bằng `List.range 4`. Việc dùng `getD i []` rồi `.getD j qzero` là một mẹo quan trọng: nó biến truy cập ngoài biên thành `qzero`, nên không cần chứng minh side condition về kích thước và `decide +kernel` vẫn chạy được. `traceQ` và `expectQ` xây tiếp trên `matMulQ`, cho giá trị kỳ vọng `Tr(ρO)` của cơ học lượng tử.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Toán tử Pauli và Bell",
+          "lineRange": [
+            54,
+            84
+          ],
+          "explanation": "Bốn toán tử `ZI`, `XI`, `IZ`, `IX` được viết tường minh từng phần tử, đúng thứ tự tensor của hai qubit; `ZZ` là tích ma trận của `ZI` và `IZ`. `rhoBell` là ma trận mật độ của `|Φ+⟩` với hệ số `1/2` ở các góc, và phần tử `ρ03 = 1/2` chính là độ kết hợp (coherence) mà các theorem sau kiểm tra. Việc viết tường minh thay vì dùng tích Kronecker giúp tránh mọi phụ thuộc và làm cho `decide` chỉ phải tính số học hữu tỉ.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Dephasing và toán tử CHSH",
+          "lineRange": [
+            86,
+            104
+          ],
+          "explanation": "`dephase` cài đặt trung bình bốn Kraus `{I, Z_A, Z_B, Z_AZ_B}` với hệ số `1/4`, đúng mô hình dephasing cục bộ theo trục `Z`. `rhoDephased` áp kênh lên trạng thái Bell, và `B0`, `B1` là các quan sát tử tối ưu Tsirelson `(Z±X)/√2` — chỗ này `qInvSqrt2` phát huy tác dụng. `bellOperator` và `chsh` gộp lại thành giá trị kỳ vọng của biểu thức CHSH, tách riêng để dùng lại cho cả trạng thái gốc và trạng thái đã dephase.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Chuẩn bình phương và theorem",
+          "lineRange": [
+            106,
+            128
+          ],
+          "explanation": "`sqQ2` định nghĩa chuẩn bình phương `a² + 2b²` của `a + b√2`, cho phép so sánh với ngưỡng cổ điển `4` mà không cần khai căn. Nhóm theorem đầu chứng minh `Tr = 1`, `<Z⊗Z> = 1`, CHSH `= 0 + 2√2` và vi phạm ngưỡng cổ điển; nhóm sau chứng minh dephasing làm coherence biến mất, CHSH còn `√2` và rơi vào trong ngưỡng cổ điển. Tất cả đều kết thúc bằng `by decide +kernel`, nghĩa là việc kiểm tra diễn ra trong kernel chứ không dùng native code — đây chính là điều `check_source.py` bảo vệ.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Nhân chứng cầu Hellinger hữu tỉ",
+          "lineRange": [
+            130,
+            144
+          ],
+          "explanation": "Phần cuối chuyển sang hình học thông tin: `ha`, `hb` là hai vector đơn vị hữu tỉ trong `ℚ³` với tích vô hướng `8/9`. `dotL` và `normSqL` cài đặt tích vô hướng bằng `List.zip` và `foldl`, tránh cần kiểu vector. Bốn theorem xác nhận hai vector có chuẩn 1, độ tương đồng `8/9` và khoảng cách Hellinger bình phương `2 − 2·(8/9) = 2/9`, tức một nhân chứng số học cho cấu trúc cầu Fisher–Rao.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "NeuraleseVerify/AdSCFT.lean": {
+      "overview": "Tệp hình thức hóa phần lõi hữu tỉ của AdS/CFT-Neuralese: isometry hyperbolic (boost Lorentz hữu tỉ bảo toàn dạng toàn phương hyperboloid) và các disentangler Givens của MERA. Toàn bộ nội dung được xây trên `Rat`, kể cả hệ số boost `u = tanh(χ/2)`, nhờ đó tính bất biến của dạng `Q(t,x,y) = t² − x² − y²` và của dạng song tuyến Minkowski có thể chứng minh bằng `grind` hoặc quyết định bằng kernel. Tệp thuộc bước tour 7 và là ví dụ thứ hai của khuôn mẫu chung: thay giải tích liên tục bằng một vành con mà Lean xử lý được.",
+      "sections": [
+        {
+          "title": "Khai báo và phạm vi",
+          "lineRange": [
+            1,
+            16
+          ],
+          "explanation": "Khối chú thích liệt kê bốn kết quả: bất biến của `Q` dưới boost, bảo toàn dạng Minkowski, tính trực giao và nghịch đảo chính xác của Givens, và tỉ số nén `64 → 4 = 16`. Việc nêu rõ tương ứng với các tệp Rust (`hyperbolic_ryu_takayanagi.rs`, `mera_holography.rs`) cho thấy module này là bản mô hình hóa chứ không phải tái hiện toàn bộ lý thuyết. Chỉ import `Basic` nên không có phụ thuộc ngoài.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Boost Lorentz",
+          "lineRange": [
+            18,
+            31
+          ],
+          "explanation": "`boost` cài đặt phép biến đổi Lorentz hữu tỉ với tham số `u = tanh(χ/2)`, dùng dạng `(1+u²)/(1−u²)` và `2u/(1−u²)` — chính là `cosh χ` và `sinh χ` viết qua `u`. `Q` và `Mink` định nghĩa dạng toàn phương hyperboloid và dạng song tuyến Minkowski với chữ ký `(+−−)`. Cách tham số hóa bằng `u` là mấu chốt: nó tránh hàm lượng giác hyperbol, nên mọi thứ vẫn là số hữu tỉ.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Bất biến của Q và Minkowski",
+          "lineRange": [
+            33,
+            47
+          ],
+          "explanation": "Hai theorem lớn dùng `let b := boost ...` để đặt tên kết quả biến đổi rồi `simp only` mở định nghĩa và `grind` đóng mục tiêu đại số. Giả thiết `hu : 1 - u^2 ≠ 0` là điều kiện duy nhất cần để phép chia hợp lệ, tương ứng `|tanh(χ/2)| ≠ 1`. `boost_identity_zero` là một kiểm tra chéo nhỏ: với `u = 0` boost phải là ánh xạ đồng nhất.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Cấu trúc ma trận Givens 2x2",
+          "lineRange": [
+            49,
+            70
+          ],
+          "explanation": "`structure G2` gói bốn hệ số hữu tỉ, với `deriving DecidableEq, Repr` để có thể so sánh bằng `decide` và in ra khi debug. `givens c s = [[c,−s],[s,c]]`, `gmul` là nhân ma trận viết tay, `gtrans` là chuyển vị, `gid` là ma trận đơn vị. `g2_ext` là lemma mở rộng quan trọng: để chứng minh hai ma trận bằng nhau chỉ cần bốn đẳng thức thành phần, nhờ đó các proof sau dùng `apply g2_ext <;> simp <;> grind`.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Trực giao và tái dựng",
+          "lineRange": [
+            72,
+            91
+          ],
+          "explanation": "Ba theorem thể hiện ba tính chất của disentangler MERA. `givens_orthogonal` chứng minh `GᵀG = I` với giả thiết `c² + s² = 1`; `givens_preserves_norm` chứng minh chuẩn Euclid hai chiều được bảo toàn; `givens_reconstructs` chứng minh áp chuyển vị lên ảnh trả lại đúng vector ban đầu, tức tái dựng biên không có sai số. Theorem cuối dùng `let` để đặt tên `v`, `x'`, `y'`, `vt` — cách viết giúp mục tiêu trở thành đẳng thức cặp, rồi `constructor <;> grind` xử lý từng thành phần.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Tỉ số nén MERA",
+          "lineRange": [
+            93,
+            100
+          ],
+          "explanation": "Hai theorem số học nhỏ kiểm tra tuyên bố compression của repository: `64 / 4 = 16` và chuỗi hai tầng `64 → 16 → 4` với hệ số 4 mỗi tầng. Chúng có vẻ tầm thường nhưng đóng vai trò quan trọng về mặt kiểm toán: chúng biến một con số marketing thành một mệnh đề mà kernel đã xác nhận, đúng tinh thần của toàn dự án.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Hợp thành và nghịch đảo Givens",
+          "lineRange": [
+            102,
+            113
+          ],
+          "explanation": "Một `namespace` thứ hai được mở lại cho cùng tên `Neuralese.AdSCFT` để nhóm các theorem bổ sung. `givens_compose` cho thấy tích hai ma trận Givens là một Givens với góc cộng — công thức `(c1c2 − s1s2, s1c2 + c1s2)` chính là cos/sin của tổng, nhưng hoàn toàn đại số. `givens_inverse` chứng minh nghịch đảo của `givens c s` là `givens c (−s)` khi `c²+s²=1`. Việc tách namespace riêng cho thấy tác giả thêm các kết quả này ở giai đoạn sau mà không đụng vào phần trên.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "NeuraleseVerify/KoopmanMFG.lean": {
+      "overview": "Tệp mô hình hóa hai ý tưởng từ Koopman-Neuralese: toán tử Koopman `K_F g = g ∘ F` là tuyến tính trên không gian hàm quan sát, và nếu một biểu diễn nâng `Ψ` thỏa `T(Ψ x) = Ψ(F x)` thì lặp bản đồ tuyến tính `T` tái hiện chính xác rollout phi tuyến ở mọi horizon (EDMD). Phần sau của tệp chuyển sang mean-field games: policy Boltzmann–Nash chuẩn hóa thành phân phối xác suất và bước Fokker–Planck bảo toàn tổng khối lượng. Tệp thuộc bước tour 7 và là ví dụ đẹp nhất của lập luận tổng quát theo kiểu hàm: mọi theorem đều đa hình trên kiểu trạng thái `α`.",
+      "sections": [
+        {
+          "title": "Khai báo và kết quả chính",
+          "lineRange": [
+            1,
+            16
+          ],
+          "explanation": "Chú thích nêu rõ ba tuyên bố sẽ được máy kiểm: tính tuyến tính của Koopman, đẳng thức EDMD `Tⁿ(Ψ x) = Ψ(Fⁿ x)` cho mọi kiểu trạng thái và mọi chiều observable, và bảo toàn khối lượng của Fokker–Planck. Việc ghi rõ for any state type and any observable dimension là một lời hứa mạnh, và toàn bộ phần proof sau giữ đúng lời hứa đó bằng cách không bao giờ cố định `α` hay `m`.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Toán tử pullback",
+          "lineRange": [
+            17,
+            23
+          ],
+          "explanation": "`addFn` và `smulFn` định nghĩa phép cộng và nhân vô hướng trên hàm `α → Rat` theo kiểu pointwise, còn `pullback F g = fun x => g (F x)` chính là toán tử Koopman. Cả ba đều nhận `α : Type` tổng quát, nên chúng hoạt động cho trạng thái rời rạc lẫn liên tục. Chọn `Rat` làm miền giá trị thay vì `ℝ` là quyết định nhất quán với phần còn lại của dự án.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Bốn lemma tuyến tính",
+          "lineRange": [
+            25,
+            37
+          ],
+          "explanation": "`koopman_linearity_add` và `koopman_linearity_smul` chứng minh pullback bảo toàn cộng và nhân vô hướng; cả hai chỉ cần `funext x; rfl` vì đẳng thức đúng theo định nghĩa. `koopman_constant` và `koopman_zero` là các trường hợp biên (hàm hằng và hàm không) cũng đóng bằng `rfl`. Sự ngắn gọn này không phải là sơ sài: nó cho thấy tính tuyến tính của Koopman là tính chất cấu trúc, không phải một bổ đề cần phân tích.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Hàm lặp và giao hoán",
+          "lineRange": [
+            39,
+            53
+          ],
+          "explanation": "`it` là định nghĩa đệ quy của `fⁿ` với hai nhánh `0` và `n+1`, viết bằng pattern matching trên `Nat` — cách tự nhiên nhất trong Lean 4. `it_comm` chứng minh `it F n (F x) = F (it F n x)` bằng quy nạp trên `n`, và đây là bổ đề kỹ thuật then chốt: nó cho phép đẩy một bước `F` ra ngoài vòng lặp. Chú ý cách dùng `intro n` trước `induction` để giữ `x` tổng quát trong từng nhánh.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Lặp của pullback",
+          "lineRange": [
+            54,
+            63
+          ],
+          "explanation": "`koopman_pullback_iterate` phát biểu `it (pullback F) n g = fun x => g (it F n x)`, tức lặp toán tử Koopman tương ứng đúng với việc lấy mẫu tại quỹ đạo. Proof dùng `induction n generalizing g` vì `g` thay đổi qua mỗi bước lặp, rồi trong nhánh successor phải `funext x`, mở định nghĩa, dùng giả thiết quy nạp và cuối cùng là `it_comm`. Đây là ví dụ điển hình của việc cần `generalizing` — thiếu nó, giả thiết quy nạp sẽ quá yếu.",
+          "tourOrder": 7
+        },
+        {
+          "title": "EDMD tuyến tính hóa chính xác",
+          "lineRange": [
+            65,
+            78
+          ],
+          "explanation": "Đây là theorem trung tâm của tệp: với `Ψ : α → Fin m → Rat` và `T : (Fin m → Rat) → (Fin m → Rat)`, giả thiết `hT : ∀ x, T (Ψ x) = Ψ (F x)` cho phép kết luận `Tⁿ(Ψ x) = Ψ(Fⁿ x)` với mọi `n`. Nghĩa là một khi tìm được biểu diễn nâng thỏa điều kiện giao hoán, mô hình tuyến tính dự đoán chính xác quỹ đạo phi tuyến ở mọi bước — không có sai số xấp xỉ. Proof rất ngắn vì `hT` đã đóng gói toàn bộ nội dung hình học; phần quy nạp chỉ là chuyển từ một bước sang `n` bước.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Policy Boltzmann và khối lượng",
+          "lineRange": [
+            80,
+            87
+          ],
+          "explanation": "`policy w0 w1` chia từng trọng số cho tổng, tạo phân phối trên hai hành động; `boltzmann_policy_normalized` chứng minh tổng hai thành phần bằng 1 với giả thiết `w0 + w1 ≠ 0`. Điều kiện khác không được đưa vào như giả thiết tường minh thay vì xử lý trường hợp suy biến, một lựa chọn hợp lý vì trong mean-field games tổng trọng số dương. Proof dùng `simp [policy]` rồi `grind` để hoàn tất đại số trường.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Fokker–Planck và mass conservation",
+          "lineRange": [
+            89,
+            106
+          ],
+          "explanation": "`fokker_planck_mass_two` mô hình hóa hai ô dân số `a`, `b` với ma trận chuyển có các hàng tổng bằng 1, và chứng minh tổng khối lượng sau bước vẫn là `a + b`. `nash_population_mass_conserved` mạnh hơn: nó dùng chính `boltzmann_policy_normalized` để lấy hai đẳng thức `e0`, `e1` rồi mới `grind`, cho thấy bước cập nhật theo feedback Nash cũng bảo toàn khối lượng. Đây là ví dụ về việc tái sử dụng theorem đã chứng minh thay vì chứng minh lại từ đầu.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Lift bậc ba 9 chiều",
+          "lineRange": [
+            108,
+            116
+          ],
+          "explanation": "`lift9` liệt kê chín đơn thức `1, x1, x2, x1², x1x2, x2², x1³, x1²x2, x2³` của biểu diễn EDMD trong `koopman_edmd.rs`, và `lift9_length` xác nhận độ dài đúng bằng 9. Đây là kiểm tra chiều của không gian nâng — con số mà mọi ước lượng độ phức tạp EDMD dựa vào. Theorem chỉ cần `simp [lift9]` vì độ dài danh sách là dữ kiện cú pháp.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "NeuraleseVerify/JKO.lean": {
+      "overview": "Tệp chứng minh phần lõi của dòng JKO/Wasserstein-2 cho `jko_flow.rs`: bước proximal cho thế bậc hai `V_k(x) = kx²/2` thỏa đúng đồng nhất thức tiêu tán năng lượng rời rạc, từ đó năng lượng Helmholtz không tăng qua từng bước và qua mọi quỹ đạo hữu hạn. Nửa sau của tệp làm chặt kết quả thành tiêu tán nghiêm ngặt khi `k > 0` và `x ≠ 0`, đồng thời kiểm tra bảo toàn khối lượng của bước Fokker–Planck. Tệp thuộc bước tour 8 và là ví dụ rõ nhất về việc một đẳng thức đại số chính xác có thể thay thế cho lập luận giải tích liên tục.",
+      "sections": [
+        {
+          "title": "Khai báo và đồng nhất thức",
+          "lineRange": [
+            1,
+            14
+          ],
+          "explanation": "Chú thích viết ra nguyên văn đồng nhất thức sẽ được chứng minh: `V(x) − V(x⁺) − (x⁺−x)²/(2τ) = τk²(x⁺)²(1+τk)/2 ≥ 0`. Việc đặt công thức vào tài liệu trước khi chứng minh là thói quen tốt: nó biến theorem thành một tuyên bố có thể đối chiếu, không phải một mục tiêu mơ hồ. Chú thích cũng nêu hệ quả — năng lượng không tăng — để người đọc thấy trước lộ trình của cả tệp.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Thế năng và proximal step",
+          "lineRange": [
+            16,
+            25
+          ],
+          "explanation": "`V k x = k * x^2 / 2` là thế bậc hai, và `prox k tau x = x / (1 + tau * k)` là nghiệm tường minh của bước proximal JKO cho thế đó. Công thức này suy ra từ việc tối thiểu `V(y) + (y−x)²/(2τ)` theo `y`, và dạng đóng của nó là lý do toàn bộ tệp tránh được giải tích. `it` được định nghĩa lại cục bộ thay vì import từ `KoopmanMFG`, một sự trùng lặp có chủ ý để giữ mỗi module tự chứa.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Đồng nhất thức tiêu tán",
+          "lineRange": [
+            27,
+            40
+          ],
+          "explanation": "`prox_eq` là bổ đề phụ: `prox k tau x * (1 + tau*k) = x`, tức phép chia được hoàn lại bởi phép nhân. `jko_dissipation_identity` dùng bổ đề này theo hướng ngược (`rw [hx]` với `hx : x = prox ... * (1 + tau*k)`) để thay `x` bằng biểu thức của `x⁺`, sau đó `simp` mở `V`, `prox` và `grind` đóng đại số. Kỹ thuật thay biến này quan trọng: nó làm cả hai vế trở thành đa thức theo `x⁺`, nên `grind` xử lý được dù biểu thức khá cồng kềnh.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Tiêu tán năng lượng mỗi bước",
+          "lineRange": [
+            42,
+            56
+          ],
+          "explanation": "`jko_step_dissipates` chuyển từ đẳng thức sang bất đẳng thức bằng cách chứng minh vế phải không âm: `k² ≥ 0`, `(x⁺)² ≥ 0`, `τk ≥ 0`, `1 + τk > 0`, rồi nhân lại và chia cho 2. Proof gọi rõ các lemma của `Basic` như `rat_sq_nonneg`, `rat_div_nonneg`, `rat_le_of_sub_nonneg`, cho thấy `Basic.lean` đóng vai trò thư viện nền. Điều đáng chú ý là mọi bước đều tường minh — không có `nlinarith` hay tactic trường tự động.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Bất biến theo quỹ đạo",
+          "lineRange": [
+            58,
+            72
+          ],
+          "explanation": "`jko_trajectory_energy_nonincreasing` mở rộng kết quả một bước thành mọi `n` bằng quy nạp. Trong nhánh successor, proof lấy `hstep` áp cho điểm hiện tại, chứng minh chi phí vận chuyển không âm, suy ra `V` giảm một bước, rồi bắc cầu với giả thiết quy nạp bằng `Rat.le_trans`. Cấu trúc này là khuôn mẫu chuẩn cho mọi chứng minh bất biến của quỹ đạo rời rạc trong dự án.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Bảo toàn khối lượng và Gibbs",
+          "lineRange": [
+            74,
+            89
+          ],
+          "explanation": "`jko_mass_conservation_two` kiểm tra bước Fokker–Planck hai ô với ma trận chuyển có hàng tổng bằng 1, hoàn toàn tương tự theorem tương ứng trong `KoopmanMFG.lean`. `gibbs2` chuẩn hóa mật độ Boltzmann hai kết cục và xử lý tường minh trường hợp `z0 + z1 = 0` bằng cách trả `(0,0)` thay vì chia cho 0 — một quyết định phòng thủ, khác với `policy` trong `KoopmanMFG` vốn đẩy điều kiện ra thành giả thiết. `gibbs2_unit_mass` chứng minh tổng bằng 1 khi mẫu khác 0.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Tiêu tán nghiêm ngặt",
+          "lineRange": [
+            93,
+            128
+          ],
+          "explanation": "Theorem `jko_step_strict` làm chặt `jko_step_dissipates`: khi `k > 0` và `x ≠ 0` thì `V` giảm thực sự. Phần khó nhất là chứng minh `prox k tau x ≠ 0` (vì nếu `x⁺ = 0` thì vế phải triệt tiêu), và chứng minh `(x⁺)² > 0` bằng cách tách hai trường hợp dấu rồi dùng `(-x)² = x²`. Proof sau đó nhân các nhân tử dương bằng `Rat.mul_pos` và chia cho 2 bằng `rat_div_pos`. Đây là chỗ thể hiện rõ nhất việc thiếu `nlinarith` buộc phải viết từng bước.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Quỹ đạo tiêu tán nghiêm ngặt",
+          "lineRange": [
+            130,
+            161
+          ],
+          "explanation": "`prox_ne_zero` được tách ra thành lemma độc lập để dùng lại. `jko_trajectory_strict` phát biểu rằng với mọi `n > 0`, năng lượng tại bước `n` nhỏ hơn năng lượng ban đầu, và proof cần hai bổ đề phụ: quỹ đạo không bao giờ đi qua 0 (`hnonzero`, quy nạp dùng `prox_ne_zero`) và bất biến không nghiêm ngặt đã chứng minh trước đó. Việc `cases n` rồi loại nhánh `zero` bằng `grind` là cách xử lý giả thiết `0 < n` gọn nhất.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "NeuraleseVerify/JEPA.lean": {
+      "overview": "Tệp hình thức hóa phần phổ của JEPA-Neuralese: bất đẳng thức Cauchy–Schwarz hữu tỉ cho dữ liệu hiệp phương sai, từ đó suy ra mọi canonical correlation sau whitening hai phía đều nằm trong `[0,1]` (tính chất SJ-1). Tệp cũng mô hình hóa trường hợp sụp đổ (SJ-2) khi hiệp phương sai chéo bằng 0 khiến phổ canonical triệt tiêu, và chứng minh phương sai residual của predictor tuyến tính không âm. Đây là bước tour 8, và điểm đáng học là toàn bộ nội dung thống kê được quy về hai đẳng thức đại số: hiệu bình phương và bất đẳng thức phương sai.",
+      "sections": [
+        {
+          "title": "Khai báo và ba tuyên bố",
+          "lineRange": [
+            1,
+            16
+          ],
+          "explanation": "Chú thích nêu ba kết quả tương ứng các mã SJ-1, SJ-2 trong `spectral.rs`: chặn canonical correlation, phổ triệt tiêu khi mất tương quan, và residual không âm. Việc dùng ký hiệu SJ-1/SJ-2 giúp nối trực tiếp giữa code Rust và theorem Lean, thuận lợi cho việc kiểm toán đối chiếu sau này. Tệp chỉ import `Basic` và đặt mọi thứ trong namespace `Neuralese.JEPA`.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Cauchy–Schwarz hai chiều",
+          "lineRange": [
+            18,
+            26
+          ],
+          "explanation": "Điểm mấu chốt của proof là đẳng thức Lagrange: `(a²+a₁²)(b²+b₁²) − (ab+a₁b₁)² = (ab₁ − a₁b)²`. Tác giả chứng minh đẳng thức này bằng `grind` rồi dùng `rat_sq_nonneg` để có vế phải không âm, cuối cùng `rat_le_of_sub_nonneg` chuyển về bất đẳng thức cần chứng minh. Cách làm này — biến hiệu thành bình phương rồi dùng tính không âm — là khuôn mẫu lặp lại trong toàn bộ tệp và trong `JKO.lean`.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Định nghĩa bình phương tương quan",
+          "lineRange": [
+            28,
+            30
+          ],
+          "explanation": "`corrSq cov varX varY = cov^2 / (varX * varY)` là phiên bản hữu tỉ của `ρ²`, không có giả thiết dương nào đi kèm. Việc chấp nhận mẫu có thể bằng 0 là có chủ ý: theorem chính sau đó phải tự tách trường hợp `varX·varY = 0` bằng `by_cases`. Đây là ví dụ về việc đặt định nghĩa ở dạng tổng quát nhất rồi để các theorem xử lý điều kiện biên.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Chặn canonical correlation",
+          "lineRange": [
+            31,
+            65
+          ],
+          "explanation": "Đây là theorem dài nhất của tệp và thể hiện đầy đủ phong cách chứng minh của dự án. Nhánh `hz` xử lý mẫu bằng 0: từ Cauchy–Schwarz suy ra `cov² ≤ 0`, kết hợp không âm cho `cov² = 0`, rồi `ρ² = 0 ≤ 1`. Nhánh còn lại dùng một đẳng thức ghép để đưa `1 − ρ²` về dạng `(A − cov²)·A⁻¹`, chứng minh nhân tử không âm và nghịch đảo dương, rồi nhân lại. Chú ý việc phải viết tường minh `Rat.div_def` và `(Rat.inv_pos).2 hmul` vì không có tactic trường tự động.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Trường hợp sụp đổ",
+          "lineRange": [
+            67,
+            80
+          ],
+          "explanation": "`collapsed_spectrum_zero` chứng minh `corrSq 0 varX varY = 0` mà không cần giả thiết gì, kể cả khi `varX * varY = 0`. Proof mở định nghĩa, chuyển phép chia thành nhân nghịch đảo bằng `Rat.div_def` rồi `grind`. `constant_predictor_collapses` là dạng biểu diễn cụ thể hơn: predictor hằng có hiệp phương sai chéo `0*0 + 0*0`, nên phổ cũng triệt tiêu — mô hình hóa hiện tượng encoder bị sụp đổ mà JEPA cần tránh.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Residual của predictor tuyến tính",
+          "lineRange": [
+            82,
+            96
+          ],
+          "explanation": "`linear_predictor_residual_nonneg` phát biểu rằng nếu `cov² ≤ varX·varY` (điều kiện PSD của ma trận hiệp phương sai 2x2) và `varX > 0` thì `varY − cov²/varX ≥ 0`. Proof chứng minh đẳng thức `varX·(varY − cov²/varX) = varX·varY − cov²`, nhân với `varX⁻¹ > 0` và bắc cầu. Kỹ thuật nhân với nghịch đảo dương là cách thay thế chuẩn cho việc chia bất đẳng thức khi không có tactic `field_simp`.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Cauchy–Schwarz ba chiều",
+          "lineRange": [
+            98,
+            115
+          ],
+          "explanation": "`cauchy_schwarz_3` mở rộng kết quả lên ba tọa độ, với đẳng thức Lagrange trở thành tổng ba bình phương của các định thức con `2x2`. Proof phải lồng ba lần `Rat.add_nonneg` để chứng minh tổng không âm, và đây là chỗ dễ sai thứ tự đối số nhất. Kết quả này không dùng ở nơi khác trong tệp, nhưng chuẩn bị cho các biểu diễn latent nhiều chiều hơn trong mô hình.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "NeuraleseVerify/UniversalCognitiveBus.lean": {
+      "overview": "Module nhỏ này tập hợp các mảnh đại số của repository thứ 13 (Universal-Cognitive-Bus): sheafification `¬¬` idempotent trên toàn bộ 32 mặt nạ của site nhân quả 5 thế giới, bất biến chuẩn Casimir dưới phép quay `SO(2) ⊂ SO(3)` hữu tỉ, và bảo toàn tích vô hướng của phép vận chuyển latent trực giao. Điều đáng chú ý về mặt kiến trúc là nó import ba module khác (`CategoryTopos`, `HoloNeuralese`, `YangMillsRG`) và tái sử dụng trực tiếp các theorem của chúng, nên đây là điểm hội tụ của các ý tưởng đã học ở bước tour trước. Tệp thuộc bước tour 8.",
+      "sections": [
+        {
+          "title": "Import ba module nền",
+          "lineRange": [
+            1,
+            19
+          ],
+          "explanation": "Ba dòng `import` cho thấy module này phụ thuộc vào cả ba nhánh lý thuyết của dự án: topo (sheaf), hình học rời rạc (Holo) và vật lý gauge (YangMills). Chú thích nêu rõ ba mảnh đại số sẽ kiểm và cũng thẳng thắn giới hạn phạm vi: phần MERA 64 chiều, benchmark nhiều slot và thí nghiệm cloud inversion nằm ngoài mô hình đại số này. Sự minh bạch về giới hạn là đặc điểm xuyên suốt của dự án.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Sheafification hai lần phủ định",
+          "lineRange": [
+            21,
+            26
+          ],
+          "explanation": "`open Neuralese.Topos` đưa các định nghĩa của module topo vào phạm vi, và `sheafify s = Topos.neg (Topos.neg s)` chính là phép sheafification Lawvere–Tierney cho site 5 thế giới. Việc dùng tên đầy đủ `Topos.neg` thay vì `neg` là lựa chọn có chủ ý để tránh nhầm lẫn với `Neg` của Lean core. Mặt nạ được mã hóa bằng `Nat`, nên miền giá trị của `s` là 32 bit của site.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Idempotent và top được giữ",
+          "lineRange": [
+            28,
+            34
+          ],
+          "explanation": "`sheafify_idempotent_all` dùng `(List.range 32).all (fun s => ...)` để kiểm tra vét cạn toàn bộ 32 mặt nạ trong một mệnh đề duy nhất, rồi đóng bằng `decide +kernel`. Đây là dạng bằng chứng vét cạn (exhaustive check) đặc trưng của dự án: không chứng minh tổng quát mà kiểm hết miền hữu hạn. `sheafify_top` kiểm riêng mặt nạ `31` (toàn bit 1) là điểm bất động, tương ứng sieve lớn nhất `⊤` trong lý thuyết topo.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Phép quay và bất biến Casimir",
+          "lineRange": [
+            36,
+            44
+          ],
+          "explanation": "`rotVec c s x y z` quay hai tọa độ đầu và giữ nguyên `z`, mô phỏng khối `SO(2)` bên trong `SO(3)` mà descriptor Casimir sử dụng. `casimir_norm_invariant` chứng minh chuẩn bình phương ba chiều không đổi khi `c² + s² = 1`, dùng `simp only [rotVec]` rồi `grind`. Bất biến này là cơ sở để nói đại lượng Casimir là gauge-invariant dưới nhóm quay.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Bảo toàn tích vô hướng",
+          "lineRange": [
+            46,
+            52
+          ],
+          "explanation": "`orthogonal_inner_product_invariant` kiểm tra rằng phép quay trực giao bảo toàn tích vô hướng của hai vector latent hai chiều, tương ứng `Q_ephem ∈ O(d)` trong `split_inference_privacy.rs`. Đây là điều kiện mạnh hơn bảo toàn chuẩn và là nền tảng để việc vận chuyển latent không làm thay đổi ngữ nghĩa hình học. Proof chỉ cần `grind` sau khi mở rộng biểu thức, vì mọi thứ là đại số đa thức hữu tỉ.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Tỉ số nén bulk",
+          "lineRange": [
+            54,
+            55
+          ],
+          "explanation": "`bulk_compression_ratio` là theorem một dòng khẳng định `64 / 4 = 16`. Điểm khác biệt tinh tế so với các theorem số học khác trong dự án là nó dùng `by decide` chứ không phải `decide +kernel`, vì đây không phải mệnh đề về dữ liệu mô hình mà chỉ là số học trên `Nat`. Sự xuất hiện của nó cho thấy tác giả muốn mọi con số được công bố trong tài liệu repository đều có một theorem đi kèm.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Hai góc quay SO(3)",
+          "lineRange": [
+            57,
+            69
+          ],
+          "explanation": "`rotSO3` ghép hai phép quay `Holo.rot` để tạo một phép quay ba chiều theo hai góc, thực hiện quay quanh trục `x` rồi trục `z` (thứ tự thể hiện qua việc `z1` giữ nguyên và `y1` trở thành đầu vào của phép quay thứ hai). `so3_two_angle_norm_invariant` chứng minh chuẩn được bảo toàn bằng cách gọi lại `Holo.rot_norm` hai lần thay vì mở toàn bộ đại số — một ví dụ tốt về tái sử dụng theorem để giữ proof ngắn và dễ bảo trì.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "NeuraleseVerify/NeuraleseSDK.lean": {
+      "overview": "Tệp chuyển từ toán học sang kỹ thuật giao thức: nó mô hình hóa wire format NTP/2 của `neuralese-sdk`, gồm độ dài frame 52/76 byte suy ra từ phân rã trường, giải mã byte-level frame conformance `SPEC_V01_HEX`, và một bản port Lean của hàm `keyed_mac64` để kiểm tra tag 64-bit cùng việc từ chối payload bị sửa 1 bit. Đây là bước tour 9, và nó minh họa cách dùng `decide +kernel` cho các bài toán byte: mọi phép tính bit đều diễn ra trong kernel, nên kết quả MAC không phụ thuộc vào code native. Tệp import `Basic` và `PocketLab`, khép lại tầng thư viện mô hình.",
+      "sections": [
+        {
+          "title": "Khai báo và dữ kiện",
+          "lineRange": [
+            1,
+            20
+          ],
+          "explanation": "Chú thích chia nội dung thành ba nhóm rõ ràng: độ dài frame và wire version, giải mã byte của frame conformance, và kiểm tra MAC. Nó cũng ghi rõ nguồn gốc Rust (`ntp2_protocol.rs`, `ntp_v02.rs` …) và các giá trị witness cụ thể (`mask=0x3ff`, `CHSH×10⁴=14142`, `Heyting=729`) — những con số này xuất hiện lại trong theorem giải mã. `open Neuralese.PocketLab` cho phép dùng trực tiếp `headerOk` và các vector frame ở cuối tệp.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Truy cập byte little-endian",
+          "lineRange": [
+            22,
+            30
+          ],
+          "explanation": "`byteAt` trả 0 ngoài biên, một quy ước quan trọng để không cần chứng minh điều kiện chỉ số. `u16leAt` và `u64leAt` cài đặt giải mã little-endian bằng `foldl` với trọng số `2^(8k)`, hoàn toàn không dùng kiểu số nguyên có dấu hay phép dịch bit. Việc viết bằng số học thuần (`* 2^(8*k)`) thay vì `Nat.shiftLeft` là lựa chọn giúp `decide +kernel` tính nhanh hơn và tránh các biên dịch phức tạp.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Frame conformance và bản sửa",
+          "lineRange": [
+            31,
+            44
+          ],
+          "explanation": "`specV01` là 52 byte của frame `SPEC_V01_HEX`, viết tường minh từng byte hex để có thể đối chiếu trực tiếp với Rust. `specV01Tamper` giống hệt nhưng byte thứ 31 đổi từ `0x3f` thành `0x3e`, tức lật bit 0 — đây chính là test tamper số 1 của Rust. Việc giữ hai danh sách song song thay vì sinh bản sửa bằng hàm là có chủ ý: nếu ai đó sửa nhầm, diff sẽ lộ ra ngay.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Độ dài frame và wire version",
+          "lineRange": [
+            45,
+            56
+          ],
+          "explanation": "`frame_lengths` chứng minh hai đẳng thức cộng các trường bằng 52 và 76, biến tuyên bố về kích thước frame thành số học kiểm được. `wire_versions` xác nhận bốn phiên bản `0x02..0x05` đôi một khác nhau, còn `reserved_flag_mask` và `mera_flag_bit` kiểm tra các bit cờ `0xE0` và `0x04`. `specV01_length` nối phần lý thuyết với dữ liệu thật: độ dài danh sách byte phải bằng 52.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Giải mã magic, header, witness",
+          "lineRange": [
+            58,
+            74
+          ],
+          "explanation": "`specV01_magic` xác nhận bốn byte đầu là `NTP2`, và `specV01_header` xác nhận version `0x02`, flags `0x1f`, không có bit dự phòng (`&&& 0xE0 = 0`), cờ MERA bật, cùng các chiều `64/4/4` đọc bằng `u16leAt`. `witnessV01` trích từ đi 64-bit tại offset 20, và `specV01_witness_fields` chứng minh ba trường con: mask `0x3ff`, CHSH `14142` và Heyting `729`. Đây là phần chứng minh rằng các con số marketing trong README thực sự nằm trong byte của frame.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Port hàm keyed_mac64",
+          "lineRange": [
+            76,
+            104
+          ],
+          "explanation": "Đây là phần kỹ thuật khó nhất: `mask64` thực hiện modulo `2^64`, `rotl64` quay trái 64 bit bằng `Nat.lor` của hai phép dịch, `wordOfChunk` dựng word little-endian từ một chunk. `keyedMac64Go` là đệ quy có `fuel` để Lean chấp nhận termination, xử lý từng 8 byte với ba bước: nhân và xor hằng số `0x94D0...`, cộng và quay 29 bit với hằng `0xD6E8...`, rồi xor dịch phải 31. `keyedMac64` khởi tạo `h0` từ key, hằng vàng `0x9E37...` và độ dài, rồi gọi vòng lặp với `fuel = length + 1`.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Vector kiểm thử và giả mạo",
+          "lineRange": [
+            105,
+            119
+          ],
+          "explanation": "`sessionKey` là khóa cố định của vector chính thức. `specV01_mac_valid` chứng minh tag tính được từ 44 byte đầu trùng khớp với 8 byte cuối của frame — một đẳng thức giữa hai cách đọc độc lập, rất khó đạt được nếu port sai. `specV01_mac_expected` ghim giá trị hex cụ thể, còn `specV01_tamper_rejected` chứng minh frame bị lật bit cho ra tag khác, tức tính toàn vẹn được bảo vệ. Cả ba đều dùng `decide +kernel` vì phép tính bit phải do kernel thực hiện.",
+          "tourOrder": 9
+        },
+        {
+          "title": "X25519 và wire version v0.4",
+          "lineRange": [
+            121,
+            124
+          ],
+          "explanation": "`ntp_v04_wire_version` ghi nhận rằng NTP v0.4 thêm X25519 với byte wire `0x05` nhưng vẫn giữ độ dài 76 byte, cho thấy phần mở rộng mật mã không làm thay đổi layout khung. Đây là mắt nối sang `PocketLab.lean`, nơi toàn bộ phép nhân vô hướng X25519 được kiểm chứng.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Tái xuất kiểm tra header",
+          "lineRange": [
+            126,
+            130
+          ],
+          "explanation": "Một namespace thứ hai của cùng tên đóng vai trò lớp adapter: ba theorem `sdk_v02_frame_header`, `sdk_v03_frame_header`, `sdk_v04_frame_header` chỉ đơn giản gọi lại `vecV02_valid`, `vecV03_valid`, `vecV04_valid` từ `PocketLab`. Mục đích là để tầng SDK có tên theorem riêng cho từng phiên bản, thuận tiện khi `#print axioms` trong `AxiomAudit.lean` hoặc khi so khớp danh sách theorem trong `audit.py`.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "NeuraleseVerify/PocketLab.lean": {
+      "overview": "Tệp port thang Montgomery của RFC 7748 X25519 sang Lean và kiểm chứng bằng kernel các vector chuẩn, đồng thời giải mã ba frame NTP nhúng (`VEC_V02`, `VEC_V03`, `VEC_V04`). Nó chứng minh vector test #1 của RFC 7748 §5.2, bí mật chia sẻ Alice/Bob của §6.1, và trường hợp khóa công khai bậc thấp toàn 0 cho ra bí mật toàn 0 (điều mà `x25519Dh` phải từ chối). Với bước tour 9, đây là ví dụ mạnh nhất về việc `decide +kernel` có thể thay thế hoàn toàn một thư viện mật mã: toàn bộ số học trường `2²⁵⁵ − 19` được tính lại trong kernel.",
+      "sections": [
+        {
+          "title": "Khai báo và kết quả",
+          "lineRange": [
+            1,
+            17
+          ],
+          "explanation": "Chú thích nêu bốn nhóm: vector X25519 #1, Diffie–Hellman Alice/Bob, trường hợp khóa bậc thấp, và kiểm tra header của ba frame NTP. Nó cũng ghi rõ nguồn port là `docs/ntp_inspector.js`, cho thấy đây là mô hình hóa một implementation JavaScript cụ thể chứ không phải đặc tả trừu tượng. Chỉ import `Basic`, nên toàn bộ số học lớn phải tự cài đặt trên `Nat`.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Ba frame NTP nhúng",
+          "lineRange": [
+            19,
+            24
+          ],
+          "explanation": "`vecV02`, `vecV03`, `vecV04` là ba danh sách 76 byte viết tường minh, khác nhau ở byte version (vị trí 4) và ở phần tag. Byte `0xa2, 0xc6` ở vị trí 6–7 của `vecV04` là điểm khác biệt đáng chú ý so với hai frame kia — nơi chứa tham số liên quan X25519. Việc nhúng nguyên văn dữ liệu test vào nguồn Lean đảm bảo vector không thể bị thay đổi mà không lộ ra trong diff.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Hàm kiểm tra header",
+          "lineRange": [
+            26,
+            37
+          ],
+          "explanation": "`headerOk` là một `Bool`-valued predicate kiểm tra đồng thời: độ dài 76, magic `NTP2`, byte version bằng tham số `v`, flags `0x1f`, không có bit dự phòng, cờ MERA bật, và các chiều 64/4. Việc trả `Bool` thay vì `Prop` là lựa chọn then chốt: nó cho phép ba theorem `vecV02_valid`… đóng bằng `decide +kernel` trong một dòng. Đây là khuôn mẫu decide-by-Boolean dùng nhiều lần trong dự án.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Số học trường modulo p",
+          "lineRange": [
+            39,
+            49
+          ],
+          "explanation": "`P25519 = 2^255 − 19` và `A24 = 121665` là hai hằng số của Curve25519. `modP`, `addP`, `subP`, `mulP` cài đặt phép toán trường; chú ý `subP` cộng thêm `P25519` trước khi modulo để tránh underflow trên `Nat` — một chi tiết dễ sai khi port sang ngôn ngữ không có số nguyên có dấu. `leBig` giải mã mảng byte little-endian thành số nguyên lớn.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Clamp scalar và mask tọa độ",
+          "lineRange": [
+            51,
+            61
+          ],
+          "explanation": "`clampScalar` cài đặt đúng ba thao tác của RFC 7748: xóa 3 bit thấp của byte 0 (`&&& 248`), xóa bit cao nhất và đặt bit 254 của byte 31 (`&&& 127` rồi `||| 64`). `maskUB` xóa bit 255 của tọa độ `u`. Hai hàm này là nơi dễ bị bỏ qua nhất khi port X25519, vì thiếu clamp thì ladder vẫn chạy nhưng cho kết quả sai và không khớp vector.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Lũy thừa và cswap",
+          "lineRange": [
+            63,
+            71
+          ],
+          "explanation": "`powP` cài đặt square-and-multiply trên 255 bit từ MSB xuống bằng `foldl` trên `List.range 255`, với `t = 254 - i` là vị trí bit cần đọc. Cách viết này tránh đệ quy và giữ hàm ở dạng dễ cho `decide` đánh giá. `cswap` là hoán vị có điều kiện, thành phần cốt lõi của ladder — nó phải là hằng thời gian trong implementation thật, còn ở đây chỉ cần đúng ngữ nghĩa.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Một bước thang Montgomery",
+          "lineRange": [
+            73,
+            97
+          ],
+          "explanation": "`ladderStep` nhận trạng thái 5 thành phần `(x2, z2, x3, z3, swap)` và thực hiện đúng chuỗi phép của RFC 7748: hoán vị có điều kiện, tính `A = x2+z2`, `AA`, `B = x2−z2`, `BB`, `E = AA−BB`, `C = x3+z3`, `D = x3−z3`, rồi `DA`, `CB`, và bốn giá trị mới. Mọi phép đều đi qua `addP`/`subP`/`mulP` để giữ trong trường. Chú ý trạng thái mang theo `swap` cũ để bước sau biết cần hoán vị ngược — chi tiết then chốt của ladder.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Nhân vô hướng X25519",
+          "lineRange": [
+            99,
+            115
+          ],
+          "explanation": "`x25519Nat` clamp scalar, mask tọa độ `u`, khởi tạo trạng thái `(1, 0, x1, 1, 0)` rồi lặp `ladderStep` 255 lần theo bit từ 254 xuống 0. Sau vòng lặp, nó hoán vị lần cuối theo `swap` còn lại và nhân `x2f` với `z2f^(p−2)` để thực hiện phép chia trong trường. `basePoint` là `9` theo sau 31 byte 0, và `natToBytes32` chuyển kết quả về dạng byte để làm đầu vào cho lần gọi tiếp theo.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Vector RFC và kiểm chứng",
+          "lineRange": [
+            117,
+            160
+          ],
+          "explanation": "Bốn danh sách byte `rfcScalar1`, `rfcU1`, `alicePriv`, `bobPriv` là dữ liệu nguyên văn từ RFC 7748. Năm theorem kiểm: vector #1 cho ra đúng `0x5285…`, Diffie–Hellman cho bí mật chung `0x4217…`, khóa bậc thấp toàn 0 cho bí mật 0, cùng khóa công khai của Alice và Bob. Tất cả kết thúc bằng `decide +kernel`, nghĩa là toàn bộ 255 vòng ladder với số học 255-bit được kernel Lean tính lại và xác nhận — một trong những bằng chứng ấn tượng nhất về sức mạnh của cách tiếp cận này.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "AuditMain.lean": {
+      "overview": "Đây là executable dùng metadata của Lean để xuất tập axiom bắc cầu của mọi theorem mô hình dưới dạng JSONL, làm đầu vào cho `scripts/audit.py`. Thay vì tin vào source code, nó import module ở chế độ `.private` để đọc được cả các định nghĩa private, lọc các theorem thuộc namespace `Neuralese` (bỏ `Basic` và các tên bắt đầu bằng `_`), rồi gọi `collectAxiomsCore` cho từng tên. Tệp thuộc bước tour 10 và là cầu nối giữa tầng mô hình Lean và tầng gate kiểm toán bằng Python.",
+      "sections": [
+        {
+          "title": "Import Lean và mục đích",
+          "lineRange": [
+            1,
+            6
+          ],
+          "explanation": "Tệp import chính `Lean` (framework meta-programming) chứ không import `NeuraleseVerify`, vì nó cần API môi trường chứ không cần các theorem. `open Lean` đưa `Name`, `Json`, `CoreM` vào phạm vi. Chú thích một dòng nêu chính xác điều quan trọng nhất: nó đọc transitive axioms từ private module data, tức dữ liệu mà một chương trình bình thường không thấy.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Nạp môi trường private",
+          "lineRange": [
+            7,
+            9
+          ],
+          "explanation": "`initSearchPath (← findSysroot)` thiết lập đường dẫn tìm kiếm module để `importModules` hoạt động khi chạy như một executable độc lập. `importModules #[{ module := `NeuraleseVerify }] {} (level := .private)` là mấu chốt: `level := .private` khiến Lean giữ lại các khai báo private, nhờ đó audit không bị lọt theorem nào chỉ vì nó private. Đây là lựa chọn thiết kế theo tinh thần fail-closed.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Lọc danh sách theorem",
+          "lineRange": [
+            10,
+            14
+          ],
+          "explanation": "`env.constants.toList.filterMap` duyệt toàn bộ hằng số trong môi trường và giữ lại những cái thỏa ba điều kiện: tên bắt đầu bằng `Neuralese`, `info.isTheorem` đúng, và tên viết đầy đủ có đúng 3 thành phần (namespace + không có thêm dấu chấm) với thành phần đầu khác `Basic` và không thành phần nào bắt đầu bằng `_`. Bộ lọc 3 thành phần chính là cách loại các theorem phụ trợ lồng sâu; `qsort Name.lt` sau đó đảm bảo thứ tự ổn định để so sánh với danh sách kỳ vọng.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Thu thập axiom và in JSONL",
+          "lineRange": [
+            15,
+            25
+          ],
+          "explanation": "Với từng tên, `collectAxiomsCore` được đóng gói thành `CoreM CollectedAxioms` rồi chạy bằng `Core.CoreM.toIO` với môi trường đã nạp. Nếu `collected.unresolved` không rỗng, chương trình ném lỗi ngay thay vì in kết quả thiếu — đây là biểu hiện cụ thể của fail-closed. Cuối cùng nó in mỗi theorem thành một dòng JSON nén gồm `name` và `axioms`, đúng định dạng mà `audit.py` đọc bằng `json.loads` theo từng dòng.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "AxiomAudit.lean": {
+      "overview": "Tệp nhỏ này là danh sách lệnh `#print axioms` cho các theorem tiêu biểu của cả 14 repository, đóng vai trò kiểm tra thủ công bổ sung cho báo cáo JSONL tự động của `AuditMain.lean`. Mỗi dòng in ra tập axiom mà một định lý phụ thuộc, bao gồm phụ thuộc bắc cầu, nên người đọc có thể xác nhận bằng mắt rằng chỉ có `propext`, `Classical.choice` và `Quot.sound` xuất hiện. Tệp thuộc bước tour 10 và là bằng chứng dạng con người đọc được của cùng dữ kiện mà gate Python kiểm tra.",
+      "sections": [
+        {
+          "title": "Import và các theorem SSPJ",
+          "lineRange": [
+            1,
+            5
+          ],
+          "explanation": "`import NeuraleseVerify` nạp barrel module nên toàn bộ theorem của 15 module con đều có sẵn. Ba lệnh đầu kiểm hai theorem của `SSPJ` (bất biến principal qua mọi số hop, định lý Pythagoras) và một theorem của `AxiomShark`, tức chuỗi phụ thuộc quan trọng nhất của dự án. `#print axioms` là lệnh meta-level chạy lúc biên dịch, không phải tactic, nên kết quả xuất hiện trong log build.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Hình học rời rạc và topo",
+          "lineRange": [
+            6,
+            15
+          ],
+          "explanation": "Nhóm này kiểm `Holo` (unitary của `shift4`, unbind chính xác, bảo toàn chuẩn của phép quay), `Topos` (bản số omega, adjunction Heyting 729, bổ đề Glivenko, adjunction tổng quát) và ba theorem `Sheaf` về phức cochain và holonomy. Việc chọn đúng các theorem đại diện cho từng repository cho thấy mục đích là lấy mẫu phủ rộng chứ không liệt kê hết — vì `AuditMain.lean` đã làm việc vét cạn.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Vật lý và học máy",
+          "lineRange": [
+            16,
+            29
+          ],
+          "explanation": "Phần giữa kiểm `YangMills` (tính kết hợp, bất biến gauge của plaquette, trực giao `rot3`, bảo toàn charge khi decimation), `QuantumFisher` (vi phạm ngưỡng cổ điển, dephasing giữ `ZZ`, CHSH trong ngưỡng), `AdSCFT` (boost giữ `Q`, Givens tái dựng), `Koopman` (EDMD, tuyến tính, bảo toàn khối lượng Nash) và `JKO` (tiêu tán một bước và theo quỹ đạo). Các lệnh này phủ đúng những module thuộc bước tour 7 và 8.",
+          "tourOrder": 10
+        },
+        {
+          "title": "JEPA, SDK và mật mã",
+          "lineRange": [
+            30,
+            37
+          ],
+          "explanation": "Nhóm cuối kiểm `JEPA` (Cauchy–Schwarz, chặn canonical correlation, phổ sụp đổ), `SDK` (MAC hợp lệ và từ chối giả mạo) và `PocketLab` (vector X25519 #1, Diffie–Hellman, khóa bậc thấp). Đáng chú ý là các theorem mật mã cũng được đưa vào đây dù chúng dùng `decide +kernel` — điều này khẳng định rằng `decide +kernel` không thêm axiom nào, khác với `native_decide` sẽ kéo theo axiom của trình biên dịch.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "scripts/check_source.py": {
+      "overview": "Script Python ngắn nhất nhưng quan trọng nhất trong tầng gate: nó quét văn bản của mọi tệp `NeuraleseVerify/*.lean` và từ chối hai nhóm dấu hiệu — chứng minh chưa xong hoặc axiom tự khai báo (`sorry`, `admit`, `axiom`), và các lối tắt tin vào compiler (`decide +native`, `native_decide`, `unsafe`, `@[implemented_by]`, `@[extern]`). Đây là bước tour 11 và là lớp phòng thủ đầu tiên: rẻ, minh bạch, chạy trước khi build nên chặn lỗi sớm. Vì là quét chuỗi, nó bổ sung chứ không thay thế việc kiểm tra axiom thực thi của `AuditMain.lean` và `audit.py`.",
+      "sections": [
+        {
+          "title": "Khởi tạo đường dẫn",
+          "lineRange": [
+            1,
+            8
+          ],
+          "explanation": "Shebang và docstring một dòng nêu chính xác triết lý: fail closed. `root` được suy ra từ `__file__` với `parents[1]`, tức thư mục gốc dự án, nên script chạy đúng dù được gọi từ bất kỳ thư mục nào — điều kiện cần vì `audit.py` gọi nó qua `sys.executable`. Danh sách `errors` tích lũy mọi vi phạm thay vì dừng ở lỗi đầu tiên, giúp người dùng thấy toàn bộ vấn đề trong một lần chạy.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Hai mẫu regex phòng thủ",
+          "lineRange": [
+            9,
+            14
+          ],
+          "explanation": "Mẫu thứ nhất `(?m)^\\s*(?:axiom|sorry)\\b|\\b(?:sorry|admit)\\b` bắt cả khai báo axiom ở đầu dòng lẫn `sorry`/`admit` ở bất kỳ đâu, với `(?m)` để `^` khớp đầu mỗi dòng. Mẫu thứ hai bắt các lối tắt tin compiler; `decide\\s+\\+native` cho phép nhiều khoảng trắng để không bị lách bằng định dạng. Mỗi vi phạm được ghi kèm tên tệp để dễ sửa. Điểm cần lưu ý: vì là so khớp chuỗi thô, nó cũng bắt các từ này trong chú thích — một false positive chấp nhận được, đúng tinh thần thà từ chối nhầm còn hơn bỏ sót.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Báo lỗi và exit code",
+          "lineRange": [
+            15,
+            18
+          ],
+          "explanation": "Nếu có lỗi, script in tất cả ra `stderr` rồi `sys.exit(1)` — không chỉ cảnh báo. Đây là điểm khác biệt then chốt so với một linter thông thường: exit code khác 0 khiến `audit.py` dừng pipeline ngay, nên không có chuyện mô hình chưa hoàn chỉnh được kiểm toán tiếp. Nếu sạch, nó in thông điệp khẳng định chỉ dùng kernel checking, tức lời nhắc rằng mọi `decide` trong dự án đều phải là `decide +kernel`.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "scripts/audit.py": {
+      "overview": "Đây là bộ điều phối của tầng kiểm chứng: nó dựng một cấu hình Lake stage1 riêng trong `.lake/audit-stage1`, chạy `check_source.py`, build thư viện bằng `--no-cache`, chạy `AuditMain` để lấy axiom của từng theorem, rồi so ba chiều giữa tập theorem khai báo trong source và tập thực tế thu được. Bất kỳ sai lệch nào — axiom không được phép, theorem thiếu, theorem thừa, hay trùng lặp — đều dẫn tới exit code 1. Tệp thuộc bước tour 12 và là nơi nguyên tắc fail-closed được cài đặt thành code cụ thể.",
+      "sections": [
+        {
+          "title": "Import và tập axiom được phép",
+          "lineRange": [
+            1,
+            15
+          ],
+          "explanation": "`ALLOWED_AXIOMS = {\"propext\", \"Classical.choice\", \"Quot.sound\"}` là định nghĩa duy nhất của chính sách: ba axiom nền của Lean, không có `sorryAx`, không có axiom tự thêm. `ROOT` được suy từ `__file__` giống `check_source.py`, đảm bảo mọi đường dẫn con đều tuyệt đối và độc lập với thư mục gọi. Việc đặt hằng số ở cấp module (không phải trong hàm) giúp nó xuất hiện trong `summary.json`.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Hàm check_axioms ba chiều",
+          "lineRange": [
+            18,
+            35
+          ],
+          "explanation": "Đây là trái tim của gate. Nó từ chối audit rỗng (`not records or not expected`), phát hiện theorem trùng bằng set `seen`, kiểm từng axiom với `ALLOWED_AXIOMS`, rồi so hai chiều còn lại: `expected - seen` là thiếu và `seen - expected` là thừa. Dùng `sorted()` khi duyệt các tập hợp để thông báo lỗi có thứ tự ổn định, thuận lợi cho việc đọc log và diff. Việc kiểm đủ bốn loại sai lệch là lý do gate không thể bị lách bằng cách bỏ bớt theorem khỏi source.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Trích tên theorem từ source",
+          "lineRange": [
+            38,
+            50
+          ],
+          "explanation": "`theorem_names` quét mọi tệp `*.lean`, tìm dòng `namespace ...` đầu tiên bằng regex `MULTILINE` và ném lỗi nếu không có — một kiểm tra fail-closed ngay ở bước đọc source. `Basic.lean` được bỏ qua có chủ ý vì đó là thư viện lemma nền, không phải mô hình. Các theorem bắt đầu bằng `_` cũng bị loại, khớp đúng với bộ lọc trong `AuditMain.lean`, nên hai phía tính ra cùng một tập kỳ vọng. Tên đầy đủ được ghép `namespace + \".\" + name`.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Chạy lệnh con và ghi log",
+          "lineRange": [
+            53,
+            58
+          ],
+          "explanation": "`run` gộp stdout và stderr vào một tệp log duy nhất, kiểm `returncode`, và nếu thất bại thì in 18000 ký tự cuối của log ra stderr trước khi ném `RuntimeError`. Con số 18000 là chi tiết thực dụng: log Lean có thể rất dài, nhưng phần lỗi thật luôn ở cuối. Việc ném exception thay vì `sys.exit` cho phép `main`'s `try/except` in thông điệp `ERROR:` thống nhất.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Chuẩn bị môi trường Lean",
+          "lineRange": [
+            61,
+            72
+          ],
+          "explanation": "`main` nhận `--lean-bin` tùy chọn và thêm nó vào đầu `PATH`, cho phép chỉ định toolchain cụ thể thay vì dùng bản mặc định — quan trọng khi cần tái lập kiểm toán trên máy khác. Kiểm tra `shutil.which(\"lake\")` ném lỗi sớm nếu thiếu Lake, thay vì để build thất bại với thông báo khó hiểu. `LEAN_NUM_THREADS` được đặt mặc định 2 để tránh ngốn RAM khi build trên máy nhỏ.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Sinh cấu hình Lake stage1",
+          "lineRange": [
+            73,
+            85
+          ],
+          "explanation": "Thay vì dùng `lakefile.toml` của dự án, script ghi một cấu hình riêng vào `.lake/audit-stage1/lakefile.toml` với `buildDir` riêng, khai báo thư viện `NeuraleseVerify` và hai executable: `neuralese-verify` (root `Main`) và `axiom-report` (root `AuditMain`). Việc tách build stage1 là quyết định kiến trúc then chốt: nó đảm bảo kiểm toán không dùng lại cache build sẵn có, nên kết quả là bằng chứng từ nguồn chứ không phải từ artifact cũ.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Chuỗi gate: quét, build, xuất axiom",
+          "lineRange": [
+            86,
+            91
+          ],
+          "explanation": "Ba lệnh `run` được gọi tuần tự và mỗi lệnh đều fail-closed: `check_source.py` (quét văn bản), `lake --no-cache build` (build lại từ đầu, không dùng cache), và `lake exe axiom-report` ghi ra `axioms.jsonl`. Việc `--no-cache` là chi tiết quan trọng nhất trong cả script: nó loại bỏ khả năng một `.olean` cũ che giấu lỗi. Sau đó records được đọc bằng `json.loads` theo từng dòng, bỏ dòng trống.",
+          "tourOrder": 12
+        },
+        {
+          "title": "So khớp và ghi summary",
+          "lineRange": [
+            92,
+            97
+          ],
+          "explanation": "`expected` lấy từ `theorem_names()`, `errors` từ `check_axioms(records, expected)`. Script lấy phiên bản toolchain bằng `lean --version` rồi ghi `summary.json` gồm bốn trường: `toolchain`, `theorems`, `allowed_axioms`, `errors`. Việc ghi lại phiên bản toolchain là yêu cầu của tính tái lập — cùng source nhưng khác Lean có thể cho kết quả khác. Summary vừa in ra stdout vừa ghi file để vừa hiển thị trong CI vừa lưu làm bằng chứng.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Quyết định pass/fail và bắt lỗi",
+          "lineRange": [
+            98,
+            110
+          ],
+          "explanation": "Nếu có `errors`, hàm trả 1 ngay — `neuralese-verify` không bao giờ chạy khi gate thất bại, đúng thứ tự phòng thủ. Chỉ khi sạch mới chạy executable mô hình và in thông điệp PASS kèm số khai báo đã kiểm và đường dẫn log. Khối `if __name__ == \"__main__\"` bọc `main` trong `try/except` cho ba loại ngoại lệ dự kiến (`OSError`, `ValueError`, `RuntimeError`), in `ERROR:` rồi `sys.exit(1)` — kể cả lỗi bất ngờ cũng không bao giờ trả exit code 0, hoàn tất nguyên tắc fail-closed ở tầng ngoài cùng.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "verify.sh": {
+      "overview": "Đây là entry point duy nhất mà người đọc cần nhớ: một script shell 6 dòng đóng gói toàn bộ chuỗi kiểm chứng thành một lệnh `./verify.sh`. Nó hiện thân cho tinh thần fail-closed của dự án — chạy unit test cho bản thân gate trước, rồi mới giao cho `scripts/audit.py` quyền build Lean và thu thập axiom. Trong tour, tệp này là điểm cuối của bước 12 (điều phối kiểm toán end-to-end), nơi mọi mảnh của tầng kiểm chứng được nối lại thành một quy trình có thể tái lập.",
+      "sections": [
+        {
+          "title": "Toàn bộ pipeline trong sáu dòng",
+          "lineRange": [
+            1,
+            6
+          ],
+          "explanation": "Dòng 1 là shebang trỏ tới `sh` theo đường dẫn tuyệt đối của môi trường (Android/Termux), không phải `/bin/sh` quen thuộc — đây là chi tiết phụ thuộc nền tảng, cần đổi khi chạy trên máy khác. `set -eu` (dòng 2) bật chế độ fail-fast: `-e` dừng ngay khi bất kỳ lệnh nào trả mã lỗi, `-u` biến biến chưa khai báo thành lỗi thay vì chuỗi rỗng, nhờ đó script không bao giờ \"đi tiếp trong im lặng\" khi một bước thất bại.\n\nDòng 3 `cd \"$(dirname \"$0\")\"` đảm bảo các đường dẫn tương đối (`tests`, `scripts/audit.py`) đúng dù người dùng gọi script từ thư mục nào. Dòng 4 chạy `python3 -m unittest discover -s tests -v`: đây là bước tự kiểm chứng của gate — bộ test trong `tests/test_audit_gate.py` phải chứng minh gate biết từ chối chứng minh dở trước khi gate được phép đánh giá 200 theorem.\n\nDòng 5 dùng cú pháp `${LEAN_BIN:-...}` để cho phép override toolchain qua biến môi trường nhưng vẫn có mặc định trỏ tới Lean stage1 tự build trên máy; dòng 6 chuyển giá trị đó vào `scripts/audit.py` bằng `--lean-bin`. Toàn bộ script không có nhánh `|| true` hay `if` nuốt lỗi — exit code của audit chính là exit code của `verify.sh`, đúng nguyên tắc fail-closed.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "tests/test_audit_gate.py": {
+      "overview": "Tệp này là bộ unit test `unittest` cho hàm `check_axioms` trong `scripts/audit.py`: chính cái gate quyết định dự án có pass hay không lại được kiểm chứng bằng test. Bảy test bao phủ cả hai chiều — chấp nhận axiom chuẩn của Lean và từ chối mọi dấu hiệu chứng minh chưa hoàn tất hoặc bị thay đổi. Trong tour, nó là bước 13 và là bước đầu tiên mà `verify.sh` thực thi, nhấn mạnh rằng công cụ kiểm toán phải tự chứng minh độ tin cậy trước.",
+      "sections": [
+        {
+          "title": "Import và định vị script cần test",
+          "lineRange": [
+            1,
+            6
+          ],
+          "explanation": "Ba import `importlib.util`, `pathlib`, `unittest` cho thấy tệp không dùng pytest mà dùng thư viện chuẩn — cùng triết lý zero-dependency như phần Lean của dự án. `SCRIPT` được dựng từ `pathlib.Path(__file__).resolve().parents[1]` rồi nối `scripts/audit.py`, tức là đi từ `tests/` lên thư mục gốc project; dùng `resolve()` để đường dẫn tuyệt đối, tránh phụ thuộc thư mục làm việc hiện tại khi test chạy qua `unittest discover`.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Nạp audit.py bằng importlib",
+          "lineRange": [
+            8,
+            14
+          ],
+          "explanation": "`setUpClass` chạy một lần cho cả lớp test, dùng `importlib.util.spec_from_file_location` và `module_from_spec` để nạp `scripts/audit.py` thành module `neuralese_audit` mà không cần biến `scripts/` thành package hay cài đặt gì. Đây là mẫu chuẩn khi test một script CLI nằm ngoài package import được: nạp theo đường dẫn tệp, gọi `exec_module`, rồi giữ module trên `cls.audit` để mọi test method dùng lại. Hệ quả phụ đáng chú ý: nếu `audit.py` có side effect ở top level (ví dụ tự chạy khi import), test sẽ vỡ — nên quy ước `if __name__ == \"__main__\"` trong script là bắt buộc.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Chấp nhận bộ axiom chuẩn",
+          "lineRange": [
+            16,
+            18
+          ],
+          "explanation": "Test khẳng định `check_axioms` trả về danh sách rỗng (không lỗi) khi theorem chỉ phụ thuộc `propext`, `Classical.choice`, `Quot.sound` — đúng ba axiom mà Lean cho phép trong dự án này. Việc so sánh với `[]` thay vì `assertFalse(...)` ghim rõ hợp đồng: hàm trả về *danh sách lỗi*, nên chuỗi rỗng là trạng thái thành công.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Từ chối sorry và axiom native",
+          "lineRange": [
+            20,
+            26
+          ],
+          "explanation": "Hai test này bắt hai lỗ hổng nguy hiểm nhất. `sorryAx` (dòng 20–22) xuất hiện khi có `sorry`/`admit` ở đâu đó trong chuỗi phụ thuộc bắc cầu, nên một theorem \"trông sạch\" vẫn có thể hỏng. Axiom có tên dạng `Example._native.decide.ax_1_1` (dòng 24–26) là dấu vết của `decide +native`: chứng minh hợp lệ nhưng tin vào code native đã biên dịch thay vì kernel, điều dự án cố tình loại bỏ. Cả hai dùng `assertTrue` vì chỉ cần biết gate *có* báo lỗi, không quan tâm nội dung thông điệp.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Từ chối axiom tự khai báo",
+          "lineRange": [
+            28,
+            30
+          ],
+          "explanation": "Test đưa vào một axiom tùy tiện tên `assumed_correct` — mô phỏng trường hợp ai đó thêm `axiom` vào source để \"chứng minh\" điều mình muốn. Gate phải coi mọi axiom nằm ngoài danh sách trắng là lỗi, kể cả khi tên nghe có vẻ vô hại; đây chính là lý do danh sách trắng được hard-code thay vì dùng heuristic.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Phát hiện theorem bị thiếu",
+          "lineRange": [
+            32,
+            33
+          ],
+          "explanation": "Với danh sách record rỗng nhưng tập mong đợi có một theorem, gate phải báo lỗi. Trường hợp này xảy ra khi `AuditMain` không in ra được theorem nào đó — ví dụ do build lỗi một phần, module bị bỏ khỏi barrel, hoặc output bị cắt — và nếu gate chỉ kiểm tra các record *có mặt* thì sẽ bỏ sót hoàn toàn. Đây là phép so sánh hai chiều (thiếu/thừa) mà bước tour 12 mô tả.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Phát hiện theorem bị trùng",
+          "lineRange": [
+            35,
+            37
+          ],
+          "explanation": "Cùng một record được đưa vào hai lần: gate phải báo lỗi thay vì cộng dồn thành hai theorem \"đã kiểm\". Nếu không chặn, kẻ tấn công (hoặc một lỗi in ấn) có thể làm số đếm 200 theorem trông đầy đủ trong khi thực tế thiếu một định lý thật. Test này biến tính duy nhất của tên thành một bất biến được kiểm chứng.",
+          "tourOrder": 13
+        },
+        {
+          "title": "Từ chối audit rỗng và entry point",
+          "lineRange": [
+            39,
+            44
+          ],
+          "explanation": "Test cuối là trường hợp biên quan trọng nhất: cả danh sách record lẫn tập mong đợi đều rỗng. Theo logic \"so sánh hai tập\" thì đây là khớp hoàn hảo, nhưng gate vẫn phải từ chối — không có theorem nào được kiểm nghĩa là audit vô nghĩa, và một pipeline im lặng pass với 0 theorem là kiểu thất bại tệ nhất. Dòng 43–44 giữ khối `if __name__ == \"__main__\": unittest.main()` để có thể chạy trực tiếp tệp này khi debug từng test.",
+          "tourOrder": 13
+        }
+      ]
+    },
+    "AUDIT.md": {
+      "overview": "`AUDIT.md` là báo cáo kiểm toán đầy đủ ngày 2026-12-31: nó ghi lại đã kiểm cái gì, bằng toolchain nào, kết quả theo từng repository và — quan trọng nhất — những gì *không* được chứng minh. Văn bản này là phần trung thực nhất của dự án, liên tục tách ba loại bằng chứng: theorem Lean về một model, test chức năng trên code thật, và tuyên bố empirical. Trong tour bước 14, nó cùng `EQUIVALENCE.md` đóng vai trò \"hợp đồng minh bạch\": đọc nó để biết con số 210 theorem thực chất bao phủ đến đâu.",
+      "sections": [
+        {
+          "title": "Phạm vi kiểm tra và cách tái lập",
+          "lineRange": [
+            1,
+            32
+          ],
+          "explanation": "Phần đầu cố định *bối cảnh* của audit: Lean 4.39.0-pre tự build tại `~/projects/lean4/build/release/stage1`, commit `67213c78`, chạy trên Android ARM64 — nghĩa là kết quả không phụ thuộc một toolchain phân phối sẵn. Năm mục \"What was checked\" tóm tắt toàn bộ công việc: chuyển `decide +native` sang `decide +kernel`, kiểm 200 khai báo model bằng `AuditMain.lean`, thêm module còn thiếu (`UniversalCognitiveBus.lean`), vá ba lỗ hổng (meet axiom Lawvere–Tierney, Hodge decomposition, đại số `ℚ[√2]`), và so sánh model với implementation. Câu \"This is a **model audit**, not a proof of implementation equivalence\" là tuyên bố định khung cho toàn bộ tài liệu: mọi kết luận sau đó phải đọc dưới giới hạn này. Lệnh tái lập chỉ là `./verify.sh`, và artifact `.lake/audit-stage1/summary.json` giữ toolchain, số theorem, axiom cho phép và danh sách lỗi.",
+          "tourOrder": 14
+        },
+        {
+          "title": "Kiểm kê 16 repository và trạng thái working tree",
+          "lineRange": [
+            33,
+            57
+          ],
+          "explanation": "Bảng này gắn mỗi repository với Git HEAD cụ thể, trạng thái working tree và tệp Lean tương ứng — biến audit thành một tuyên bố *có thể kiểm lại*: kết quả chỉ đúng cho đúng các SHA đó. Cột \"State at audit\" ghi thẳng ba trường hợp dirty (`jepa-neuralese`, `neuralese-sdk` có sửa đổi sẵn; `jko-neuralese` có 2 tệp Python untracked), đây là chi tiết hygiene mà hầu hết báo cáo kiểm toán bỏ qua nhưng lại quyết định giá trị bằng chứng. Hai dòng không có model Lean (`holoneuralese-science` là workbench empirical, hub `song-nguyet.github.io` là nơi công bố claim) được ghi rõ là `none` thay vì bị lờ đi; đoạn sau bảng còn loại `neuralese-remediation` vì chỉ là bản snapshot không có code độc lập.",
+          "tourOrder": 14
+        },
+        {
+          "title": "Phát hiện cho SSPJ, AxiomShark, Holo và Topos",
+          "lineRange": [
+            58,
+            107
+          ],
+          "explanation": "Bốn mục đầu tiên lặp lại một khuôn ba phần: **Proved** (những gì kernel đã xác nhận), **Audit finding** (khoảng cách so với implementation thật), **Status** (kết luận một dòng). Cách viết này khiến người đọc không thể nhầm một theorem đúng với một hệ thống đã được kiểm chứng.\n\nHai phát hiện đáng chú ý nhất: ở SSPJ (mục 1), định nghĩa `sspj` *đã cài sẵn* việc bảo toàn thành phần principal bằng cách để nguyên toạ độ thứ nhất, nên `P(D h)=P h` gần như là đồng nhất thức theo định nghĩa chứ không phải định lý về Gram-SVD thực tế. Ở CategoryTopos (mục 4), lỗ hổng thiếu meet preservation của Lawvere–Tierney đã được vá ngay trong ngày audit bằng `lawvere_tierney_meet : j(a ∧ b) = j(a) ∧ j(b)` — đây là ví dụ hiếm hoi trong tài liệu mà audit *sửa* được lỗi chứ không chỉ ghi nhận.",
+          "tourOrder": 14
+        },
+        {
+          "title": "Phát hiện cho Sheaf, YangMills, QuantumFisher, AdSCFT",
+          "lineRange": [
+            108,
+            159
+          ],
+          "explanation": "Bốn mục này cho thấy mẫu hình chung của dự án: mỗi lĩnh vực toán học lớn được thu về một mảnh đại số hữu tỉ kiểm chứng được, và chính giới hạn của mảnh đó được ghi rõ. Sheaf (mục 5) nay có phân rã Hodge tường minh và bảo toàn năng lượng Pythagoras, nhưng vẫn chỉ là tam giác 3 đỉnh vô hướng, không phải đồ thị tùy ý với ràng buộc `O(d)`. YangMills (mục 6) chứng minh bất biến gauge của vết plaquette với ma trận `3×3` hữu tỉ, song `rot3` chỉ là phép quay trong mặt phẳng xy, không phải `SO(3)` Rodrigues đầy đủ.\n\nQuantumFisher (mục 7) là trường hợp thú vị nhất về *khớp số*: giá trị CHSH chính xác `2√2` và `√2` sau dephasing giờ trùng với implementation, nhưng kênh dephasing được mô hình hóa bằng trung bình 4 toán tử Kraus rời rạc chứ không phải ODE GKSL tích phân RK4. AdSCFT (mục 8) tương tự: boost Lorentz và Givens 2×2 đúng, còn entropy Calabrese–Cardy và mạng 64→4 không nằm trong model.",
+          "tourOrder": 14
+        },
+        {
+          "title": "Phát hiện cho Koopman, JKO, JEPA, SDK, PocketLab",
+          "lineRange": [
+            160,
+            216
+          ],
+          "explanation": "Năm mục này tập trung vào các hệ *số học/IEEE-754*, nơi khoảng cách model–implementation lớn nhất và được nói thẳng. Koopman (mục 9) chỉ có đẳng thức pullback trừu tượng, còn `T(Ψx)=Ψ(Fx)` là *giả thiết* chứ không được chứng minh cho phép fit EDMD thật. JKO (mục 10) chỉ có thế bậc hai `kx²/2` — không entropy `ρ log ρ`, không giếng đôi Kramers, không PDE. JEPA (mục 11) là mô hình 2 chiều hữu tỉ, đối lập với eigensolver Jacobi f32 nhiều chiều.\n\nHai mục cuối chuyển sang mật mã: SDK (mục 12) chỉ kiểm cụ thể v0.1 (`SPEC_V01`, frame 52/76, `keyed_mac64` từ chối payload bị sửa 1 bit), còn v0.2–v0.4 (HMAC-SHA-256, HKDF/ChaCha20-Poly1305, X25519/ratchet) chưa port. PocketLab (mục 13) đối chiếu rất rõ: README tự hào 15/15 vector, Lean chỉ kiểm 4 mục rộng (họ X25519 + 3 header) — một ví dụ điển hình về việc con số công bố và con số chứng minh không cùng đơn vị đo.",
+          "tourOrder": 14
+        },
+        {
+          "title": "UniversalCognitiveBus, science và hub",
+          "lineRange": [
+            218,
+            234
+          ],
+          "explanation": "Mục 14 ghi nhận phần *mới thêm* trong đợt audit: sheafification `¬¬` bất động trên cả 32 mask và cố định top, phép quay hai góc `R_z(α)R_x(β)` bảo toàn chuẩn 3-vector, transport trực giao 2 chiều bảo toàn tích trong, cùng phép chia `64/4=16`. Ngay sau đó là danh sách những gì còn thiếu: MERA 64 chiều, descriptor Casimir đầy đủ, bus `K=3` học được, checkpoint và thí nghiệm xoá C15. Mục 15 khép nhóm bằng cách phân loại hai repository không có model: `holoneuralese-science` là workbench benchmark/falsification (bằng chứng empirical, không có theorem), còn hub `song-nguyet.github.io` giữ claim ledger — tức là nơi công bố chứ không phải nơi chứng minh.",
+          "tourOrder": 14
+        },
+        {
+          "title": "Năm phát hiện xuyên suốt",
+          "lineRange": [
+            235,
+            257
+          ],
+          "explanation": "Đây là phần cô đặc nhất của tài liệu, năm câu nói thẳng điều mà mọi người đọc kết quả Lean nên nhớ. (1) `lake build` thành công *không* đồng nghĩa repository đã được kiểm chứng, vì model là định nghĩa đơn giản hóa viết tay, không có extraction/refinement từ Rust/Python/C/WASM/JavaScript. (2) Một số theorem là tautology theo thiết kế model — SSPJ principal invariance, giả thiết nghịch đảo của Holo unbinding, thế bậc hai JKO, khối 2 chiều UCB — hợp lệ về mặt Lean nhưng sức mạnh bằng chứng hạn chế. (3) Không còn axiom native: cả 200 khai báo chỉ dùng `propext`, `Classical.choice`, `Quot.sound`. (4) Claim empirical chưa được chạy lại trong audit này. (5) Kỷ luật working tree: kết quả chỉ áp dụng cho các SHA sạch, không cho các thay đổi dirty.",
+          "tourOrder": 14
+        },
+        {
+          "title": "Kiểm tra chức năng upstream đã chạy",
+          "lineRange": [
+            258,
+            277
+          ],
+          "explanation": "Phần này bổ sung loại bằng chứng thứ hai bên cạnh theorem Lean: các bộ test JavaScript/Python có sẵn của repository khác được chạy thật và đều pass — `ntp_inspector.test.js` cho 15/15 vector mật mã, `academy_assets.test.js` cho 7/7 tệp mirror, và bộ conformance X25519/`ntp04` cho byte-exact parity giữa Rust và Python cùng kiểm tra handshake HTTP, low-order reject, replay/tamper. Điểm quan trọng là cách tác giả *dán nhãn* những kết quả này: \"functional/interoperability checks of the existing harnesses\", không phải Lean proof và không phải rerun thí nghiệm LLM/benchmark. Việc viết rõ giới hạn ngay dưới output là cách chống lại kiểu trích dẫn quá đà phổ biến trong báo cáo kỹ thuật.",
+          "tourOrder": 14
+        },
+        {
+          "title": "Chạy test thật trên code Rust/Python/Node",
+          "lineRange": [
+            278,
+            323
+          ],
+          "explanation": "Đây là phần duy nhất của tài liệu chứng minh code thật *chạy được*: bảng liệt kê `cargo test --release --lib` cho 13 repository cùng lệnh CLI `verify-all` (đều exit 0), kèm số test cụ thể (2, 7, 2, 3, 2, 2, 4, 2, 2...) và các trường hợp đặc biệt như `neuralese-sdk` 42/42 hay `holoneuralese` Python 12 passed.\n\nĐoạn sau bảng ghi lại một phát hiện *thật*: `jepa-bench --test bench` kỳ vọng 22 task nhưng vector tên thiếu `T21` — lỗi đã được sửa cục bộ nhưng không commit vì working tree đã có thay đổi sẵn. Các benchmark nặng cũng được chạy lại kèm số liệu cụ thể (SmolLM2-135M 30 lớp trong 26.8 s với top-5 100%, C15/bus 239.6 s với split privacy 81.25% → 0.0% sau scrubbing). Chi tiết đáng học: artifact sinh ra được khôi phục để working tree không bị thay đổi — kỷ luật cần thiết khi chạy benchmark trong một repo dùng để audit.",
+          "tourOrder": 14
+        },
+        {
+          "title": "Các khoảng trống cứng còn lại",
+          "lineRange": [
+            324,
+            334
+          ],
+          "explanation": "Kết luận liệt kê những gì *không* làm và lý do kỹ thuật, thay vì để người đọc tự suy đoán. Việc port đủ 15 vector PocketLab bị từ chối vì hai ràng buộc va nhau: SHA-256 trên kernel evaluator quá chậm cho `decide +kernel`, trong khi gate lại cấm axiom native — nên bằng chứng cho 15 vector buộc phải là bộ test JS. Tương tự, NTP v0.2–v0.4 codec/proxy/safetensors/MCP vẫn mở, và cả một nhóm giải tích liên tục (GKSL ODE/RK4, QCRB/QFI, RT entropy, JKO log-entropy, Rodrigues/RG đầy đủ, sheaf `O(d)`, EDMD ridge, learned-bus) nằm ngoài model hiện tại. Danh sách này chính là đầu vào cho `EQUIVALENCE.md` — đọc hai tệp cạnh nhau sẽ thấy chúng là hai mặt của cùng một bản đồ giới hạn.",
+          "tourOrder": 14
+        }
+      ]
+    },
+    "EQUIVALENCE.md": {
+      "overview": "Tệp này trả lời câu hỏi mà `AUDIT.md` để mở: model Lean cách implementation thật bao xa, và cần gì để rút ngắn khoảng cách đó. Nó định nghĩa ba loại claim thường bị trộn lẫn, chấm mức độ tương đương cho từng repository, giải thích vì sao equivalence khó (float, thư viện, tính ngẫu nhiên, công cụ verification chưa có), rồi vạch lộ trình bốn bước cần Mathlib4 cho phần giải tích liên tục. Trong tour bước 14, đây là tài liệu \"nói thật\" về giới hạn — cùng với `AUDIT.md` tạo thành cặp minh bạch của dự án.",
+      "sections": [
+        {
+          "title": "Ba loại claim cần phân biệt",
+          "lineRange": [
+            1,
+            11
+          ],
+          "explanation": "Mở đầu tách rõ ba thứ mà nhiều báo cáo gộp làm một: theorem Lean *về một model*, test *trên implementation*, và *proof equivalence* máy kiểm chứng giữa hai bên. Câu then chốt là \"**None of the repositories currently has claim 3**\" — một phủ định dứt khoát, đặt ngay đầu tài liệu để không ai đọc tiếp mà hiểu nhầm. Việc đánh số ba claim này cũng tạo từ vựng dùng lại ở các mục sau (\"not equivalent\", \"partial\"), giúp phần đánh giá per-repository súc tích mà không mơ hồ.",
+          "tourOrder": 14
+        },
+        {
+          "title": "Topos, SSPJ, AxiomShark: gần nhất và xa nhất",
+          "lineRange": [
+            13,
+            19
+          ],
+          "explanation": "Ba dòng đầu của bảng đặt hai thái cực cạnh nhau. `category-topos-neuralese` được đánh giá \"**closest to bit-exact**\" vì cả hai bên đều dùng mặt nạ `u8` nguyên trên 5 thế giới, không float — khoảng cách còn lại chỉ là chứng minh vòng lặp Rust bằng extraction/refinement. Ngược lại SSPJ bị xếp \"not equivalent\" vì model coi toạ độ principal/tail là chính xác tuyệt đối còn implementation dùng Gram-SVD float64, cutoff rank và STMS/QIM. AxiomShark nằm giữa: nó chứng minh lại *phát biểu* certificate nhưng không chạm tới parser `.pf`, De Bruijn kernel hay ProofForge. Cách bảng ghi cả cột implementation (tên tệp, kiểu số) khiến người đọc tự thấy nguyên nhân khoảng cách thay vì chỉ tin nhãn.",
+          "tourOrder": 14
+        },
+        {
+          "title": "Holo, Sheaf, YangMills, QuantumFisher",
+          "lineRange": [
+            20,
+            23
+          ],
+          "explanation": "Bốn dòng này cho thấy mẫu hình lặp lại: model chọn một *nhóm con* hoặc *tham số cụ thể* của thuật toán thật. Holo dùng phép dịch trên `C₄` trong khi code chạy RFFT/IRFFT với `d` chẵn tùy ý (và theorem trừu tượng còn *giả định* đã có nghịch đảo tích chập). Sheaf là tam giác vô hướng `d=1` với 3 đỉnh so với đồ thị tùy ý và ma trận ràng buộc `O(d)` float64. YangMills dùng ma trận hữu tỉ và một góc quay so với Rodrigues float cùng gradient flow 5 octave. QuantumFisher là trường hợp đặc biệt: giá trị CHSH `2√2`/`√2` *khớp chính xác* nhờ vành `ℚ[√2]`, nhưng ODE GKSL/RK4 và QFI/SLD/QCRB vẫn ngoài model — chứng minh rằng \"khớp số\" không suy ra \"tương đương code\".",
+          "tourOrder": 14
+        },
+        {
+          "title": "AdSCFT, Koopman, JKO, JEPA, SDK, PocketLab, UCB",
+          "lineRange": [
+            24,
+            30
+          ],
+          "explanation": "Bảy dòng còn lại, trong đó hai dòng mang nhãn khác biệt là \"**Partial**\": `neuralese-sdk` (v0.1 keyed MAC khớp một vector chính thức và test tamper, nhưng v0.2–v0.4 không được chứng minh tương đương) và `neuralese-pocket-lab` (X25519 và header được port, 11 mục self-test còn lại chỉ có bằng chứng từ harness JS). Đây là cách dùng nhãn có kỷ luật: \"partial\" chỉ xuất hiện khi thực sự có một phần được refine, không phải để làm dịu một khoảng cách lớn. Các dòng còn lại (AdSCFT, Koopman, JKO, JEPA, UCB) đều là \"not equivalent\" với lý do rất cụ thể — quadrature lượng giác, giả thiết `T(Ψx)=Ψ(Fx)`, entropy `ρ log ρ`, eigensolver Jacobi f32, MERA/topos float.",
+          "tourOrder": 14
+        },
+        {
+          "title": "Vì sao equivalence khó ở đây",
+          "lineRange": [
+            32,
+            45
+          ],
+          "explanation": "Bốn gạch đầu dòng nêu các rào cản kỹ thuật thật, không phải lời bào chữa. Thứ nhất là IEEE-754 cùng trig/log/exp và BLAS/NumPy: muốn chứng minh phải hoặc mô hình hóa toàn bộ floating point và thư viện (rất lớn), hoặc viết lại code đã verify rồi extraction/refinement. Thứ hai là tính ngẫu nhiên — seed, training, gradient, checkpoint — khiến kết quả là empirical chứ không phải đồng nhất thức toán học. Thứ ba là thuật toán thích nghi (cutoff rank SVD, tolerance eigensolver, bước RK4): equivalence đòi hỏi cố định mọi tham số *và* chứng minh bound sai số, chứ không chỉ khớp một vector. Thứ tư là công cụ (Aeneas, Creusot, Kani, Prusti) không được cài trong môi trường này và chỉ phủ được tập con phù hợp.",
+          "tourOrder": 14
+        },
+        {
+          "title": "Giải tích liên tục và yêu cầu Mathlib",
+          "lineRange": [
+            47,
+            56
+          ],
+          "explanation": "Đoạn này chỉ ra giới hạn *cấu trúc* của toàn bộ thư viện: các tệp Lean hiện chỉ `import Std`, có `Rat`, số nguyên, list hữu hạn và hàm — hoàn toàn không có `ℝ`, `Real.log`, `Real.sin/cos`, tích phân, ODE, độ đo xác suất hay giới hạn. Vì vậy mọi tuyên bố liên tục (GKSL, RT entropy, log-Sobolev, PDE) không thể diễn đạt được, chứ không phải chỉ chưa chứng minh. Mathlib4 có nhánh `bump/v4.39.0` tương ứng toolchain, nhưng cache/build nhiều GB và ngốn RAM trên môi trường Android nên chưa cài — đây là ràng buộc hạ tầng được ghi rõ thay vì bị che đi.",
+          "tourOrder": 14
+        },
+        {
+          "title": "Lộ trình bốn bước và trạng thái trung thực",
+          "lineRange": [
+            58,
+            71
+          ],
+          "explanation": "Lộ trình staged rất đáng học vì nó không nhảy cóc: (1) khung đại số trước — đã xong với CHSH trong `ℚ[√2]`, đồng nhất thức boost Lorentz, trực giao Givens, JKO bậc hai; (2) theorem liên tục định tính sau khi có Mathlib (trace/dương của GKSL, đơn điệu free energy, bất đẳng thức log-Sobolev/Fisher); (3) theorem sai số số học (bound RK4/Euler/ADI) — dự án riêng, và lưu ý sắc rằng không thể certify \"error < 1e-13\" nếu thiếu model float; (4) cầu nối equivalence, chỉ khả thi sau (2)–(3) và có công cụ verification implementation. Câu kết tóm gọn toàn bộ thái độ của dự án: Lean chứng minh model toán học thu gọn, test code thật pass trên input đã thử, còn equivalence đầy đủ và giải tích liên tục vẫn mở.",
+          "tourOrder": 14
+        }
+      ]
+    },
+    "docs/superpowers/plans/2026-12-31-neuralese-audit.md": {
+      "overview": "Đây là kế hoạch thực thi đứng sau toàn bộ báo cáo `AUDIT.md`: mục tiêu, kiến trúc, cách thực thi và checklist 9 bước đã hoàn tất. Giá trị của nó không nằm ở code mà ở cách *đặt vấn đề* — tách model toán học, conformance chức năng và bằng chứng empirical, đồng thời cấm suy ra tính đúng của cả repository từ một theorem hay một test pass. Trong tour bước 15, tệp này khép lại hành trình bằng cách cho thấy một bộ sưu tập định lý đã được biến thành quy trình kiểm toán có bằng chứng và ràng buộc.",
+      "sections": [
+        {
+          "title": "Mục tiêu, kiến trúc, cách thực thi",
+          "lineRange": [
+            1,
+            7
+          ],
+          "explanation": "Ba khối in đậm theo mẫu plan chuẩn của superpowers: **Goal** nói rõ việc là *recheck bằng Lean stage1 tự build* và báo cáo chính xác model bao phủ claim nào; **Architecture** đặt ra nguyên tắc then chốt — ghi lại commit ID và trạng thái dirty, phân biệt ba loại bằng chứng, và \"Never infer whole-repository correctness from a model theorem or passing test\"; **Execution** ghi `Inline` theo sự đồng ý của người dùng. Việc tuyên bố kiến trúc *trước* khi làm là điểm đáng học: nó biến các giới hạn về sau trong `AUDIT.md` thành hệ quả của một quyết định đã định trước, không phải lời xin lỗi bổ sung.",
+          "tourOrder": 15
+        },
+        {
+          "title": "Checklist chín bước đã hoàn tất",
+          "lineRange": [
+            9,
+            19
+          ],
+          "explanation": "Chín ô `[x]` kể lại trình tự của một audit đúng nghĩa: kiểm kê repository/toolchain/thay đổi sẵn có → tái lập bộ suite gốc trên Lean 4.39.0-pre trong thư mục build riêng → làm verification *fail-closed* với chứng minh dở, axiom native và lệnh lỗi (kèm test cho các đường từ chối) → recheck theorem trong khi giữ nguyên giả thiết thật → ghi axiom của *mọi* theorem thay vì lấy mẫu → so sánh model với entry point implementation và claim → ghi rõ test chức năng là \"not rerun\" trong audit model → báo cáo per-repository có đường dẫn, commit, phát hiện, bằng chứng, giới hạn → cuối cùng verify tooling, chỉ commit thay đổi của task này và push.\n\nHai bước đáng chú ý vì thường bị bỏ: \"record every theorem's actual axioms rather than scanning a sample\" (lấy mẫu là lỗ hổng của kiểm toán) và bước cuối tách bạch phạm vi commit — chỉ những thay đổi của task, không đụng working tree dirty của JEPA/JKO/SDK.",
+          "tourOrder": 15
+        },
+        {
+          "title": "Ràng buộc và kỷ luật bằng chứng",
+          "lineRange": [
+            21,
+            27
+          ],
+          "explanation": "Năm ràng buộc khóa phạm vi trước khi ai đó muốn mở rộng quá đà: giữ nguyên thay đổi sẵn có của JEPA/JKO/SDK; dùng entry point test hiện có thay vì viết lại; phần mật mã chỉ giới hạn ở *functional correctness/interoperability*, không đánh giá lỗ hổng cryptanalytic; và quan trọng nhất — \"A rational toy model, an arithmetic identity and a numerical experiment are different kinds of evidence\", tức là ba mức bằng chứng không thể quy đổi cho nhau. Dòng cuối về snapshot directory (phải so provenance hoặc dán nhãn unverified) giải thích vì sao `neuralese-remediation` bị loại khỏi bảng kiểm kê trong `AUDIT.md`.",
+          "tourOrder": 15
+        }
+      ]
+    }
+  }
+}

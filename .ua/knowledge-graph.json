@@ -1,0 +1,1741 @@
+{
+  "version": "1.0.0",
+  "analysis": {
+    "version": 1,
+    "runId": "52d3c614-5f82-43b4-aa4f-d2133a6969ee",
+    "status": "complete",
+    "expectedFiles": [
+      "AUDIT.md",
+      "AuditMain.lean",
+      "AxiomAudit.lean",
+      "EQUIVALENCE.md",
+      "Main.lean",
+      "NeuraleseVerify.lean",
+      "NeuraleseVerify/AdSCFT.lean",
+      "NeuraleseVerify/AxiomShark.lean",
+      "NeuraleseVerify/Basic.lean",
+      "NeuraleseVerify/CategoryTopos.lean",
+      "NeuraleseVerify/HoloNeuralese.lean",
+      "NeuraleseVerify/JEPA.lean",
+      "NeuraleseVerify/JKO.lean",
+      "NeuraleseVerify/KoopmanMFG.lean",
+      "NeuraleseVerify/NeuraleseSDK.lean",
+      "NeuraleseVerify/PocketLab.lean",
+      "NeuraleseVerify/QuantumFisher.lean",
+      "NeuraleseVerify/SSPJ.lean",
+      "NeuraleseVerify/SheafCohomology.lean",
+      "NeuraleseVerify/UniversalCognitiveBus.lean",
+      "NeuraleseVerify/YangMillsRG.lean",
+      "README.md",
+      "docs/superpowers/plans/2026-12-31-neuralese-audit.md",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "scripts/audit.py",
+      "scripts/check_source.py",
+      "tests/test_audit_gate.py",
+      "verify.sh"
+    ],
+    "completedFiles": [
+      "AUDIT.md",
+      "AuditMain.lean",
+      "AxiomAudit.lean",
+      "EQUIVALENCE.md",
+      "Main.lean",
+      "NeuraleseVerify.lean",
+      "NeuraleseVerify/AdSCFT.lean",
+      "NeuraleseVerify/AxiomShark.lean",
+      "NeuraleseVerify/Basic.lean",
+      "NeuraleseVerify/CategoryTopos.lean",
+      "NeuraleseVerify/HoloNeuralese.lean",
+      "NeuraleseVerify/JEPA.lean",
+      "NeuraleseVerify/JKO.lean",
+      "NeuraleseVerify/KoopmanMFG.lean",
+      "NeuraleseVerify/NeuraleseSDK.lean",
+      "NeuraleseVerify/PocketLab.lean",
+      "NeuraleseVerify/QuantumFisher.lean",
+      "NeuraleseVerify/SSPJ.lean",
+      "NeuraleseVerify/SheafCohomology.lean",
+      "NeuraleseVerify/UniversalCognitiveBus.lean",
+      "NeuraleseVerify/YangMillsRG.lean",
+      "README.md",
+      "docs/superpowers/plans/2026-12-31-neuralese-audit.md",
+      "lake-manifest.json",
+      "lakefile.toml",
+      "scripts/audit.py",
+      "scripts/check_source.py",
+      "tests/test_audit_gate.py",
+      "verify.sh"
+    ],
+    "failures": []
+  },
+  "project": {
+    "name": "neuralese-lean-verify",
+    "languages": [
+      "json",
+      "lean",
+      "markdown",
+      "python",
+      "shell",
+      "toml"
+    ],
+    "frameworks": [],
+    "description": "Bộ mô hình hóa toán học bằng Lean 4 cho lõi đại số của 14 repository Neuralese, kèm quy trình kiểm toán axiom, kiểm tra mã nguồn và tự động hóa kiểm chứng qua verify.sh. Dự án gồm 19 tệp Lean (các module như SSPJ, SheafCohomology, QuantumFisher, PocketLab...) cùng các script Python audit/check và unit test.",
+    "analyzedAt": "2027-01-01T02:47:46.213Z",
+    "gitCommitHash": "22d55f4e2fb63aece2444500e44abf8cc6856f69"
+  },
+  "nodes": [
+    {
+      "id": "document:AUDIT.md",
+      "type": "document",
+      "name": "AUDIT.md",
+      "filePath": "AUDIT.md",
+      "summary": "Báo cáo kiểm toán Lean 4 ngày 2026-12-31 ghi lại phạm vi kiểm tra, kết quả 200 định lý model, phát hiện theo từng repository Neuralese, các khoảng trống so với implementation thật và các kiểm tra bổ sung đã chạy.",
+      "tags": [
+        "documentation",
+        "audit",
+        "lean4",
+        "verification",
+        "report"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:EQUIVALENCE.md",
+      "type": "document",
+      "name": "EQUIVALENCE.md",
+      "filePath": "EQUIVALENCE.md",
+      "summary": "Tài liệu so sánh mức độ tương đương giữa model Lean và implementation thật của từng repository, giải thích vì sao chứng minh equivalence khó và lộ trình cần Mathlib cho phần giải tích liên tục.",
+      "tags": [
+        "documentation",
+        "equivalence",
+        "lean4",
+        "fidelity",
+        "roadmap"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Giới thiệu bộ kiểm chứng Lean 4: tóm tắt kết quả kiểm toán (210 theorem, 0 sorry, 0 axiom tự thêm), quy trình chạy `./verify.sh`, bảng module theo repository và các giới hạn quan trọng.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "lean4",
+        "overview",
+        "verification"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:lake-manifest.json",
+      "type": "config",
+      "name": "lake-manifest.json",
+      "filePath": "lake-manifest.json",
+      "summary": "Manifest của Lake (version 1.3.0) khai báo tên package `neuralese-lean-verify`, thư mục `.lake`, không có dependency ngoài và không dùng toolchain cố định.",
+      "tags": [
+        "configuration",
+        "lake",
+        "build-system",
+        "package-manifest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:lakefile.toml",
+      "type": "config",
+      "name": "lakefile.toml",
+      "filePath": "lakefile.toml",
+      "summary": "Cấu hình Lake định nghĩa package `neuralese-lean-verify` với thư viện Lean `NeuraleseVerify` và executable `neuralese-verify` trỏ tới root `Main`.",
+      "tags": [
+        "configuration",
+        "lake",
+        "build-system",
+        "lean4",
+        "executable"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:verify.sh",
+      "type": "file",
+      "name": "verify.sh",
+      "filePath": "verify.sh",
+      "summary": "Script kiểm chứng tổng hợp: chạy unit test gate kiểm toán trong `tests/`, rồi gọi `scripts/audit.py` với toolchain Lean stage1 để build model và kiểm tra axiom.",
+      "tags": [
+        "script",
+        "verification",
+        "entry-point",
+        "audit",
+        "ci-gate"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Shell script 6 dòng dùng `set -eu`, tự chuyển về thư mục chứa script và cho phép ghi đè `LEAN_BIN` qua biến môi trường."
+    },
+    {
+      "id": "file:AuditMain.lean",
+      "type": "file",
+      "name": "AuditMain.lean",
+      "filePath": "AuditMain.lean",
+      "summary": "Chương trình Lean thực thi in ra mọi theorem của namespace `Neuralese` (trừ `Basic`) kèm tập axiom bắc cầu dưới dạng JSONL; tạo nguồn dữ liệu cho bước kiểm toán axiom của `scripts/audit.py`.",
+      "tags": [
+        "entry-point",
+        "axiom-audit",
+        "lean4",
+        "cli"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Dùng `importModules` với mức `.private` và `collectAxiomsCore` để thu thập axiom bắc cầu của từng theorem trực tiếp từ môi trường Lean."
+    },
+    {
+      "id": "file:AxiomAudit.lean",
+      "type": "file",
+      "name": "AxiomAudit.lean",
+      "filePath": "AxiomAudit.lean",
+      "summary": "Danh sách lệnh `#print axioms` kiểm tra thủ công tập axiom cho các theorem tiêu biểu của 14 repository (SSPJ, AxiomShark, Holo, Topos, Sheaf, YangMills, QuantumFisher, AdSCFT, Koopman, JKO, JEPA, SDK, PocketLab).",
+      "tags": [
+        "axiom-audit",
+        "lean4",
+        "verification"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Không chứa định nghĩa; chỉ gồm 37 lệnh `#print axioms` trên namespace `Neuralese.*`."
+    },
+    {
+      "id": "file:Main.lean",
+      "type": "file",
+      "name": "Main.lean",
+      "filePath": "Main.lean",
+      "summary": "Entry point CLI của bộ kiểm chứng: import `NeuraleseVerify` và in bảng tóm tắt 14 repository cùng các theorem đã được kernel kiểm chứng.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "lean4",
+        "verification"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Biến `entries` là danh sách 14 cặp (repo, mô tả), in ra bởi `main`."
+    },
+    {
+      "id": "file:NeuraleseVerify.lean",
+      "type": "file",
+      "name": "NeuraleseVerify.lean",
+      "filePath": "NeuraleseVerify.lean",
+      "summary": "Barrel module gốc của thư viện Lean `NeuraleseVerify`, re-export toàn bộ 15 module con (Basic, SSPJ, AxiomShark, HoloNeuralese, CategoryTopos, SheafCohomology, YangMillsRG, QuantumFisher, AdSCFT, KoopmanMFG, JKO, JEPA, NeuraleseSDK, PocketLab, UniversalCognitiveBus).",
+      "tags": [
+        "barrel",
+        "entry-point",
+        "lean4",
+        "module-root"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Chỉ gồm 15 dòng `import`; là root target mà `AuditMain.lean` import để liệt kê toàn bộ theorem."
+    },
+    {
+      "id": "file:NeuraleseVerify/Basic.lean",
+      "type": "file",
+      "name": "Basic.lean",
+      "filePath": "NeuraleseVerify/Basic.lean",
+      "summary": "Bộ helper đại số hữu tỉ dùng chung trên `Rat` (tính dương của 2, bình phương không âm, phép chia dương/không âm, quan hệ thứ tự từ hiệu), không dùng Mathlib hay số thực dấu phẩy động; gồm 10 theorem.",
+      "tags": [
+        "utility",
+        "rational-algebra",
+        "lean4",
+        "helpers"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Toàn bộ chứng minh dựa trên `decide +kernel` và `grind`; là dependency nền của mọi module mô hình."
+    },
+    {
+      "id": "file:NeuraleseVerify/SSPJ.lean",
+      "type": "file",
+      "name": "SSPJ.lean",
+      "filePath": "NeuraleseVerify/SSPJ.lean",
+      "summary": "Mô hình hóa Spectral-Subspace Projector Jamming (SSPJ): projector `P` lên không gian chính, phần đuôi `Q`, kênh `sspj` với zero principal distortion, idempotence, trực giao, Pythagoras, contraction và bất biến principal qua mọi số hop; tổng quát hóa lên không gian hữu hạn chiều `Fin n → Rat`, cắt theo tiền tố hoặc tập con `S : Fin n → Bool`; gồm 51 theorem.",
+      "tags": [
+        "core-model",
+        "sspj",
+        "linear-algebra",
+        "lean4",
+        "projector"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Bốn namespace `Neuralese.SSPJ` liên tiếp: mô hình 2-D (`V2`), mô hình `Fin n → Rat` cut tại `r`, invariant theo tập con tùy ý `S`, và đại số tổng `dotN` với Pythagoras."
+    },
+    {
+      "id": "file:NeuraleseVerify/AxiomShark.lean",
+      "type": "file",
+      "name": "AxiomShark.lean",
+      "filePath": "NeuraleseVerify/AxiomShark.lean",
+      "summary": "Chứng minh lại 5 certificate SSPJ của ProofForge (AXIOM-SHARK) trong kernel Lean: zero-distortion, double-cascade, bất biến all-n-hop và các dạng tổng quát hữu hạn chiều/tập con; gồm 9 theorem.",
+      "tags": [
+        "verification",
+        "sspj",
+        "proofforge",
+        "lean4"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Import `NeuraleseVerify.SSPJ` và chứng minh lại các certificate Mini-Lean không dùng axiom."
+    },
+    {
+      "id": "file:NeuraleseVerify/HoloNeuralese.lean",
+      "type": "file",
+      "name": "HoloNeuralese.lean",
+      "filePath": "NeuraleseVerify/HoloNeuralese.lean",
+      "summary": "Mô hình hóa đại số binding/unbinding trên vòng Fourier-torus `C_4`: tích chập tuần hoàn `conv4`, phần tử unitary `shift4`, unbinding chính xác, isometry, injectivity, unbinding trừu tượng trong đại số kết hợp, và nhóm quay hữu tỉ 2x2 bảo toàn chuẩn; gồm 15 theorem.",
+      "tags": [
+        "holoneuralese",
+        "convolution-algebra",
+        "linear-algebra",
+        "lean4"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Định nghĩa `Vec4` (đại số nhóm hữu tỉ của `C_4`) và chứng minh tính chất nhóm/kinh tế không cần Mathlib."
+    },
+    {
+      "id": "file:NeuraleseVerify/CategoryTopos.lean",
+      "type": "file",
+      "name": "CategoryTopos.lean",
+      "filePath": "NeuraleseVerify/CategoryTopos.lean",
+      "summary": "Presheaf topos kiểu Grothendieck trên site nhân quả 5 thế giới: 9 sieve đóng lên trên trong `Ω` (bitmask 5 bit), kiểm tra vét cạn adjunction Heyting 729/729, 7 phản ví dụ loại trừ trung, Glivenko `¬¬` và tiên đề Lawvere–Tierney, kèm chứng minh adjunction/Glivenko không phụ thuộc số chiều trên preorder; gồm 14 theorem.",
+      "tags": [
+        "topos",
+        "heyting-algebra",
+        "category-theory",
+        "lean4"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Mô hình bitmask 5-bit thực thi bằng `List.range`/`decide +kernel`, đồng thời có phiên bản tổng quát trên `α → Prop`."
+    },
+    {
+      "id": "file:NeuraleseVerify/SheafCohomology.lean",
+      "type": "file",
+      "name": "SheafCohomology.lean",
+      "filePath": "NeuraleseVerify/SheafCohomology.lean",
+      "summary": "Cellular sheaf vô hướng trên tam giác đầy đủ: coboundary `δ₀`/`δ₁` với `δ₁∘δ₀=0`, `H⁰ = ker δ₀` gồm đúng các 0-cochain hằng, trực giao exact–coexact, holonomy bị chặn (quay 90°) triệt tiêu phần cố định, và phân rã Hodge tường minh của 1-cochain; gồm 12 theorem.",
+      "tags": [
+        "sheaf-cohomology",
+        "hodge-theory",
+        "linear-algebra",
+        "lean4"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Các structure `V3`/`E3` biểu diễn cochain trên tam giác; phân rã Hodge tính tường minh với `hodgePhi`, `hodgeExact`, `hodgePotential`."
+    },
+    {
+      "id": "file:NeuraleseVerify/YangMillsRG.lean",
+      "type": "file",
+      "name": "YangMillsRG.lean",
+      "filePath": "NeuraleseVerify/YangMillsRG.lean",
+      "summary": "Đại số lattice gauge và renormalization group: ma trận hữu tỉ 3x3, tính kết hợp/đơn vị, trace cyclic, nhóm quay `SO(2)⊂SO(3)` trực giao, bất biến gauge của Wilson plaquette dưới phép biến đổi gauge khả nghịch tại 4 đỉnh, và decimation Kadanoff–Wilson bảo toàn tổng charge; gồm 15 theorem.",
+      "tags": [
+        "gauge-theory",
+        "matrix-algebra",
+        "renormalization",
+        "lean4"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Structure `M3` (9 trường `Rat`) tự hiện thực phép nhân/chuyển vị/trace; `Fine4`/`Coarse2` mô hình decimation 4→2."
+    },
+    {
+      "id": "file:NeuraleseVerify/QuantumFisher.lean",
+      "type": "file",
+      "name": "QuantumFisher.lean",
+      "filePath": "NeuraleseVerify/QuantumFisher.lean",
+      "summary": "Mô hình số đại số bậc hai `a + b√2` (`Q2 = Rat × Rat`) cho witness Bell/CHSH: trạng thái `|Φ+⟩` có CHSH `2√2` vượt biên classical, kênh dephasing `Z` đưa CHSH về `√2` trong biên, bảo toàn trace/ZZ và coherence biến mất; kèm witness cầu Hellinger/Fisher–Rao hữu tỉ; gồm 18 theorem.",
+      "tags": [
+        "quantum-information",
+        "chsh",
+        "exact-arithmetic",
+        "lean4"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Ma trận 4x4 trên `Q2` dùng `List (List Q2)`; mọi kiểm tra số học bằng `decide +kernel`."
+    },
+    {
+      "id": "file:NeuraleseVerify/AdSCFT.lean",
+      "type": "file",
+      "name": "AdSCFT.lean",
+      "filePath": "NeuraleseVerify/AdSCFT.lean",
+      "summary": "Mô hình hóa AdS/CFT: boost Lorentz hữu tỉ bảo toàn dạng hyperboloid `Q = t² − x² − y²` và dạng song tuyến Minkowski; disentangler Givens 2x2 trực giao, bảo toàn chuẩn, nghịch đảo chính xác (tái tạo biên holographic) và hợp nhóm; tỉ số nén MERA 64→4 = 16×; gồm 11 theorem.",
+      "tags": [
+        "ads-cft",
+        "hyperbolic-geometry",
+        "mera",
+        "lean4"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Structure `G2` cùng `gmul`/`gtrans` cho ma trận Givens; tính toán chính xác trên `Rat`."
+    },
+    {
+      "id": "file:NeuraleseVerify/KoopmanMFG.lean",
+      "type": "file",
+      "name": "KoopmanMFG.lean",
+      "filePath": "NeuraleseVerify/KoopmanMFG.lean",
+      "summary": "Mô hình hóa Koopman/EDMD và mean-field games: toán tử kéo về `pullback F g = g∘F` tuyến tính trên hàm quan sát, EDMD linearization chính xác cho mọi horizon, policy Boltzmann–Nash chuẩn hóa, và bảo toàn khối lượng Fokker–Planck 2 trạng thái; gồm 11 theorem.",
+      "tags": [
+        "koopman-operator",
+        "dynamical-systems",
+        "mean-field-games",
+        "lean4"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Định nghĩa tổng quát trên kiểu trạng thái `α` và `Fin m → Rat`; lift9 mô hình không gian nâng 9 chiều."
+    },
+    {
+      "id": "file:NeuraleseVerify/JKO.lean",
+      "type": "file",
+      "name": "JKO.lean",
+      "filePath": "NeuraleseVerify/JKO.lean",
+      "summary": "Mô hình hóa bước proximal JKO/Wasserstein-2 cho thế bậc hai: đồng nhất thức tiêu tán năng lượng rời rạc chính xác, năng lượng Helmholtz giảm không tăng qua từng bước và mọi quỹ đạo JKO (kể cả giảm nghiêm ngặt khi `k>0, x≠0`), bảo toàn khối lượng Fokker–Planck và chuẩn hóa Gibbs 2 kết quả; gồm 9 theorem.",
+      "tags": [
+        "optimal-transport",
+        "jko-flow",
+        "dissipation",
+        "lean4"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Ba namespace `Neuralese.JKO` liên tiếp; `prox k tau x = x/(1+τk)` là điểm cực tiểu của bước proximal."
+    },
+    {
+      "id": "file:NeuraleseVerify/JEPA.lean",
+      "type": "file",
+      "name": "JEPA.lean",
+      "filePath": "NeuraleseVerify/JEPA.lean",
+      "summary": "Mô hình spectral canonical correlation cho JEPA: bất đẳng thức Cauchy–Schwarz 2D/3D trên `Rat`, chặn `ρ² ≤ 1` sau whitening hai phía, trường hợp suy biến khi cross-covariance bằng 0 cho phổ canonical bằng 0, và phương sai residual của predictor tuyến tính không âm; gồm 6 theorem.",
+      "tags": [
+        "jepa",
+        "canonical-correlation",
+        "statistics",
+        "lean4"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Chứng minh hoàn toàn bằng đại số hữu tỉ với `grind`, không dùng giải tích thực."
+    },
+    {
+      "id": "file:NeuraleseVerify/NeuraleseSDK.lean",
+      "type": "file",
+      "name": "NeuraleseSDK.lean",
+      "filePath": "NeuraleseVerify/NeuraleseSDK.lean",
+      "summary": "Mô hình hóa wire format NTP/2 của Neuralese SDK: độ dài frame 52/76 byte, decode header frame `SPEC_V01_HEX` (magic \"NTP2\", version, flags, kích thước, witness), port Lean của `keyed_mac64` xác nhận tag chính xác và từ chối payload bị sửa 1 bit, cùng header v0.2–v0.4; gồm 15 theorem.",
+      "tags": [
+        "protocol",
+        "wire-format",
+        "mac",
+        "lean4",
+        "cryptography"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Port chính xác phép nhân/xor/rotl modulo 2^64 bằng số tự nhiên của Lean; kiểm chứng vector test bằng `decide +kernel`."
+    },
+    {
+      "id": "file:NeuraleseVerify/PocketLab.lean",
+      "type": "file",
+      "name": "PocketLab.lean",
+      "filePath": "NeuraleseVerify/PocketLab.lean",
+      "summary": "Mô hình hóa NTP inspector vectors (v0.2–v0.4) và port RFC 7748 X25519: kiểm chứng vector test #1, shared secret Diffie–Hellman Alice/Bob, khóa công khai, khóa low-order cho zero, và hợp lệ 76-byte header của `VEC_V02/03/04`; gồm 8 theorem.",
+      "tags": [
+        "x25519",
+        "cryptography",
+        "test-vectors",
+        "lean4",
+        "protocol"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Trường hữu hạn modulo `2^255 − 19`, Montgomery ladder 255 bước và square-and-multiply đều tính trực tiếp trên `Nat` bằng `decide +kernel`."
+    },
+    {
+      "id": "file:NeuraleseVerify/UniversalCognitiveBus.lean",
+      "type": "file",
+      "name": "UniversalCognitiveBus.lean",
+      "filePath": "NeuraleseVerify/UniversalCognitiveBus.lean",
+      "summary": "Mô hình hóa các mảnh đại số của Universal-Cognitive-Bus: sheafification `¬¬` lũy đẳng trên 32 mask và cố định `⊤`, bất biến chuẩn Casimir dưới phép quay `SO(3)` hữu tỉ (một và hai góc), bảo toàn tích trong của transport trực giao 2D, và tỉ số nén 64→4 = 16×; gồm 6 theorem.",
+      "tags": [
+        "universal-cognitive-bus",
+        "topos",
+        "orthogonal-group",
+        "lean4"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Tái dùng `Neuralese.Topos.neg` và `Holo.rot`; phạm vi chỉ gồm đại số, loại trừ benchmark và thí nghiệm cloud."
+    },
+    {
+      "id": "document:docs/superpowers/plans/2026-12-31-neuralese-audit.md",
+      "type": "document",
+      "name": "2026-12-31-neuralese-audit.md",
+      "filePath": "docs/superpowers/plans/2026-12-31-neuralese-audit.md",
+      "summary": "Kế hoạch thực thi audit Neuralese: mục tiêu recheck mô hình Lean bằng stage1 tự build, checklist 9 bước đã hoàn tất (reproduce suite, fail-closed gate, ghi axiom, đối chiếu claim, báo cáo theo repository) và các ràng buộc về bằng chứng và phạm vi.",
+      "tags": [
+        "documentation",
+        "plan",
+        "audit",
+        "verification"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:scripts/audit.py",
+      "type": "file",
+      "name": "audit.py",
+      "filePath": "scripts/audit.py",
+      "summary": "Script audit end-to-end: tạo cấu hình build stage1 riêng, chạy `check_source.py`, build `NeuraleseVerify`, chạy `AuditMain` để lấy axiom từng theorem, kiểm tra fail-closed tập axiom cho phép và chạy CLI tóm tắt; trả exit code khác 0 nếu có lỗi.",
+      "tags": [
+        "audit",
+        "cli",
+        "verification",
+        "fail-closed",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/audit.py:check_axioms",
+      "type": "function",
+      "name": "check_axioms",
+      "filePath": "scripts/audit.py",
+      "lineRange": [
+        18,
+        35
+      ],
+      "summary": "Đối chiếu danh sách record `{name, axioms}` với tập theorem mong đợi: báo lỗi khi audit rỗng, theorem trùng, axiom ngoài `ALLOWED_AXIOMS`, theorem thiếu hoặc thừa.",
+      "tags": [
+        "validation",
+        "axiom-audit",
+        "fail-closed"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/audit.py:theorem_names",
+      "type": "function",
+      "name": "theorem_names",
+      "filePath": "scripts/audit.py",
+      "lineRange": [
+        38,
+        50
+      ],
+      "summary": "Quét tất cả file `.lean` trong `NeuraleseVerify/` (bỏ `Basic.lean`) và trích tập tên theorem đầy đủ `<namespace>.<theorem>` làm tập mong đợi cho audit.",
+      "tags": [
+        "parser",
+        "lean4",
+        "theorem-discovery"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/audit.py:run",
+      "type": "function",
+      "name": "run",
+      "filePath": "scripts/audit.py",
+      "lineRange": [
+        53,
+        58
+      ],
+      "summary": "Chạy một lệnh con trong thư mục gốc project, ghi log vào file và ném `RuntimeError` kèm tail log nếu lệnh thất bại.",
+      "tags": [
+        "subprocess",
+        "logging",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/audit.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "scripts/audit.py",
+      "lineRange": [
+        61,
+        102
+      ],
+      "summary": "Điều phối toàn bộ audit: tìm `lake`, ghi `lakefile.toml` stage1, chạy source-check/build/axiom-report, gọi `check_axioms`, ghi `summary.json` và chạy binary `neuralese-verify` khi không có lỗi.",
+      "tags": [
+        "entry-point",
+        "orchestration",
+        "audit",
+        "cli"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/check_source.py",
+      "type": "file",
+      "name": "check_source.py",
+      "filePath": "scripts/check_source.py",
+      "summary": "Gate quét nguồn `NeuraleseVerify/*.lean` fail-closed: từ chối proof chưa hoàn tất (`sorry`, `admit`), axiom tùy chỉnh, và đánh giá native/unsafe (`decide +native`, `native_decide`, `unsafe`, `implemented_by`, `extern`).",
+      "tags": [
+        "security",
+        "source-gate",
+        "fail-closed",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/test_audit_gate.py",
+      "type": "file",
+      "name": "test_audit_gate.py",
+      "filePath": "tests/test_audit_gate.py",
+      "summary": "Bộ unit test `unittest` cho `check_axioms` của `scripts/audit.py`: chấp nhận axiom chuẩn và từ chối sorry bắc cầu, axiom native, axiom tùy chỉnh, theorem thiếu/trùng và audit rỗng.",
+      "tags": [
+        "test",
+        "unit-test",
+        "audit-gate",
+        "fail-closed"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:tests/test_audit_gate.py:AuditGateTests",
+      "type": "class",
+      "name": "AuditGateTests",
+      "filePath": "tests/test_audit_gate.py",
+      "lineRange": [
+        9,
+        40
+      ],
+      "summary": "TestCase nạp động `scripts/audit.py` bằng `importlib` và kiểm tra 7 kịch bản chấp nhận/từ chối của cổng axiom.",
+      "tags": [
+        "test",
+        "unit-test",
+        "axiom-audit"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:README.md",
+      "target": "document:AUDIT.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:EQUIVALENCE.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:verify.sh",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:AuditMain.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:Main.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:NeuraleseVerify.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:scripts/audit.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:scripts/check_source.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:tests/test_audit_gate.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:NeuraleseVerify/Basic.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:NeuraleseVerify/SSPJ.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:NeuraleseVerify/AxiomShark.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:NeuraleseVerify/HoloNeuralese.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:NeuraleseVerify/CategoryTopos.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:NeuraleseVerify/SheafCohomology.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:NeuraleseVerify/YangMillsRG.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:NeuraleseVerify/QuantumFisher.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:NeuraleseVerify/AdSCFT.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:NeuraleseVerify/KoopmanMFG.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:NeuraleseVerify/JKO.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:NeuraleseVerify/JEPA.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:NeuraleseVerify/NeuraleseSDK.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:NeuraleseVerify/PocketLab.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:NeuraleseVerify/UniversalCognitiveBus.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AUDIT.md",
+      "target": "file:verify.sh",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AUDIT.md",
+      "target": "file:AuditMain.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AUDIT.md",
+      "target": "file:scripts/audit.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AUDIT.md",
+      "target": "file:NeuraleseVerify/Basic.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AUDIT.md",
+      "target": "file:NeuraleseVerify/SSPJ.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AUDIT.md",
+      "target": "file:NeuraleseVerify/AxiomShark.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AUDIT.md",
+      "target": "file:NeuraleseVerify/HoloNeuralese.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AUDIT.md",
+      "target": "file:NeuraleseVerify/CategoryTopos.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AUDIT.md",
+      "target": "file:NeuraleseVerify/SheafCohomology.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AUDIT.md",
+      "target": "file:NeuraleseVerify/YangMillsRG.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AUDIT.md",
+      "target": "file:NeuraleseVerify/QuantumFisher.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AUDIT.md",
+      "target": "file:NeuraleseVerify/AdSCFT.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AUDIT.md",
+      "target": "file:NeuraleseVerify/KoopmanMFG.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AUDIT.md",
+      "target": "file:NeuraleseVerify/JKO.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AUDIT.md",
+      "target": "file:NeuraleseVerify/JEPA.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AUDIT.md",
+      "target": "file:NeuraleseVerify/NeuraleseSDK.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AUDIT.md",
+      "target": "file:NeuraleseVerify/PocketLab.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:AUDIT.md",
+      "target": "file:NeuraleseVerify/UniversalCognitiveBus.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:EQUIVALENCE.md",
+      "target": "document:AUDIT.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:EQUIVALENCE.md",
+      "target": "file:NeuraleseVerify/Basic.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:EQUIVALENCE.md",
+      "target": "file:NeuraleseVerify/SSPJ.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:EQUIVALENCE.md",
+      "target": "file:NeuraleseVerify/AxiomShark.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:EQUIVALENCE.md",
+      "target": "file:NeuraleseVerify/HoloNeuralese.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:EQUIVALENCE.md",
+      "target": "file:NeuraleseVerify/CategoryTopos.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:EQUIVALENCE.md",
+      "target": "file:NeuraleseVerify/SheafCohomology.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:EQUIVALENCE.md",
+      "target": "file:NeuraleseVerify/YangMillsRG.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:EQUIVALENCE.md",
+      "target": "file:NeuraleseVerify/QuantumFisher.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:EQUIVALENCE.md",
+      "target": "file:NeuraleseVerify/AdSCFT.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:EQUIVALENCE.md",
+      "target": "file:NeuraleseVerify/KoopmanMFG.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:EQUIVALENCE.md",
+      "target": "file:NeuraleseVerify/JKO.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:EQUIVALENCE.md",
+      "target": "file:NeuraleseVerify/JEPA.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:EQUIVALENCE.md",
+      "target": "file:NeuraleseVerify/NeuraleseSDK.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:EQUIVALENCE.md",
+      "target": "file:NeuraleseVerify/PocketLab.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:EQUIVALENCE.md",
+      "target": "file:NeuraleseVerify/UniversalCognitiveBus.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:lakefile.toml",
+      "target": "file:Main.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lakefile.toml",
+      "target": "file:NeuraleseVerify.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lakefile.toml",
+      "target": "file:NeuraleseVerify/Basic.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lakefile.toml",
+      "target": "file:NeuraleseVerify/SSPJ.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lakefile.toml",
+      "target": "file:NeuraleseVerify/AxiomShark.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lakefile.toml",
+      "target": "file:NeuraleseVerify/HoloNeuralese.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lakefile.toml",
+      "target": "file:NeuraleseVerify/CategoryTopos.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lakefile.toml",
+      "target": "file:NeuraleseVerify/SheafCohomology.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lakefile.toml",
+      "target": "file:NeuraleseVerify/YangMillsRG.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lakefile.toml",
+      "target": "file:NeuraleseVerify/QuantumFisher.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lakefile.toml",
+      "target": "file:NeuraleseVerify/AdSCFT.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lakefile.toml",
+      "target": "file:NeuraleseVerify/KoopmanMFG.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lakefile.toml",
+      "target": "file:NeuraleseVerify/JKO.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lakefile.toml",
+      "target": "file:NeuraleseVerify/JEPA.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lakefile.toml",
+      "target": "file:NeuraleseVerify/NeuraleseSDK.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lakefile.toml",
+      "target": "file:NeuraleseVerify/PocketLab.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lakefile.toml",
+      "target": "file:NeuraleseVerify/UniversalCognitiveBus.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lake-manifest.json",
+      "target": "config:lakefile.toml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:verify.sh",
+      "target": "file:tests/test_audit_gate.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:verify.sh",
+      "target": "file:scripts/audit.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:verify.sh",
+      "target": "file:scripts/check_source.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify.lean",
+      "target": "file:NeuraleseVerify/Basic.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify.lean",
+      "target": "file:NeuraleseVerify/SSPJ.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify.lean",
+      "target": "file:NeuraleseVerify/AxiomShark.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify.lean",
+      "target": "file:NeuraleseVerify/HoloNeuralese.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify.lean",
+      "target": "file:NeuraleseVerify/CategoryTopos.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify.lean",
+      "target": "file:NeuraleseVerify/SheafCohomology.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify.lean",
+      "target": "file:NeuraleseVerify/YangMillsRG.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify.lean",
+      "target": "file:NeuraleseVerify/QuantumFisher.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify.lean",
+      "target": "file:NeuraleseVerify/AdSCFT.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify.lean",
+      "target": "file:NeuraleseVerify/KoopmanMFG.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify.lean",
+      "target": "file:NeuraleseVerify/JKO.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify.lean",
+      "target": "file:NeuraleseVerify/JEPA.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify.lean",
+      "target": "file:NeuraleseVerify/NeuraleseSDK.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify.lean",
+      "target": "file:NeuraleseVerify/PocketLab.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify.lean",
+      "target": "file:NeuraleseVerify/UniversalCognitiveBus.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:Main.lean",
+      "target": "file:NeuraleseVerify.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:AxiomAudit.lean",
+      "target": "file:NeuraleseVerify.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:AuditMain.lean",
+      "target": "file:NeuraleseVerify.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify/AxiomShark.lean",
+      "target": "file:NeuraleseVerify/SSPJ.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify/UniversalCognitiveBus.lean",
+      "target": "file:NeuraleseVerify/CategoryTopos.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify/UniversalCognitiveBus.lean",
+      "target": "file:NeuraleseVerify/HoloNeuralese.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify/UniversalCognitiveBus.lean",
+      "target": "file:NeuraleseVerify/YangMillsRG.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify/NeuraleseSDK.lean",
+      "target": "file:NeuraleseVerify/Basic.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify/NeuraleseSDK.lean",
+      "target": "file:NeuraleseVerify/PocketLab.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify/AdSCFT.lean",
+      "target": "file:NeuraleseVerify/Basic.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify/CategoryTopos.lean",
+      "target": "file:NeuraleseVerify/Basic.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify/HoloNeuralese.lean",
+      "target": "file:NeuraleseVerify/Basic.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify/JEPA.lean",
+      "target": "file:NeuraleseVerify/Basic.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify/JKO.lean",
+      "target": "file:NeuraleseVerify/Basic.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify/KoopmanMFG.lean",
+      "target": "file:NeuraleseVerify/Basic.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify/QuantumFisher.lean",
+      "target": "file:NeuraleseVerify/Basic.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify/SheafCohomology.lean",
+      "target": "file:NeuraleseVerify/Basic.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify/YangMillsRG.lean",
+      "target": "file:NeuraleseVerify/Basic.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify/PocketLab.lean",
+      "target": "file:NeuraleseVerify/Basic.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:NeuraleseVerify/SSPJ.lean",
+      "target": "file:NeuraleseVerify/Basic.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/audit.py",
+      "target": "file:tests/test_audit_gate.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/audit.py",
+      "target": "file:scripts/check_source.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/audit.py",
+      "target": "file:NeuraleseVerify.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/audit.py",
+      "target": "file:Main.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/audit.py",
+      "target": "file:AuditMain.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/check_source.py",
+      "target": "file:NeuraleseVerify.lean",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/plans/2026-12-31-neuralese-audit.md",
+      "target": "file:scripts/audit.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/plans/2026-12-31-neuralese-audit.md",
+      "target": "file:scripts/check_source.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/plans/2026-12-31-neuralese-audit.md",
+      "target": "file:tests/test_audit_gate.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/plans/2026-12-31-neuralese-audit.md",
+      "target": "file:AuditMain.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/plans/2026-12-31-neuralese-audit.md",
+      "target": "file:AxiomAudit.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/superpowers/plans/2026-12-31-neuralese-audit.md",
+      "target": "file:NeuraleseVerify.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/audit.py",
+      "target": "function:scripts/audit.py:check_axioms",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/audit.py",
+      "target": "function:scripts/audit.py:theorem_names",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/audit.py",
+      "target": "function:scripts/audit.py:run",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/audit.py",
+      "target": "function:scripts/audit.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/test_audit_gate.py",
+      "target": "class:tests/test_audit_gate.py:AuditGateTests",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:verification-entry",
+      "name": "Điểm vào & Kiểm toán Lean",
+      "description": "Các module Lean ở thư mục gốc: barrel `NeuraleseVerify` re-export toàn bộ mô hình, CLI `Main` in bảng tóm tắt 14 repository, và `AuditMain`/`AxiomAudit` xuất tập axiom cho bước kiểm toán.",
+      "nodeIds": [
+        "file:NeuraleseVerify.lean",
+        "file:Main.lean",
+        "file:AuditMain.lean",
+        "file:AxiomAudit.lean"
+      ]
+    },
+    {
+      "id": "layer:audit-verification",
+      "name": "Tầng kiểm chứng & Gate kiểm toán",
+      "description": "Bộ điều phối kiểm chứng gồm `verify.sh` chạy tuần tự unit test và audit, `scripts/audit.py` build stage1 rồi kiểm tra axiom fail-closed, và `scripts/check_source.py` quét nguồn Lean để chặn `sorry`/axiom tùy chỉnh/native.",
+      "nodeIds": [
+        "file:verify.sh",
+        "file:scripts/audit.py",
+        "file:scripts/check_source.py"
+      ]
+    },
+    {
+      "id": "layer:lean-models",
+      "name": "Tầng mô hình hóa Lean",
+      "description": "Thư viện `NeuraleseVerify` gồm bộ helper đại số hữu tỉ `Basic` và 14 module mô hình hóa lõi đại số của các repository Neuralese (SSPJ, AxiomShark, HoloNeuralese, CategoryTopos, SheafCohomology, YangMillsRG, QuantumFisher, AdSCFT, KoopmanMFG, JKO, JEPA, NeuraleseSDK, PocketLab, UniversalCognitiveBus).",
+      "nodeIds": [
+        "file:NeuraleseVerify/Basic.lean",
+        "file:NeuraleseVerify/SSPJ.lean",
+        "file:NeuraleseVerify/AxiomShark.lean",
+        "file:NeuraleseVerify/HoloNeuralese.lean",
+        "file:NeuraleseVerify/CategoryTopos.lean",
+        "file:NeuraleseVerify/SheafCohomology.lean",
+        "file:NeuraleseVerify/YangMillsRG.lean",
+        "file:NeuraleseVerify/QuantumFisher.lean",
+        "file:NeuraleseVerify/AdSCFT.lean",
+        "file:NeuraleseVerify/KoopmanMFG.lean",
+        "file:NeuraleseVerify/JKO.lean",
+        "file:NeuraleseVerify/JEPA.lean",
+        "file:NeuraleseVerify/NeuraleseSDK.lean",
+        "file:NeuraleseVerify/PocketLab.lean",
+        "file:NeuraleseVerify/UniversalCognitiveBus.lean"
+      ]
+    },
+    {
+      "id": "layer:test",
+      "name": "Tầng kiểm thử",
+      "description": "Unit test `unittest` cho hàm `check_axioms` của audit, xác nhận gate chấp nhận axiom chuẩn và từ chối sorry bắc cầu, axiom native, axiom tùy chỉnh hoặc theorem thiếu.",
+      "nodeIds": [
+        "file:tests/test_audit_gate.py"
+      ]
+    },
+    {
+      "id": "layer:documentation",
+      "name": "Tài liệu",
+      "description": "Tài liệu dự án gồm README tổng quan và quy trình `./verify.sh`, báo cáo kiểm toán AUDIT, phân tích tương đương EQUIVALENCE, và kế hoạch audit chi tiết trong `docs/superpowers/plans`.",
+      "nodeIds": [
+        "document:README.md",
+        "document:AUDIT.md",
+        "document:EQUIVALENCE.md",
+        "document:docs/superpowers/plans/2026-12-31-neuralese-audit.md"
+      ]
+    },
+    {
+      "id": "layer:config",
+      "name": "Cấu hình",
+      "description": "Cấu hình build Lake cho package `neuralese-lean-verify`, khai báo thư viện `NeuraleseVerify` và executable `neuralese-verify`, cùng manifest không có dependency ngoài.",
+      "nodeIds": [
+        "config:lakefile.toml",
+        "config:lake-manifest.json"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Tổng quan bộ kiểm chứng Lean 4",
+      "description": "Bắt đầu từ README để nắm mục tiêu của dự án: mô hình hóa toán học bằng Lean 4 cho lõi đại số của 14 repository Neuralese, với kết quả công bố là 210 theorem, 0 `sorry` và 0 axiom tự thêm. Tài liệu này cũng phác ra quy trình chạy `./verify.sh`, bảng module theo từng repository và các giới hạn quan trọng, đóng vai trò bản đồ cho toàn bộ tour. Đây là điểm vào có fan-out lớn nhất (24 cạnh `documents`), nên nó dẫn tới gần như mọi tệp khác trong dự án.",
+      "nodeIds": [
+        "document:README.md"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Cấu hình build Lake",
+      "description": "Trước khi đọc mô hình, cần biết Lake lắp ráp dự án ra sao: `lakefile.toml` khai báo package `neuralese-lean-verify` với thư viện Lean `NeuraleseVerify` và executable `neuralese-verify` trỏ tới root `Main`. `lake-manifest.json` đi kèm xác nhận manifest version 1.3.0, thư mục `.lake` và không có dependency ngoài — một quyết định thiết kế then chốt vì toàn bộ chứng minh phải chạy được mà không cần Mathlib.",
+      "nodeIds": [
+        "config:lakefile.toml",
+        "config:lake-manifest.json"
+      ],
+      "languageLesson": "Trong Lake (hệ build của Lean 4), `lakefile.toml` hoặc `lakefile.lean` khai báo `lean_lib` và `lean_exe`; tên module Lean tương ứng 1-1 với đường dẫn tệp (`NeuraleseVerify/SSPJ.lean` → `NeuraleseVerify.SSPJ`). Manifest ghi lại phiên bản chính xác của các dependency đã resolve, giúp build tái lập được — nhưng ở dự án này danh sách dependency rỗng hoàn toàn."
+    },
+    {
+      "order": 3,
+      "title": "Barrel module và entry point CLI",
+      "description": "`NeuraleseVerify.lean` là barrel module re-export toàn bộ 15 module con, cho phép bất kỳ chương trình nào `import NeuraleseVerify` là có trọn bộ mô hình trong tầm tay; nó có fan-in 8 và fan-out 15. Xây trên đó, `Main.lean` là entry point CLI in bảng tóm tắt 14 repository cùng các theorem đã được kernel kiểm chứng, đóng vai trò bản tóm lược dễ đọc của kết quả chứng minh.",
+      "nodeIds": [
+        "file:NeuraleseVerify.lean",
+        "file:Main.lean"
+      ],
+      "languageLesson": "Barrel module trong Lean đơn giản chỉ là một tệp chứa các dòng `import`; khác với JavaScript/TypeScript, Lean không tự động re-export tên mà import làm cho các khai báo trở thành một phần của namespace/không gian tên toàn cục — vì vậy chỉ cần import đúng một lần là mọi theorem trong các module con đều hiển thị."
+    },
+    {
+      "order": 4,
+      "title": "Bộ helper đại số hữu tỉ dùng chung",
+      "description": "`Basic.lean` là nền tảng mà 16 tệp khác dựa vào (fan-in cao nhất: 17), cung cấp các lemma hữu tỉ trên `Rat` như tính dương của 2, bình phương không âm, phép chia dương/không âm và quan hệ thứ tự suy ra từ hiệu. Điểm thiết kế quan trọng là nó cố ý không dùng Mathlib hay số thực dấu phẩy động, nên mọi module sau đều có thể chứng minh số học bằng kernel mà không kéo thêm dependency.",
+      "nodeIds": [
+        "file:NeuraleseVerify/Basic.lean"
+      ],
+      "languageLesson": "Lean tách biệt khai báo `def` (dữ liệu/tính toán) và `theorem`/`lemma` (mệnh đề có chứng minh); `decide` chạy quyết định trên kiểu có `Decidable` instance, còn `decide +kernel` buộc việc quyết định diễn ra trong kernel thay vì dùng code native đã biên dịch — đó là lý do bộ kiểm chứng này tin được kết quả số học."
+    },
+    {
+      "order": 5,
+      "title": "Mô hình hóa SSPJ và certificate ProofForge",
+      "description": "`SSPJ.lean` là mô hình lớn nhất với 51 theorem, dựng projector `P` lên không gian chính và phần đuôi `Q`, rồi chứng minh zero principal distortion, idempotence, trực giao, Pythagoras, contraction và bất biến principal qua mọi số hop, mở rộng lên `Fin n → Rat`. `AxiomShark.lean` dựa trực tiếp vào nó để chứng minh lại 5 certificate SSPJ của ProofForge (AXIOM-SHARK) trong kernel Lean, đây là ví dụ rõ nhất của chuỗi phụ thuộc giữa các module mô hình.",
+      "nodeIds": [
+        "file:NeuraleseVerify/SSPJ.lean",
+        "file:NeuraleseVerify/AxiomShark.lean"
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Đại số binding và hình học rời rạc",
+      "description": "Ba module này minh họa cách dự án thu nhỏ một lĩnh vực toán học lớn về cấu trúc rời rạc kiểm chứng được: `HoloNeuralese.lean` dựng tích chập tuần hoàn trên vòng `C₄` với `shift4` unitary và unbinding chính xác; `SheafCohomology.lean` lập coboundary `δ₀`/`δ₁` trên tam giác đầy đủ với `H⁰` gồm các 0-cochain hằng và phân rã Hodge tường minh; `CategoryTopos.lean` kiểm tra vét cạn adjunction Heyting 729/729 trên site nhân quả 5 thế giới. Cả ba đều cho thấy mô hình hóa bằng ví dụ cụ thể thay vì lý thuyết tổng quát.",
+      "nodeIds": [
+        "file:NeuraleseVerify/HoloNeuralese.lean",
+        "file:NeuraleseVerify/SheafCohomology.lean",
+        "file:NeuraleseVerify/CategoryTopos.lean"
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Vật lý và học máy trên số hữu tỉ",
+      "description": "Nhóm module này đưa các công thức vật lý và học máy về đại số hữu tỉ: `YangMillsRG.lean` chứng minh bất biến gauge của Wilson plaquette và decimation Kadanoff–Wilson bảo toàn tổng charge; `QuantumFisher.lean` dùng vành `a + b√2` để có CHSH chính xác `2√2` và `√2` sau dephasing; `AdSCFT.lean` kiểm tra boost Lorentz và disentangler Givens bảo toàn chuẩn; `KoopmanMFG.lean` xây pullback tuyến tính và EDMD linearization chính xác mọi horizon. Kỹ thuật chung là chọn một vành con đóng dưới các phép toán cần thiết để tránh số thực.",
+      "nodeIds": [
+        "file:NeuraleseVerify/YangMillsRG.lean",
+        "file:NeuraleseVerify/QuantumFisher.lean",
+        "file:NeuraleseVerify/AdSCFT.lean",
+        "file:NeuraleseVerify/KoopmanMFG.lean"
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Tối ưu hóa và biểu diễn latent",
+      "description": "Ba module còn lại của thư viện mô hình hóa các đối tượng thống kê: `JKO.lean` dựng bước proximal JKO cho thế bậc hai với đồng nhất thức tiêu tán năng lượng và bảo toàn khối lượng Fokker–Planck; `JEPA.lean` chứng minh chặn `ρ² ≤ 1` sau whitening nhờ Cauchy–Schwarz và phương sai residual không âm; `UniversalCognitiveBus.lean` tổng hợp lại các mảnh sheafification `¬¬` và bất biến chuẩn dưới phép quay `SO(3)` hữu tỉ. Module sau phụ thuộc vào bốn module trước (`CategoryTopos`, `HoloNeuralese`, `YangMillsRG`), cho thấy nó đóng vai trò điểm hội tụ của các ý tưởng đã học.",
+      "nodeIds": [
+        "file:NeuraleseVerify/JKO.lean",
+        "file:NeuraleseVerify/JEPA.lean",
+        "file:NeuraleseVerify/UniversalCognitiveBus.lean"
+      ]
+    },
+    {
+      "order": 9,
+      "title": "Wire format SDK và mật mã X25519",
+      "description": "Hai module này chuyển từ toán học sang kỹ thuật giao thức: `NeuraleseSDK.lean` mô hình hóa wire format NTP/2 (frame 52/76 byte, header `SPEC_V01`, port Lean của `keyed_mac64` từ chối payload bị sửa 1 bit), còn `PocketLab.lean` port vector test RFC 7748 X25519 và kiểm tra Diffie–Hellman Alice/Bob. `NeuraleseSDK.lean` dựa vào `PocketLab.lean` và `Basic.lean`, khép lại phần thư viện mô hình trước khi chuyển sang tầng kiểm chứng.",
+      "nodeIds": [
+        "file:NeuraleseVerify/NeuraleseSDK.lean",
+        "file:NeuraleseVerify/PocketLab.lean"
+      ]
+    },
+    {
+      "order": 10,
+      "title": "Xuất tập axiom: AuditMain và AxiomAudit",
+      "description": "Sau khi biết 200 định lý model nằm ở đâu, câu hỏi kế tiếp là chúng phụ thuộc vào căn cứ (axiom) nào. `AuditMain.lean` in ra mọi theorem của namespace `Neuralese` (trừ `Basic`) kèm tập axiom bắc cầu dưới dạng JSONL để `scripts/audit.py` tiêu thụ; `AxiomAudit.lean` bổ sung danh sách lệnh `#print axioms` kiểm tra thủ công các theorem tiêu biểu của 14 repository. Cặp này là cầu nối giữa tầng mô hình Lean và tầng gate kiểm toán.",
+      "nodeIds": [
+        "file:AuditMain.lean",
+        "file:AxiomAudit.lean"
+      ],
+      "languageLesson": "`#print axioms tên_định_lý` là lệnh meta-level của Lean: nó in danh sách axiom mà một định lý phụ thuộc vào, bao gồm cả phụ thuộc bắc cầu. Các axiom được chấp nhận trong dự án này là `propext`, `Classical.choice` và `Quot.sound` — bất kỳ axiom nào khác, kể cả `sorryAx`, đều là dấu hiệu chứng minh chưa hoàn tất."
+    },
+    {
+      "order": 11,
+      "title": "Gate quét nguồn fail-closed",
+      "description": "Lớp phòng thủ đầu tiên không chạy Lean mà quét văn bản nguồn: `scripts/check_source.py` đọc `NeuraleseVerify/*.lean` và từ chối `sorry`/`admit`, axiom tự khai báo, cùng các lối tắt tin vào compiler như `decide +native`, `native_decide`, `unsafe`, `@[implemented_by]` và `@[extern]`. Cơ chế này rẻ, minh bạch và chặn lỗi ngay trước khi tốn thời gian build, nhưng vì là quét chuỗi nên nó bổ sung chứ không thay thế kiểm tra axiom thực thi.",
+      "nodeIds": [
+        "file:scripts/check_source.py"
+      ]
+    },
+    {
+      "order": 12,
+      "title": "Điều phối kiểm toán end-to-end",
+      "description": "`scripts/audit.py` là bộ não của tầng kiểm chứng: nó tạo cấu hình build stage1 riêng, gọi `check_source.py`, build `NeuraleseVerify`, chạy `AuditMain` để lấy axiom từng theorem, so khớp danh sách khai báo với danh sách rút từ source và trả exit code khác 0 nếu có bất kỳ sai lệch. `verify.sh` bọc toàn bộ quy trình đó thành một lệnh duy nhất, chạy unit test trước rồi mới audit, đúng tinh thần fail-closed.",
+      "nodeIds": [
+        "file:scripts/audit.py",
+        "file:verify.sh"
+      ],
+      "languageLesson": "Fail-closed là nguyên tắc thiết kế: khi không chắc chắn hoặc gặp dữ liệu lạ, hệ thống mặc định thất bại thay vì bỏ qua. Trong script Python, điều này thể hiện ở việc so sánh tập theorem mong đợi với tập thực tế theo cả ba chiều thiếu/thừa/trùng và gọi `sys.exit(1)` thay vì chỉ in cảnh báo."
+    },
+    {
+      "order": 13,
+      "title": "Unit test cho gate axiom",
+      "description": "Bản thân gate cũng cần được kiểm chứng, và `tests/test_audit_gate.py` làm việc đó: các test `unittest` cho hàm `check_axioms` xác nhận gate chấp nhận axiom chuẩn nhưng từ chối sorry bắc cầu, axiom native, axiom tùy chỉnh, theorem thiếu/trùng và audit rỗng. Đây là bước đầu tiên trong `verify.sh`, nghĩa là gate phải chứng minh mình hoạt động đúng trước khi được tin để kiểm tra mô hình.",
+      "nodeIds": [
+        "file:tests/test_audit_gate.py"
+      ]
+    },
+    {
+      "order": 14,
+      "title": "Báo cáo kiểm toán và giới hạn",
+      "description": "Sau khi hiểu máy móc, đọc `AUDIT.md` để thấy kết quả được ghi nhận ra sao: phạm vi kiểm tra, 200 định lý model, phát hiện theo từng repository và những khoảng cách so với implementation thật. `EQUIVALENCE.md` đi xa hơn bằng cách đánh giá mức độ tương đương giữa model Lean và code Rust/Python/JavaScript, đồng thời vạch lộ trình cần Mathlib cho phần giải tích liên tục — hai tài liệu này chính là phần trung thực nhất về giới hạn của bộ kiểm chứng.",
+      "nodeIds": [
+        "document:AUDIT.md",
+        "document:EQUIVALENCE.md"
+      ]
+    },
+    {
+      "order": 15,
+      "title": "Kế hoạch audit theo từng bước",
+      "description": "Khép lại tour bằng `docs/superpowers/plans/2026-12-31-neuralese-audit.md`: kế hoạch thực thi ghi lại mục tiêu recheck mô hình bằng stage1 tự build và checklist 9 bước đã hoàn tất, từ reproduce suite, dựng fail-closed gate, ghi axiom đến đối chiếu claim và báo cáo theo repository. Đọc kế hoạch này giúp hình dung được cách đưa dự án từ bộ sưu tập định lý sang một quy trình kiểm toán có bằng chứng và ràng buộc rõ ràng.",
+      "nodeIds": [
+        "document:docs/superpowers/plans/2026-12-31-neuralese-audit.md"
+      ]
+    }
+  ]
+}

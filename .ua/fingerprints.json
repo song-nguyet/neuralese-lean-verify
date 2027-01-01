@@ -1,0 +1,441 @@
+{
+  "version": "1.0.0",
+  "analysisPolicy": "raw-bytes-v3",
+  "gitCommitHash": "22d55f4e2fb63aece2444500e44abf8cc6856f69",
+  "generatedAt": "2027-01-01T02:47:46.024Z",
+  "files": {
+    "AUDIT.md": {
+      "filePath": "AUDIT.md",
+      "contentHash": "3f0697ab08f0652c63776f0e60fb0aeb244c3dd9f45f2c974d223a94c26ac3c3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 335,
+      "hasStructuralAnalysis": false
+    },
+    "AuditMain.lean": {
+      "filePath": "AuditMain.lean",
+      "contentHash": "7e82d66532f58ff27ddd3cf5c1278c48a3f08a3baf3252626616abca5e20ffc4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 26,
+      "hasStructuralAnalysis": false
+    },
+    "AxiomAudit.lean": {
+      "filePath": "AxiomAudit.lean",
+      "contentHash": "cab6ebdae6b6cf6167fffb93f9c782b38e4b8d04d72446c66e7edb88613016b0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 38,
+      "hasStructuralAnalysis": false
+    },
+    "EQUIVALENCE.md": {
+      "filePath": "EQUIVALENCE.md",
+      "contentHash": "9f39f242ec26fb2d2bd3eb310db66823e8d2961a30dff89fd883ae90d0ce2460",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 72,
+      "hasStructuralAnalysis": false
+    },
+    "Main.lean": {
+      "filePath": "Main.lean",
+      "contentHash": "9da461cf678f8f4bde6c66ff2ff04d084e6445f9b3be87ea1f35d63e65ab47a4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": false
+    },
+    "NeuraleseVerify.lean": {
+      "filePath": "NeuraleseVerify.lean",
+      "contentHash": "0d2bfa3461a69ed9c7fe6cb66aa6797be74ec78b447269b3d7998b912f0eb7dc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": false
+    },
+    "NeuraleseVerify/AdSCFT.lean": {
+      "filePath": "NeuraleseVerify/AdSCFT.lean",
+      "contentHash": "d0c380a956fa645fe22321bf9a34b09572efa8c9a8c97f5622402d6d7422beea",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 114,
+      "hasStructuralAnalysis": false
+    },
+    "NeuraleseVerify/AxiomShark.lean": {
+      "filePath": "NeuraleseVerify/AxiomShark.lean",
+      "contentHash": "234e344c07ab2642e028ae67d19f9a017e90ba490b670b07a0ba2cd0efd4b9c1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 59,
+      "hasStructuralAnalysis": false
+    },
+    "NeuraleseVerify/Basic.lean": {
+      "filePath": "NeuraleseVerify/Basic.lean",
+      "contentHash": "251509456e776a47470590d711d23d80d91ddafc0168cc429d2cb350f278ce41",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 47,
+      "hasStructuralAnalysis": false
+    },
+    "NeuraleseVerify/CategoryTopos.lean": {
+      "filePath": "NeuraleseVerify/CategoryTopos.lean",
+      "contentHash": "631d2fc7cf25a79bf5d0d3605ccc6c87d0ef43d07a1a42e23139a550ebbc63fd",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 137,
+      "hasStructuralAnalysis": false
+    },
+    "NeuraleseVerify/HoloNeuralese.lean": {
+      "filePath": "NeuraleseVerify/HoloNeuralese.lean",
+      "contentHash": "5fd0db9bf59a8c3ead17bd32666d4fd3b419d30f7097c653b6273c8cc2f94cee",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 123,
+      "hasStructuralAnalysis": false
+    },
+    "NeuraleseVerify/JEPA.lean": {
+      "filePath": "NeuraleseVerify/JEPA.lean",
+      "contentHash": "3034cd2880ed2a71c40b0e8674c0c1abd75642083e65b148d06c5128a6abff12",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 116,
+      "hasStructuralAnalysis": false
+    },
+    "NeuraleseVerify/JKO.lean": {
+      "filePath": "NeuraleseVerify/JKO.lean",
+      "contentHash": "569d56b6513c2e0b099959f4cc509bbf6371e40105a80eacf0b3876de2861f99",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 162,
+      "hasStructuralAnalysis": false
+    },
+    "NeuraleseVerify/KoopmanMFG.lean": {
+      "filePath": "NeuraleseVerify/KoopmanMFG.lean",
+      "contentHash": "870051395baf2992a24e092fa4463fdfba530d4767c45968465af96cc4863bdf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 117,
+      "hasStructuralAnalysis": false
+    },
+    "NeuraleseVerify/NeuraleseSDK.lean": {
+      "filePath": "NeuraleseVerify/NeuraleseSDK.lean",
+      "contentHash": "d35bee9f3e3ed862ad8ecd5a4015341d97815ebdc19c3687798b818ecd9100ae",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 131,
+      "hasStructuralAnalysis": false
+    },
+    "NeuraleseVerify/PocketLab.lean": {
+      "filePath": "NeuraleseVerify/PocketLab.lean",
+      "contentHash": "f7fc8b14de29267322b3a4abfb39f354030a1471523c10b57cb6f3b8c48b4aeb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 161,
+      "hasStructuralAnalysis": false
+    },
+    "NeuraleseVerify/QuantumFisher.lean": {
+      "filePath": "NeuraleseVerify/QuantumFisher.lean",
+      "contentHash": "54dddb5a9a7bd22faa9c5cdf2c1ad0038e655e9162e4e2d49e4edcb10959cdd5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 145,
+      "hasStructuralAnalysis": false
+    },
+    "NeuraleseVerify/SSPJ.lean": {
+      "filePath": "NeuraleseVerify/SSPJ.lean",
+      "contentHash": "ca9fb6601484bbe669f0932155899acfcd8b0e0fea149e9f55c33585e0a19ac6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 386,
+      "hasStructuralAnalysis": false
+    },
+    "NeuraleseVerify/SheafCohomology.lean": {
+      "filePath": "NeuraleseVerify/SheafCohomology.lean",
+      "contentHash": "c798776bd7ba19cd175c32a7da89848addc8f57dc83d818573f64acc9d80f7dc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 148,
+      "hasStructuralAnalysis": false
+    },
+    "NeuraleseVerify/UniversalCognitiveBus.lean": {
+      "filePath": "NeuraleseVerify/UniversalCognitiveBus.lean",
+      "contentHash": "fa2c1fea1cca66dde22b2543ae0f25a76e9fdec2df43277a0a9303d59699082c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 73,
+      "hasStructuralAnalysis": false
+    },
+    "NeuraleseVerify/YangMillsRG.lean": {
+      "filePath": "NeuraleseVerify/YangMillsRG.lean",
+      "contentHash": "f99a978e97e792ecab9c85326eb826c72e09610377c56900ebe8b3c7cadeeded",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 179,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "12918ed0e74f80e727256b88ca647573da456f4b43b9f045fe267ea772ddf7ba",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 87,
+      "hasStructuralAnalysis": false
+    },
+    "docs/superpowers/plans/2026-12-31-neuralese-audit.md": {
+      "filePath": "docs/superpowers/plans/2026-12-31-neuralese-audit.md",
+      "contentHash": "b8758d7afac5f3ceacc71e3e673b51c1f6c6604af046b9bf1ad8181622d48e2a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": false
+    },
+    "lake-manifest.json": {
+      "filePath": "lake-manifest.json",
+      "contentHash": "e01cad9680b9b44de948b3e4be528a1a7ad7141c230bf2ccfc4f74115e24e5f1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    "lakefile.toml": {
+      "filePath": "lakefile.toml",
+      "contentHash": "46e98fa14c8a6e32f674609a45521b4e2b1a9cd0f671a61cdefbe55af4bfcd68",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/audit.py": {
+      "filePath": "scripts/audit.py",
+      "contentHash": "9c0f356f237a30ea4749115bcd12183821fb7e24eeb1de57401bf5ab8c74d56c",
+      "functions": [
+        {
+          "name": "check_axioms",
+          "params": [
+            "records",
+            "expected"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "theorem_names",
+          "params": [],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "run",
+          "params": [
+            "command",
+            "env",
+            "log"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "main",
+          "params": [],
+          "exported": true,
+          "lineCount": 42
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "pathlib"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "shutil",
+          "specifiers": [
+            "shutil"
+          ]
+        },
+        {
+          "source": "subprocess",
+          "specifiers": [
+            "subprocess"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        }
+      ],
+      "exports": [
+        "check_axioms",
+        "theorem_names",
+        "run",
+        "main"
+      ],
+      "totalLines": 111,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/check_source.py": {
+      "filePath": "scripts/check_source.py",
+      "contentHash": "b885f2bfde86d90e1210b78033a12a1f7773ba43a327af7e690694b28c4147a0",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "pathlib"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": true
+    },
+    "tests/test_audit_gate.py": {
+      "filePath": "tests/test_audit_gate.py",
+      "contentHash": "dedc20f171c42f2ec2cf10910347ad176f7cb75cbc4ff159614cde20d9234e9e",
+      "functions": [],
+      "classes": [
+        {
+          "name": "AuditGateTests",
+          "methods": [
+            "setUpClass",
+            "test_accepts_standard_axioms",
+            "test_rejects_sorry_transitively",
+            "test_rejects_native_computation_axiom",
+            "test_rejects_custom_axiom",
+            "test_rejects_missing_theorem",
+            "test_rejects_duplicate_theorem",
+            "test_rejects_empty_audit"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 32
+        }
+      ],
+      "imports": [
+        {
+          "source": "importlib.util",
+          "specifiers": [
+            "importlib.util"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "pathlib"
+          ]
+        },
+        {
+          "source": "unittest",
+          "specifiers": [
+            "unittest"
+          ]
+        }
+      ],
+      "exports": [
+        "AuditGateTests"
+      ],
+      "totalLines": 45,
+      "hasStructuralAnalysis": true
+    },
+    "verify.sh": {
+      "filePath": "verify.sh",
+      "contentHash": "f52c013424925a84d047e036b9cc2024eedfc300ab282643e8e50ac0fd4fb34b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    }
+  }
+}
