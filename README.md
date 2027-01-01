@@ -4,11 +4,11 @@ Bộ mô hình hóa toán học bằng **Lean 4** cho lõi đại số của cá
 Neuralese `@song-nguyet`. Bản kiểm toán 2026-12-31 chạy trên Lean
 **4.39.0-pre** stage1 build từ source (`~/projects/lean4/build/release/stage1`).
 
-- **268 định lý model** trong 15 module repo (+ 10 lemma `Basic`, tổng 278 theorem), **0 `sorry`**,
+- **270 định lý model** trong 15 module repo (+ 10 lemma `Basic`, tổng 280 theorem), **0 `sorry`**,
   **0 axiom tự thêm**, **0 axiom `decide +native`**.
 - Mọi kiểm tra số học dùng `decide +kernel` (kernel-checked, không tin compiler).
 - `AuditMain.lean` đọc dữ liệu private của từng module và kiểm tra **toàn bộ**
-  phụ thuộc axiom bắc cầu của 268 khai báo model: chỉ có `propext`,
+  phụ thuộc axiom bắc cầu của 270 khai báo model: chỉ có `propext`,
   `Classical.choice`, `Quot.sound`.
 
 ## Chạy kiểm toán
@@ -51,11 +51,11 @@ Tóm tắt:
 | `jepa-neuralese` (satellite) | `JEPA.lean` | 10 | Cauchy–Schwarz 2/3/4-sample, **generic `corrSq_le_one_of_cs`** + canonical corr `≤1` cho 2/3/4 chiều (kể cả variance 0), collapse 0, residual variance `≥0` | Không chứng minh Rust f32 Jacobi/whitening/CCA đa chiều tổng quát, transfer tasks hay benchmark 20-seed; working tree có sửa đổi sẵn |
 | `neuralese-sdk` | `NeuraleseSDK.lean` | 15 | Layout 52/76B, header `SPEC_V01`, port `keyed_mac64` khớp tag + tamper | Chỉ v0.1; chưa port HMAC-SHA256 v0.2, HKDF/ChaCha20-Poly1305 v0.3, X25519/epoch v0.4, proxy/safetensors/MCP |
 | `neuralese-pocket-lab` | `PocketLab.lean` | 8 | X25519 vector RFC 7748 §5.2, DH §6.1, public keys, low-order zero; header `VEC_V02/03/04` | Repo tuyên bố 15/15 self-test; mới 4 nhóm crypto/header; thiếu HMAC/HKDF/ChaCha20/Poly1305/AEAD/decrypt/reflection + app Android |
-| `universal-cognitive-bus` | `UniversalCognitiveBus.lean` | 6 | `¬¬` sheafify idempotent 32 mask + top; xy-rotation + **full two-angle R_z(α)R_x(β) SO(3)** bảo toàn norm 3-vector; inner-product 2-D; ratio 16 | Không gồm MERA 64-D, full SO(3) Casimir, checkpoint `K=3`, C15 erasure, NeuraleseBench-v2 |
+| `universal-cognitive-bus` | `UniversalCognitiveBus.lean` | 8 | `¬¬` sheafify idempotent 32 mask + top; xy-rotation + **full two-angle R_z(α)R_x(β) SO(3)** bảo toàn norm 3-vector, **inner product 3-D và squared distance 3-D**; inner-product 2-D; ratio 16 | Không gồm MERA 64-D, full SO(3) Casimir, checkpoint `K=3`, C15 erasure, NeuraleseBench-v2 |
 | `exo-neuralese` (new) | `ExoNeuralese.lean` | 49 | 2-of-3 erasure recovery (Rat additive + **general Nat XOR erasure code**), parity single-bit/8-bit flip detection + **arbitrary-width parity flip theorem** (`parityW_flip_bit`) + **multi-flip radiation theorem** (odd number of flips toggles, even restores), OTP involution (4-bit + general Nat), 4-node & 7-node/5-of-7 quorum intersection + **general threshold quorum theorem** (any two >n/2 subsets intersect), majority-of-3 (finite + symbolic `0/1` theorem), **epoch ratchet** (monotone, idempotent, rejects old, advances newer), **replay-guard seen-set** (`admitPacket`: replay rejected, new marks seen, preserves old, preserves nodup and length grows by 1), **DTN store-and-forward queue** (`enqueue` length, `deliverOne` custody transfer, head preservation, total conservation, delivered length +1), **combined epoch+replay `ingestPacket`** (epoch monotone, advances newer, replay keeps seen, new pair marked), causal-cone partial order (refl/trans/**antisymm**), latency monotonicity, **64B frame byte-offset tiling** (all 9 fields contiguous, ends at 64) | Chỉ là mô hình đại số/hữu hạn + Python reference; chưa có crypto/hardware/consensus đầy đủ |
 | (nền tảng) | `Basic.lean` | 10 | Lemma hữu tỉ dùng chung | không phải định lý của repo |
 
-Tổng: **278** theorem (Basic 10 + 268 định lý model); AuditMain kiểm tra 268 định lý model; `neuralese-remediation`
+Tổng: **280** theorem (Basic 10 + 270 định lý model); AuditMain kiểm tra 270 định lý model; `neuralese-remediation`
 là snapshot sao chép không có mã riêng; `holoneuralese-science` là workbench
 benchmark, không có mô hình Lean.
 
