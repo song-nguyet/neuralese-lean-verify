@@ -4,11 +4,11 @@ Bộ mô hình hóa toán học bằng **Lean 4** cho lõi đại số của cá
 Neuralese `@song-nguyet`. Bản kiểm toán 2026-12-31 chạy trên Lean
 **4.39.0-pre** stage1 build từ source (`~/projects/lean4/build/release/stage1`).
 
-- **260 định lý model** trong 15 module repo (+ 10 lemma `Basic`, tổng 270 theorem), **0 `sorry`**,
+- **263 định lý model** trong 15 module repo (+ 10 lemma `Basic`, tổng 273 theorem), **0 `sorry`**,
   **0 axiom tự thêm**, **0 axiom `decide +native`**.
 - Mọi kiểm tra số học dùng `decide +kernel` (kernel-checked, không tin compiler).
 - `AuditMain.lean` đọc dữ liệu private của từng module và kiểm tra **toàn bộ**
-  phụ thuộc axiom bắc cầu của 260 khai báo model: chỉ có `propext`,
+  phụ thuộc axiom bắc cầu của 263 khai báo model: chỉ có `propext`,
   `Classical.choice`, `Quot.sound`.
 
 ## Chạy kiểm toán
@@ -46,7 +46,7 @@ Tóm tắt:
 | `yang-mills-rg-neuralese` | `YangMillsRG.lean` | 15 | Ma trận 3×3: cyclic trace, gauge invariance của Wilson plaquette, `SO(2)` xy rotation, pair-sum bảo toàn | Không gồm full SO(3) Rodrigues, gradient flow, RG 5-octave thật, kết quả annealing 99.99% |
 | `quantum-fisher-neuralese` | `QuantumFisher.lean` | 18 | Đại số `a+b√2`: CHSH chính xác **`2√2`**, dephasing rời rạc **`√2`** (bình phương 2<4), giữ trace/ZZ, coherence 0, idempotent; Hellinger witness | Repo dùng GKSL ODE + RK4; không chứng minh PDE liên tục, QFI/SLD/QCRB, geodesic integration, natural gradient |
 | `ads-cft-neuralese` | `AdSCFT.lean` | 11 | Boost Lorentz hữu tỉ bảo toàn Q/Minkowski; Givens 2×2 trực giao/tái tạo; `64/4=16` | Không chứng minh entropy log Ryu–Takayanagi, strong subadditivity, mạng MERA 64→4 bốn tầng |
-| `koopman-neuralese` | `KoopmanMFG.lean` | 11 | Pullback tuyến tính, EDMD conditional exact linearization, policy chuẩn hóa, mass 2-cell | `T(Ψx)=Ψ(Fx)` là giả thiết; không chứng minh fit EDMD/ridge/hồi quy hay Nash exploitability |
+| `koopman-neuralese` | `KoopmanMFG.lean` | 14 | Pullback tuyến tính + **composition `K_F K_G = K_{G∘F}`**, EDMD conditional exact linearization, **`it_add` semigroup iteration**, policy chuẩn hóa, mass 2-cell và **3-cell** | `T(Ψx)=Ψ(Fx)` là giả thiết; không chứng minh fit EDMD/ridge/hồi quy hay Nash exploitability |
 | `jko-neuralese` | `JKO.lean` | 12 | Thế bậc hai `kx²/2`: proximal step, tiêu tán năng lượng mọi bước; mass 2-cell và **3-cell**; Gibbs 2-outcome và **3-outcome unit mass + nonneg** | Không có log entropy/Helmholtz thực, double-well Kramers, PDE 1D/2D, Schrödinger bridge/Sinkhorn, W2 |
 | `jepa-neuralese` (satellite) | `JEPA.lean` | 10 | Cauchy–Schwarz 2/3/4-sample, **generic `corrSq_le_one_of_cs`** + canonical corr `≤1` cho 2/3/4 chiều (kể cả variance 0), collapse 0, residual variance `≥0` | Không chứng minh Rust f32 Jacobi/whitening/CCA đa chiều tổng quát, transfer tasks hay benchmark 20-seed; working tree có sửa đổi sẵn |
 | `neuralese-sdk` | `NeuraleseSDK.lean` | 15 | Layout 52/76B, header `SPEC_V01`, port `keyed_mac64` khớp tag + tamper | Chỉ v0.1; chưa port HMAC-SHA256 v0.2, HKDF/ChaCha20-Poly1305 v0.3, X25519/epoch v0.4, proxy/safetensors/MCP |
@@ -55,7 +55,7 @@ Tóm tắt:
 | `exo-neuralese` (new) | `ExoNeuralese.lean` | 49 | 2-of-3 erasure recovery (Rat additive + **general Nat XOR erasure code**), parity single-bit/8-bit flip detection + **arbitrary-width parity flip theorem** (`parityW_flip_bit`) + **multi-flip radiation theorem** (odd number of flips toggles, even restores), OTP involution (4-bit + general Nat), 4-node & 7-node/5-of-7 quorum intersection + **general threshold quorum theorem** (any two >n/2 subsets intersect), majority-of-3 (finite + symbolic `0/1` theorem), **epoch ratchet** (monotone, idempotent, rejects old, advances newer), **replay-guard seen-set** (`admitPacket`: replay rejected, new marks seen, preserves old, preserves nodup and length grows by 1), **DTN store-and-forward queue** (`enqueue` length, `deliverOne` custody transfer, head preservation, total conservation, delivered length +1), **combined epoch+replay `ingestPacket`** (epoch monotone, advances newer, replay keeps seen, new pair marked), causal-cone partial order (refl/trans/**antisymm**), latency monotonicity, **64B frame byte-offset tiling** (all 9 fields contiguous, ends at 64) | Chỉ là mô hình đại số/hữu hạn + Python reference; chưa có crypto/hardware/consensus đầy đủ |
 | (nền tảng) | `Basic.lean` | 10 | Lemma hữu tỉ dùng chung | không phải định lý của repo |
 
-Tổng: **270** theorem (Basic 10 + 260 định lý model); AuditMain kiểm tra 260 định lý model; `neuralese-remediation`
+Tổng: **273** theorem (Basic 10 + 263 định lý model); AuditMain kiểm tra 263 định lý model; `neuralese-remediation`
 là snapshot sao chép không có mã riêng; `holoneuralese-science` là workbench
 benchmark, không có mô hình Lean.
 
