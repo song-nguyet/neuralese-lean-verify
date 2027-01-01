@@ -78,3 +78,9 @@ example {n : Nat} (u v : Fin n → Rat) {lambda1 lambda2 : Rat}
     (h1 : 0 < lambda1) (h12 : lambda1 ≤ lambda2) :
     ridgeCorrSq u v lambda2 ≤ ridgeCorrSq u v lambda1 :=
   ridge_corr_sq_antitone_fin u v h1 h12
+example : ridgeCorrSq predictor ridgeTarget 1 ≤
+    corrSq (dotFin predictor ridgeTarget) (dotFin predictor predictor)
+      (dotFin ridgeTarget ridgeTarget) := by decide +kernel
+example {n : Nat} (u v : Fin n → Rat) {lambda : Rat} (h : 0 ≤ lambda) :
+    ridgeCorrSq u v lambda ≤ corrSq (dotFin u v) (dotFin u u) (dotFin v v) :=
+  ridge_corr_sq_le_corr_sq_fin u v h
