@@ -4,11 +4,11 @@ Bộ mô hình hóa toán học bằng **Lean 4** cho lõi đại số của cá
 Neuralese `@song-nguyet`. Bản kiểm toán 2026-12-31 chạy trên Lean
 **4.39.0-pre** stage1 build từ source (`~/projects/lean4/build/release/stage1`).
 
-- **371 định lý model công khai** trong 15 module repo (+ 10 lemma `Basic`, tổng 381 theorem/lemma công khai), **0 `sorry`**,
+- **376 định lý model công khai** trong 15 module repo (+ 10 lemma `Basic`, tổng 386 theorem/lemma công khai), **0 `sorry`**,
   **0 axiom tự thêm**, **0 axiom `decide +native`**.
 - Mọi kiểm tra số học dùng `decide +kernel` (kernel-checked, không tin compiler).
 - `AuditMain.lean` đọc dữ liệu private của từng module và kiểm tra **toàn bộ**
-  phụ thuộc axiom bắc cầu của 371 khai báo model: chỉ có `propext`,
+  phụ thuộc axiom bắc cầu của 376 khai báo model: chỉ có `propext`,
   `Classical.choice`, `Quot.sound`.
 
 ## Chạy kiểm toán
@@ -43,7 +43,7 @@ Tóm tắt:
 | `holoneuralese` | `HoloNeuralese.lean` | 26 | Tích chập vòng `C₄`; shift/unbind chính xác; shift danh sách hữu tỉ mọi độ dài: nghịch đảo, đẳng cự, đơn ánh và tương đương shift `C₄`; rotation 2×2: bảo toàn inner product, identity, det = 1 và linearity theo scale | `unbind_exact_abstract` giả định có nghịch đảo; chưa chứng minh RFFT/HRR 1024-D, consensus, crypto, MCP |
 | `category-topos-neuralese` | `CategoryTopos.lean` | 23 | Đúng 9 sieve, 729/729 Heyting adjunction, 7 EM failures, Glivenko, **đầy đủ LT top/idempotent/meet/monotone**; bitmask refinement cho `imp`, `neg`, `subsetB`, `meet`, `join`, `top`, `j = ¬¬` | Không gồm Kan horn/π₂, monoidal numerical |
 | `sheaf-neuralese` | `SheafCohomology.lean` | 21 | Triangle vô hướng: `δ₁δ₀=0`, `H⁰` hằng, **`δ₀`/`δ₁` linear + `dotE` symmetric/additive/PSD + coexact adjunction**, exact/coexact ±, `d1(coexact φ)=3φ`, `dotE(coexact φ, coexact ψ)=3φψ`, coexact injective, **Hodge decomposition tường minh** `y=e+c` và bảo toàn năng lượng, holonomy 90° | Không chứng minh sheaf `O(d)`/đồ thị tổng quát, pseudoinverse/rank/Betti |
-| `yang-mills-rg-neuralese` | `YangMillsRG.lean` | 18 | Ma trận 3×3: cyclic trace, gauge invariance của Wilson plaquette, `SO(2)` xy rotation, **transpose/inverse, right orthogonality, inner product**, pair-sum bảo toàn | Không gồm full SO(3) Rodrigues, gradient flow, RG 5-octave thật, kết quả annealing 99.99% |
+| `yang-mills-rg-neuralese` | `YangMillsRG.lean` | 23 | Ma trận 3×3: cyclic trace, gauge invariance của Wilson plaquette, `SO(2)` xy rotation, **transpose/inverse, right orthogonality, inner product**, **matrix additive/trace linearity**, pair-sum bảo toàn | Không gồm full SO(3) Rodrigues, gradient flow, RG 5-octave thật, kết quả annealing 99.99% |
 | `quantum-fisher-neuralese` | `QuantumFisher.lean` | 27 | Đại số `a+b√2`: **ring laws comm/assoc/one/distrib/zero/neg cho `qadd`/`qmul`**, CHSH chính xác **`2√2`**, dephasing rời rạc **`√2`** (bình phương 2<4), giữ trace/ZZ, coherence 0, idempotent; Hellinger witness | Repo dùng GKSL ODE + RK4; không chứng minh PDE liên tục, QFI/SLD/QCRB, geodesic integration, natural gradient |
 | `ads-cft-neuralese` | `AdSCFT.lean` | 21 | Boost Lorentz hữu tỉ bảo toàn Q/Minkowski + **zero boost identity**; Givens 2×2 trực giao 2 phía/tái tạo, **transpose = givens(c,-s)**, **det = 1**, bảo toàn inner product, scale linearity, identity, **det multiplicative/transpose/id**; `64/4=16` | Không chứng minh entropy log Ryu–Takayanagi, strong subadditivity, mạng MERA 64→4 bốn tầng |
 | `koopman-neuralese` | `KoopmanMFG.lean` | 18 | Pullback tuyến tính + **composition `K_F K_G = K_{G∘F}`**, EDMD conditional exact linearization, **`it_add` semigroup iteration**, `it_zero`/`it_one`, `pullback_id`, policy chuẩn hóa và **nonneg**, mass 2-cell và **3-cell** | `T(Ψx)=Ψ(Fx)` là giả thiết; không chứng minh fit EDMD/ridge/hồi quy hay Nash exploitability |
@@ -55,7 +55,7 @@ Tóm tắt:
 | `exo-neuralese` (new) | `ExoNeuralese.lean` | 49 | 2-of-3 erasure recovery (Rat additive + **general Nat XOR erasure code**), parity single-bit/8-bit flip detection + **arbitrary-width parity flip theorem** (`parityW_flip_bit`) + **multi-flip radiation theorem** (odd number of flips toggles, even restores), OTP involution (4-bit + general Nat), 4-node & 7-node/5-of-7 quorum intersection + **general threshold quorum theorem** (any two >n/2 subsets intersect), majority-of-3 (finite + symbolic `0/1` theorem), **epoch ratchet** (monotone, idempotent, rejects old, advances newer), **replay-guard seen-set** (`admitPacket`: replay rejected, new marks seen, preserves old, preserves nodup and length grows by 1), **DTN store-and-forward queue** (`enqueue` length, `deliverOne` custody transfer, head preservation, total conservation, delivered length +1), **combined epoch+replay `ingestPacket`** (epoch monotone, advances newer, replay keeps seen, new pair marked), causal-cone partial order (refl/trans/**antisymm**), latency monotonicity, **64B frame byte-offset tiling** (all 9 fields contiguous, ends at 64) | Chỉ là mô hình đại số/hữu hạn + Python reference; chưa có crypto/hardware/consensus đầy đủ |
 | (nền tảng) | `Basic.lean` | 10 | Lemma hữu tỉ dùng chung | không phải định lý của repo |
 
-Tổng: **381** theorem/lemma công khai (Basic 10 + 371 định lý model); AuditMain kiểm tra 371 định lý model, bao gồm axiom của các helper được dùng bắc cầu; `neuralese-remediation`
+Tổng: **386** theorem/lemma công khai (Basic 10 + 376 định lý model); AuditMain kiểm tra 376 định lý model, bao gồm axiom của các helper được dùng bắc cầu; `neuralese-remediation`
 là snapshot sao chép không có mã riêng; `holoneuralese-science` là workbench
 benchmark, không có mô hình Lean.
 
