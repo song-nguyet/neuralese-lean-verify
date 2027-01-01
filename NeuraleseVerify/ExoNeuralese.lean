@@ -239,4 +239,39 @@ theorem parityW_flip_bit (w x b : Nat) (hb : b < w) :
       simp only [parityW, hih, htop]
       exact Bool.not_xor (parityW w x) (x.testBit w)
 
+/-- Majority-of-3 is correct for every pair agreement over arbitrary `0/1`
+natural bits (symbolic version of the finite lookup theorem). -/
+theorem majority_agrees_general (a b c : Nat)
+    (ha : a ≤ 1) (hb : b ≤ 1) (hc : c ≤ 1) :
+    (a = b → maj3 a b c = a) ∧
+    (a = c → maj3 a b c = a) ∧
+    (b = c → maj3 a b c = b) := by
+  constructor
+  · intro h; simp [maj3, h]; split <;> omega
+  constructor
+  · intro h; simp [maj3, h]; split <;> omega
+  · intro h; simp [maj3, h]; split <;> omega
+
+/-- Epoch ratchet: accept a newer epoch, otherwise stay at the current epoch. -/
+def ratchet (cur received : Nat) : Nat :=
+  if cur < received then received else cur
+
+theorem ratchet_ge (cur received : Nat) : cur ≤ ratchet cur received := by
+  unfold ratchet
+  split <;> omega
+
+theorem ratchet_idempotent (cur received : Nat) :
+    ratchet (ratchet cur received) received = ratchet cur received := by
+  by_cases h : cur < received <;> simp [ratchet, h]
+
+theorem ratchet_rejects_old (cur received : Nat) (h : received ≤ cur) :
+    ratchet cur received = cur := by
+  unfold ratchet
+  split <;> omega
+
+theorem ratchet_advances (cur received : Nat) (h : cur < received) :
+    ratchet cur received = received := by
+  unfold ratchet
+  simp [h]
+
 end Neuralese.Exo
