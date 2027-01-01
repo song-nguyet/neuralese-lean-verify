@@ -133,4 +133,28 @@ theorem subsetB_agrees :
       subsetB a b == (List.range 5).all fun u => !(bit a u) || bit b u) = true := by
   decide +kernel
 
+theorem meet_bit_agrees :
+    (List.range 32).all (fun a => (List.range 32).all fun b => (List.range 5).all fun u =>
+      bit (a &&& b) u == (bit a u && bit b u)) = true := by
+  decide +kernel
+
+theorem join_bit_agrees :
+    (List.range 32).all (fun a => (List.range 32).all fun b => (List.range 5).all fun u =>
+      bit (a ||| b) u == (bit a u || bit b u)) = true := by
+  decide +kernel
+
+theorem top_bit_agrees :
+    (List.range 5).all (fun u => bit top u == true) = true := by
+  decide +kernel
+
+theorem j_bit_agrees :
+    (List.range 32).all (fun a =>
+      (List.range 5).all (fun u =>
+        bit (j a) u ==
+          (List.range 5).all (fun v =>
+            !(leqB u v) ||
+              !((List.range 5).all (fun w =>
+                !(leqB v w) || !(bit a w)))))) = true := by
+  decide +kernel
+
 end Neuralese.Topos
