@@ -8,7 +8,7 @@
 
 1. Rebuilt and audited every Lean theorem in this repository with
    `decide +kernel` instead of `decide +native`.
-2. Checked **all 297 model declarations** with a Lean program
+2. Checked **all 301 model declarations** with a Lean program
    (`AuditMain.lean`) that reads private module data and collects transitive
    axioms. Result: **0 errors**, only Lean's standard axioms
    `propext`, `Classical.choice`, `Quot.sound`; no `sorryAx`, no native
@@ -187,7 +187,9 @@ workbench, not one of the 13 core repos.
   for nonzero proportional vectors. The scalar least-squares predictor through
   the origin has an exact excess-loss formula and a unique optimal coefficient
   whenever the predictor vector is nonzero. For a zero predictor the loss is
-  constant for every coefficient.
+  constant for every coefficient. With positive scalar ridge regularization,
+  the exact excess loss is `(⟨u,u⟩ + λ)(s - s*)²`, and the minimizer is unique
+  even for a zero predictor or zero-dimensional vectors.
 - **Scope:** The symbolic model works with exact rational inputs. The Rust f32
   Jacobi eigensolver, ridge whitening, spectral CCA and empirical claims have
   not been mechanically verified against this model.
@@ -242,7 +244,7 @@ workbench, not one of the 13 core repos.
    invariance, Holo abstract unbinding's inverse premise, JKO quadratic
    potential, UCB 2-D blocks). They are valid Lean theorems, but their evidence
    strength for the implemented systems is limited.
-3. **No native axioms remain:** all 297 live model theorem declarations use only
+3. **No native axioms remain:** all 301 live model theorem declarations use only
    `propext`, `Classical.choice`, and `Quot.sound` (plus no `sorryAx`).
    The previous `decide +native` annotations were converted to `decide +kernel`
    and the full transitive audit passes.

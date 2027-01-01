@@ -1,0 +1,37 @@
+import NeuraleseVerify.JEPA
+
+open Neuralese.JEPA
+
+private def predictor : Fin 2 → Rat := fun i => if i.val = 0 then 1 else 2
+private def target : Fin 2 → Rat := fun i => if i.val = 0 then 2 else 1
+private def zeroPredictor : Fin 2 → Rat := fun _ => 0
+
+example : linearPredictorRidgeSlope predictor target 1 = 2 / 3 := by decide +kernel
+example : linearPredictorRidgeLoss predictor target 1 (2 / 3) = 7 / 3 := by decide +kernel
+example : linearPredictorRidgeLoss predictor target 1 (-1) = 19 := by decide +kernel
+example : linearPredictorRidgeSlope predictor (fun i => -target i) (1 / 2) = -8 / 11 := by
+  decide +kernel
+
+example : linearPredictorRidgeSlope zeroPredictor target 1 = 0 := by decide +kernel
+example : linearPredictorRidgeLoss zeroPredictor target 1 7 = 54 := by decide +kernel
+example : linearPredictorRidgeSlope (n := 0) (fun _ => 1) (fun _ => 2) 2 = 0 := by
+  decide +kernel
+example : linearPredictorRidgeLoss (n := 0) (fun _ => 1) (fun _ => 2) 2 (-3) = 18 := by
+  decide +kernel
+
+example {n : Nat} (u v : Fin n → Rat) (lambda slope : Rat) (h : 0 < lambda) :
+    linearPredictorRidgeLoss u v lambda slope =
+      dotFin v v - (dotFin u v)^2 / (dotFin u u + lambda) +
+        (dotFin u u + lambda) * (slope - linearPredictorRidgeSlope u v lambda)^2 :=
+  linear_predictor_ridge_loss_decomposition_fin u v lambda slope h
+
+example {n : Nat} (u v : Fin n → Rat) (lambda slope : Rat) (h : 0 < lambda) :
+    linearPredictorRidgeLoss u v lambda (linearPredictorRidgeSlope u v lambda) ≤
+      linearPredictorRidgeLoss u v lambda slope :=
+  linear_predictor_ridge_minimizes_fin u v lambda slope h
+
+example {n : Nat} (u v : Fin n → Rat) (lambda slope : Rat) (h : 0 < lambda) :
+    linearPredictorRidgeLoss u v lambda slope =
+      linearPredictorRidgeLoss u v lambda (linearPredictorRidgeSlope u v lambda) ↔
+      slope = linearPredictorRidgeSlope u v lambda :=
+  linear_predictor_ridge_loss_eq_min_iff_fin u v lambda slope h
