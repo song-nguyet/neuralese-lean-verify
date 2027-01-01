@@ -113,3 +113,21 @@ theorem glivenko_general {α : Type} (le : α → α → Prop) (refl : ∀ x, le
   exact h u (refl u) (Or.inr hneg)
 
 end Neuralese.Topos
+
+namespace Neuralese.Topos
+
+/-- Refinement between the bitmask implementation `imp` and its semantic
+pointwise Heyting implication `impBit`: for every pair of 5-bit masks and
+world `u < 5`, bit `u` of the computed mask equals the semantic predicate. -/
+theorem imp_bit_agrees :
+    (List.range 32).all (fun a => (List.range 32).all fun b => (List.range 5).all fun u =>
+      bit (imp a b) u == impBit a b u) = true := by
+  decide +kernel
+
+theorem neg_bit_agrees :
+    (List.range 32).all (fun a => (List.range 5).all fun u =>
+      bit (neg a) u == (List.range 5).all fun v =>
+        ! (leqB u v) || ! (bit a v)) = true := by
+  decide +kernel
+
+end Neuralese.Topos
