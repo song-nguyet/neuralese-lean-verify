@@ -166,4 +166,47 @@ theorem quorum_intersection_general (n t : Nat) (f g : Nat → Bool)
     simpa using hfg
   exact ⟨i, hi, hboth.1, hboth.2⟩
 
+/-- Bool parity of the first `w` bits of `x`. -/
+def parityW : Nat → Nat → Bool
+  | 0, _ => false
+  | w + 1, x => Bool.xor (parityW w x) (x.testBit w)
+
+theorem parityW_xor_pow_ge (w x b : Nat) (hwb : w ≤ b) :
+    parityW w (x ^^^ 2^b) = parityW w x := by
+  induction w with
+  | zero => rfl
+  | succ w ih =>
+    have h : b ≠ w := by omega
+    have hle : w ≤ b := by omega
+    have hbit : ((x ^^^ 2^b).testBit w) = x.testBit w := by
+      rw [Nat.testBit_xor, Nat.testBit_two_pow]
+      simp [h]
+    have ih' := ih hle
+    simp only [parityW, ih', hbit]
+
+/-- Flipping any single bit inside the first `w` bits toggles parity, for
+arbitrary width `w`, not just 4 or 8 bits. -/
+theorem parityW_flip_bit (w x b : Nat) (hb : b < w) :
+    parityW w (x ^^^ 2^b) = !(parityW w x) := by
+  induction w with
+  | zero => omega
+  | succ w ih =>
+    by_cases h : b = w
+    · subst b
+      have hlow : parityW w (x ^^^ 2^w) = parityW w x :=
+        parityW_xor_pow_ge w x w (Nat.le_refl w)
+      have htop : ((x ^^^ 2^w).testBit w) = !(x.testBit w) := by
+        rw [Nat.testBit_xor, Nat.testBit_two_pow]
+        simp
+      simp only [parityW, hlow, htop]
+      exact Bool.xor_not (parityW w x) (x.testBit w)
+    · have hbw : b < w := by omega
+      have htop : ((x ^^^ 2^b).testBit w) = x.testBit w := by
+        rw [Nat.testBit_xor, Nat.testBit_two_pow]
+        have hne : b ≠ w := by omega
+        simp [hne]
+      have hih := ih hbw
+      simp only [parityW, hih, htop]
+      exact Bool.not_xor (parityW w x) (x.testBit w)
+
 end Neuralese.Exo
