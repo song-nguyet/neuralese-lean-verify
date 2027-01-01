@@ -274,4 +274,29 @@ theorem ratchet_advances (cur received : Nat) (h : cur < received) :
   unfold ratchet
   simp [h]
 
+/-- Packet replay guard: accept a packet id only if it has never been seen. -/
+def admitPacket (seen : List Nat) (id : Nat) : Option (List Nat) :=
+  if id ∈ seen then none else some (id :: seen)
+
+theorem admitPacket_replay_rejected (seen : List Nat) (id : Nat) (h : id ∈ seen) :
+    admitPacket seen id = none := by
+  simp [admitPacket, h]
+
+theorem admitPacket_new_marks_seen (seen : List Nat) (id : Nat) (h : id ∉ seen) :
+    ∃ seen', admitPacket seen id = some seen' ∧ id ∈ seen' := by
+  refine ⟨id :: seen, ?_, ?_⟩
+  · simp [admitPacket, h]
+  · exact List.mem_cons_self
+
+theorem admitPacket_new_then_reject (seen : List Nat) (id : Nat) :
+    admitPacket (id :: seen) id = none := by
+  simp [admitPacket]
+
+theorem admitPacket_preserves_seen (seen : List Nat) (id x : Nat)
+    (hid : id ∉ seen) (hx : x ∈ seen) :
+    ∃ seen', admitPacket seen id = some seen' ∧ x ∈ seen' := by
+  refine ⟨id :: seen, ?_, ?_⟩
+  · simp [admitPacket, hid]
+  · exact List.mem_cons_of_mem _ hx
+
 end Neuralese.Exo
