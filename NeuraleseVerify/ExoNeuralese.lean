@@ -24,6 +24,26 @@ theorem recover_02 (a b : Rat) : enc3 a b 0 = a ∧ enc3 a b 2 - a = b := by
 theorem recover_12 (a b : Rat) : enc3 a b 1 = b ∧ enc3 a b 2 - b = a := by
   simp [enc3]; grind
 
+/-- XOR 2-of-3 erasure code over arbitrary natural symbols: `(a, b, a xor b)`.
+Unlike `enc3`, this is bitwise and needs no carry or bounded arithmetic. -/
+def encXor (a b : Nat) : Fin 3 → Nat :=
+  fun i => if i = 0 then a else if i = 1 then b else a ^^^ b
+
+theorem encXor_recover_01 (a b : Nat) :
+    encXor a b 0 = a ∧ encXor a b 1 = b := by
+  simp [encXor]
+
+theorem encXor_recover_02 (a b : Nat) :
+    encXor a b 0 = a ∧ encXor a b 2 ^^^ a = b := by
+  simp [encXor]
+  rw [Nat.xor_assoc a b a, Nat.xor_comm b a, ← Nat.xor_assoc a a b,
+    Nat.xor_self, Nat.zero_xor]
+
+theorem encXor_recover_12 (a b : Nat) :
+    encXor a b 1 = b ∧ encXor a b 2 ^^^ b = a := by
+  simp [encXor]
+  rw [Nat.xor_assoc a b b, Nat.xor_self, Nat.xor_zero]
+
 /-- Parity of the four low bits of a nibble. -/
 def parity4 (x : Nat) : Nat :=
   ((x % 2) + ((x / 2) % 2) + ((x / 4) % 2) + ((x / 8) % 2)) % 2
@@ -77,6 +97,16 @@ theorem causal_trans (a b c : Event) (hab : causal a b) (hbc : causal b c) :
 
 theorem causal_refl (a : Event) : causal a a := by
   simp [causal] <;> grind
+
+theorem causal_antisymm (a b : Event) (hab : causal a b) (hba : causal b a) :
+    a = b := by
+  cases a with
+  | mk t0 x0 =>
+    cases b with
+    | mk t1 x1 =>
+      simp only [Event.mk.injEq]
+      simp only [causal] at hab hba
+      grind
 
 /-- Fixed 64-byte Exo-Neuralese frame decomposition:
 magic(4) + version(1) + flags(1) + src(4) + dst(4) + epoch(8) +
