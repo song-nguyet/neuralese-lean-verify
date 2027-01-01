@@ -384,4 +384,39 @@ theorem frame_field_offsets_contiguous :
 
 theorem frame_field_offsets_end : fieldOffset 9 = 64 := by decide
 
+/-- DTN store-and-forward pending queue append. -/
+def enqueue (q : List Nat) (p : Nat) : List Nat := q ++ [p]
+
+theorem enqueue_length (q : List Nat) (p : Nat) :
+    (enqueue q p).length = q.length + 1 := by
+  simp [enqueue]
+
+/-- Custody transfer: remove the head pending packet and prepend it to the
+delivered list. -/
+def deliverOne : List Nat → List Nat → Option (List Nat × List Nat)
+  | [], _ => none
+  | p :: rest, delivered => some (rest, p :: delivered)
+
+theorem deliverOne_empty (delivered : List Nat) :
+    deliverOne [] delivered = none := rfl
+
+theorem deliverOne_preserves_head (p : Nat) (rest delivered : List Nat) :
+    ∃ rest' delivered', deliverOne (p :: rest) delivered = some (rest', delivered') ∧
+      p ∈ delivered' := by
+  refine ⟨rest, p :: delivered, rfl, ?_⟩
+  exact List.mem_cons_self
+
+theorem deliverOne_conserves_total (p : Nat) (rest delivered : List Nat) :
+    ∃ rest' delivered', deliverOne (p :: rest) delivered = some (rest', delivered') ∧
+      rest'.length + delivered'.length = (p :: rest).length + delivered.length := by
+  refine ⟨rest, p :: delivered, rfl, ?_⟩
+  simp only [List.length_cons]
+  omega
+
+theorem deliverOne_delivered_length (p : Nat) (rest delivered : List Nat) :
+    ∃ rest' delivered', deliverOne (p :: rest) delivered = some (rest', delivered') ∧
+      delivered'.length = delivered.length + 1 := by
+  refine ⟨rest, p :: delivered, rfl, ?_⟩
+  simp
+
 end Neuralese.Exo
