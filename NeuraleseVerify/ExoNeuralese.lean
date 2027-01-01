@@ -112,4 +112,58 @@ theorem majority_agrees_with_any_pair :
       (!(b == c) || maj3 a b c == b)))) = true := by
   decide +kernel
 
+/-- General one-time-pad involution for unbounded natural symbols. -/
+theorem otp_involution_general (m k : Nat) :
+    Nat.xor (Nat.xor m k) k = m := by
+  rw [show Nat.xor (Nat.xor m k) k = m ^^^ (k ^^^ k) from Nat.xor_assoc m k k]
+  rw [Nat.xor_self, Nat.xor_zero]
+
+/-- Count the indices `i < n` where a Boolean predicate holds. -/
+def countQ : Nat → (Nat → Bool) → Nat
+  | 0, _ => 0
+  | n + 1, f => countQ n f + (if f n then 1 else 0)
+
+theorem countQ_and_or (n : Nat) (f g : Nat → Bool) :
+    countQ n (fun i => f i || g i) + countQ n (fun i => f i && g i) =
+      countQ n f + countQ n g := by
+  induction n with
+  | zero => simp [countQ]
+  | succ n ih =>
+    simp only [countQ]
+    by_cases hf : f n = true <;> by_cases hg : g n = true <;>
+      simp [hf, hg] <;> omega
+
+theorem countQ_le (n : Nat) (f : Nat → Bool) : countQ n f ≤ n := by
+  induction n with
+  | zero => simp [countQ]
+  | succ n ih =>
+    simp only [countQ]
+    by_cases hf : f n = true <;> simp [hf] <;> omega
+
+theorem exists_of_countQ_pos (n : Nat) (f : Nat → Bool)
+    (h : 0 < countQ n f) : ∃ i, i < n ∧ f i = true := by
+  induction n with
+  | zero => simp [countQ] at h
+  | succ n ih =>
+    simp only [countQ] at h
+    cases hf : f n with
+    | true => exact ⟨n, Nat.lt_succ_self n, hf⟩
+    | false =>
+      simp [hf] at h
+      obtain ⟨i, hi, hfi⟩ := ih h
+      exact ⟨i, Nat.lt_succ_of_lt hi, hfi⟩
+
+/-- General threshold quorum intersection: any two subsets of `{0, ..., n-1}`
+with more than `n / 2` members intersect (`n < 2 * t`). -/
+theorem quorum_intersection_general (n t : Nat) (f g : Nat → Bool)
+    (hf : t ≤ countQ n f) (hg : t ≤ countQ n g) (ht : n < 2 * t) :
+    ∃ i, i < n ∧ f i = true ∧ g i = true := by
+  have hadd := countQ_and_or n f g
+  have hor := countQ_le n (fun i => f i || g i)
+  have hpos : 0 < countQ n (fun i => f i && g i) := by omega
+  obtain ⟨i, hi, hfg⟩ := exists_of_countQ_pos n (fun i => f i && g i) hpos
+  have hboth : f i = true ∧ g i = true := by
+    simpa using hfg
+  exact ⟨i, hi, hboth.1, hboth.2⟩
+
 end Neuralese.Exo
