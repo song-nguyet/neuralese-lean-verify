@@ -10,7 +10,7 @@ Every theorem imported here is checked by Lean's kernel during `lake build`.
 def entries : List (String × String) :=
   [ ("neuralese-stego-sspj", "SSPJ.lean: projector idempotence, Pythagoras, all-hop principal invariance, tail annihilation"),
     ("axiom-latentshark", "AxiomShark.lean: ProofForge ε/Π/congruence + all-n-hop SSPJ certificates"),
-    ("holoneuralese", "HoloNeuralese.lean: C4 unitary bind/unbind, abstract exact unbinding, rotation group"),
+    ("holoneuralese", "HoloNeuralese.lean: C4 convolution and exact unbinding; arbitrary-length rational list shifts are invertible, isometric, injective and agree with C4 shifts; rational rotations"),
     ("category-topos-neuralese", "CategoryTopos.lean: 9 sieves, 729/729 Heyting adjunction, 7 EM failures, Glivenko, Lawvere–Tierney"),
     ("sheaf-neuralese", "SheafCohomology.lean: δ₁∘δ₀=0, H⁰=constants, Hodge orthogonality, frustrated holonomy"),
     ("yang-mills-rg-neuralese", "YangMillsRG.lean: SO(3) rotation orthogonality, cyclic trace, plaquette gauge invariance, RG charge conservation"),
@@ -18,7 +18,7 @@ def entries : List (String × String) :=
     ("ads-cft-neuralese", "AdSCFT.lean: Lorentz boost preserves Q and Minkowski form, Givens orthogonality/reconstruction, 16x MERA ratio"),
     ("koopman-neuralese", "KoopmanMFG.lean: Koopman linearity/iterate, EDMD exact linearization, Boltzmann policy & FP mass conservation"),
     ("jko-neuralese", "JKO.lean: JKO dissipation identity, per-step/trajectory energy monotonicity, Gibbs & FP mass"),
-    ("jepa-neuralese", "JEPA.lean: Cauchy–Schwarz canonical correlation ≤1, zero-covariance collapse, residual variance ≥0"),
+    ("jepa-neuralese", "JEPA.lean: Cauchy-Schwarz and squared normalized inner-product bound on Fin n for every dimension, including zero; collapse and nonnegative residual variance"),
     ("neuralese-sdk", "NeuraleseSDK.lean: 52/76-byte wire layouts, SPEC_V01 header decode, keyed_mac64 tag + tamper rejection"),
     ("neuralese-pocket-lab", "PocketLab.lean: X25519 RFC 7748 vectors #1 + DH + low-order zero, VEC_V02/03/04 headers"),
     ("universal-cognitive-bus", "UniversalCognitiveBus.lean: ¬¬ sheafification idempotent on 32 masks, SO(3) Casimir norm invariance, orthogonal inner-product invariance, 16x bulk ratio"),
