@@ -4,11 +4,11 @@ Bộ mô hình hóa toán học bằng **Lean 4** cho lõi đại số của cá
 Neuralese `@song-nguyet`. Bản kiểm toán 2026-12-31 chạy trên Lean
 **4.39.0-pre** stage1 build từ source (`~/projects/lean4/build/release/stage1`).
 
-- **249 định lý model** trong 15 module repo (+ 10 lemma `Basic`, tổng 259 theorem), **0 `sorry`**,
+- **253 định lý model** trong 15 module repo (+ 10 lemma `Basic`, tổng 263 theorem), **0 `sorry`**,
   **0 axiom tự thêm**, **0 axiom `decide +native`**.
 - Mọi kiểm tra số học dùng `decide +kernel` (kernel-checked, không tin compiler).
 - `AuditMain.lean` đọc dữ liệu private của từng module và kiểm tra **toàn bộ**
-  phụ thuộc axiom bắc cầu của 249 khai báo model: chỉ có `propext`,
+  phụ thuộc axiom bắc cầu của 253 khai báo model: chỉ có `propext`,
   `Classical.choice`, `Quot.sound`.
 
 ## Chạy kiểm toán
@@ -48,14 +48,14 @@ Tóm tắt:
 | `ads-cft-neuralese` | `AdSCFT.lean` | 11 | Boost Lorentz hữu tỉ bảo toàn Q/Minkowski; Givens 2×2 trực giao/tái tạo; `64/4=16` | Không chứng minh entropy log Ryu–Takayanagi, strong subadditivity, mạng MERA 64→4 bốn tầng |
 | `koopman-neuralese` | `KoopmanMFG.lean` | 11 | Pullback tuyến tính, EDMD conditional exact linearization, policy chuẩn hóa, mass 2-cell | `T(Ψx)=Ψ(Fx)` là giả thiết; không chứng minh fit EDMD/ridge/hồi quy hay Nash exploitability |
 | `jko-neuralese` | `JKO.lean` | 9 | Thế bậc hai `kx²/2`: proximal step, tiêu tán năng lượng mọi bước; mass 2-cell; Gibbs 2-outcome | Không có log entropy/Helmholtz thực, double-well Kramers, PDE 1D/2D, Schrödinger bridge/Sinkhorn, W2 |
-| `jepa-neuralese` (satellite) | `JEPA.lean` | 6 | Cauchy–Schwarz 2-sample, canonical corr `≤1`, collapse 0, residual variance `≥0` | Không chứng minh Rust f32 Jacobi/whitening/CCA đa chiều, transfer tasks hay benchmark 20-seed; working tree có sửa đổi sẵn |
+| `jepa-neuralese` (satellite) | `JEPA.lean` | 10 | Cauchy–Schwarz 2/3/4-sample, **generic `corrSq_le_one_of_cs`** + canonical corr `≤1` cho 2/3/4 chiều (kể cả variance 0), collapse 0, residual variance `≥0` | Không chứng minh Rust f32 Jacobi/whitening/CCA đa chiều tổng quát, transfer tasks hay benchmark 20-seed; working tree có sửa đổi sẵn |
 | `neuralese-sdk` | `NeuraleseSDK.lean` | 15 | Layout 52/76B, header `SPEC_V01`, port `keyed_mac64` khớp tag + tamper | Chỉ v0.1; chưa port HMAC-SHA256 v0.2, HKDF/ChaCha20-Poly1305 v0.3, X25519/epoch v0.4, proxy/safetensors/MCP |
 | `neuralese-pocket-lab` | `PocketLab.lean` | 8 | X25519 vector RFC 7748 §5.2, DH §6.1, public keys, low-order zero; header `VEC_V02/03/04` | Repo tuyên bố 15/15 self-test; mới 4 nhóm crypto/header; thiếu HMAC/HKDF/ChaCha20/Poly1305/AEAD/decrypt/reflection + app Android |
 | `universal-cognitive-bus` | `UniversalCognitiveBus.lean` | 6 | `¬¬` sheafify idempotent 32 mask + top; xy-rotation + **full two-angle R_z(α)R_x(β) SO(3)** bảo toàn norm 3-vector; inner-product 2-D; ratio 16 | Không gồm MERA 64-D, full SO(3) Casimir, checkpoint `K=3`, C15 erasure, NeuraleseBench-v2 |
 | `exo-neuralese` (new) | `ExoNeuralese.lean` | 45 | 2-of-3 erasure recovery (Rat additive + **general Nat XOR erasure code**), parity single-bit/8-bit flip detection + **arbitrary-width parity flip theorem** (`parityW_flip_bit`) + **multi-flip radiation theorem** (odd number of flips toggles, even restores), OTP involution (4-bit + general Nat), 4-node & 7-node/5-of-7 quorum intersection + **general threshold quorum theorem** (any two >n/2 subsets intersect), majority-of-3 (finite + symbolic `0/1` theorem), **epoch ratchet** (monotone, idempotent, rejects old, advances newer), **replay-guard seen-set** (`admitPacket`: replay rejected, new marks seen, preserves old, preserves nodup and length grows by 1), **DTN store-and-forward queue** (`enqueue` length, `deliverOne` custody transfer, head preservation, total conservation, delivered length +1), causal-cone partial order (refl/trans/**antisymm**), latency monotonicity, **64B frame byte-offset tiling** (all 9 fields contiguous, ends at 64) | Chỉ là mô hình đại số/hữu hạn + Python reference; chưa có crypto/hardware/consensus đầy đủ |
 | (nền tảng) | `Basic.lean` | 10 | Lemma hữu tỉ dùng chung | không phải định lý của repo |
 
-Tổng: **259** theorem (Basic 10 + 249 định lý model); AuditMain kiểm tra 249 định lý model; `neuralese-remediation`
+Tổng: **263** theorem (Basic 10 + 253 định lý model); AuditMain kiểm tra 253 định lý model; `neuralese-remediation`
 là snapshot sao chép không có mã riêng; `holoneuralese-science` là workbench
 benchmark, không có mô hình Lean.
 
