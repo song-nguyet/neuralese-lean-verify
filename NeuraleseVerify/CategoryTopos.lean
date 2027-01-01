@@ -112,9 +112,6 @@ theorem glivenko_general {α : Type} (le : α → α → Prop) (refl : ∀ x, le
     exact h w huw (Or.inl hw)
   exact h u (refl u) (Or.inr hneg)
 
-end Neuralese.Topos
-
-namespace Neuralese.Topos
 
 /-- Refinement between the bitmask implementation `imp` and its semantic
 pointwise Heyting implication `impBit`: for every pair of 5-bit masks and
@@ -128,6 +125,12 @@ theorem neg_bit_agrees :
     (List.range 32).all (fun a => (List.range 5).all fun u =>
       bit (neg a) u == (List.range 5).all fun v =>
         ! (leqB u v) || ! (bit a v)) = true := by
+  decide +kernel
+
+/-- Bitmask subset order agrees with pointwise implication of truth masks. -/
+theorem subsetB_agrees :
+    (List.range 32).all (fun a => (List.range 32).all fun b =>
+      subsetB a b == (List.range 5).all fun u => !(bit a u) || bit b u) = true := by
   decide +kernel
 
 end Neuralese.Topos
