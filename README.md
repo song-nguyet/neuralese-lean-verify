@@ -4,11 +4,11 @@ Bộ mô hình hóa toán học bằng **Lean 4** cho lõi đại số của cá
 Neuralese `@song-nguyet`. Bản kiểm toán 2026-12-31 chạy trên Lean
 **4.39.0-pre** stage1 build từ source (`~/projects/lean4/build/release/stage1`).
 
-- **376 định lý model công khai** trong 15 module repo (+ 10 lemma `Basic`, tổng 386 theorem/lemma công khai), **0 `sorry`**,
+- **380 định lý model công khai** trong 15 module repo (+ 10 lemma `Basic`, tổng 390 theorem/lemma công khai), **0 `sorry`**,
   **0 axiom tự thêm**, **0 axiom `decide +native`**.
 - Mọi kiểm tra số học dùng `decide +kernel` (kernel-checked, không tin compiler).
 - `AuditMain.lean` đọc dữ liệu private của từng module và kiểm tra **toàn bộ**
-  phụ thuộc axiom bắc cầu của 376 khai báo model: chỉ có `propext`,
+  phụ thuộc axiom bắc cầu của 380 khai báo model: chỉ có `propext`,
   `Classical.choice`, `Quot.sound`.
 
 ## Chạy kiểm toán
@@ -39,7 +39,7 @@ Tóm tắt:
 | Repository | Module | Định lý | Kết quả mô hình Lean | Điểm chưa được chứng minh |
 |---|---|---:|---|---|
 | `neuralese-stego-sspj` | `SSPJ.lean` | 53 | Projector 2-D, **PS/QS linearity under add/smul**, SSPJ giữ `V_∥`, bất biến mọi hop, triệt tail | Định nghĩa `sspj` đã "bake in" bảo toàn principal; không chứng minh Gram-SVD/RFFT/high-D hay kết quả KL/thực nghiệm |
-| `axiom-latentshark` | `AxiomShark.lean` | 9 | Chứng thư `eq_sym/trans`, SSPJ 1/2/n-hop | Không kiểm chứng parser/kernel De Bruijn của ProofForge thật; đã có bản tổng quát `Fin n` |
+| `axiom-latentshark` | `AxiomShark.lean` | 13 | Chứng thư `eq_sym/trans`, SSPJ 1/2/n-hop, **subset projector add/smul và zero-firewall tail-kill** | Không kiểm chứng parser/kernel De Bruijn của ProofForge thật; đã có bản tổng quát `Fin n` |
 | `holoneuralese` | `HoloNeuralese.lean` | 26 | Tích chập vòng `C₄`; shift/unbind chính xác; shift danh sách hữu tỉ mọi độ dài: nghịch đảo, đẳng cự, đơn ánh và tương đương shift `C₄`; rotation 2×2: bảo toàn inner product, identity, det = 1 và linearity theo scale | `unbind_exact_abstract` giả định có nghịch đảo; chưa chứng minh RFFT/HRR 1024-D, consensus, crypto, MCP |
 | `category-topos-neuralese` | `CategoryTopos.lean` | 23 | Đúng 9 sieve, 729/729 Heyting adjunction, 7 EM failures, Glivenko, **đầy đủ LT top/idempotent/meet/monotone**; bitmask refinement cho `imp`, `neg`, `subsetB`, `meet`, `join`, `top`, `j = ¬¬` | Không gồm Kan horn/π₂, monoidal numerical |
 | `sheaf-neuralese` | `SheafCohomology.lean` | 21 | Triangle vô hướng: `δ₁δ₀=0`, `H⁰` hằng, **`δ₀`/`δ₁` linear + `dotE` symmetric/additive/PSD + coexact adjunction**, exact/coexact ±, `d1(coexact φ)=3φ`, `dotE(coexact φ, coexact ψ)=3φψ`, coexact injective, **Hodge decomposition tường minh** `y=e+c` và bảo toàn năng lượng, holonomy 90° | Không chứng minh sheaf `O(d)`/đồ thị tổng quát, pseudoinverse/rank/Betti |
@@ -55,7 +55,7 @@ Tóm tắt:
 | `exo-neuralese` (new) | `ExoNeuralese.lean` | 49 | 2-of-3 erasure recovery (Rat additive + **general Nat XOR erasure code**), parity single-bit/8-bit flip detection + **arbitrary-width parity flip theorem** (`parityW_flip_bit`) + **multi-flip radiation theorem** (odd number of flips toggles, even restores), OTP involution (4-bit + general Nat), 4-node & 7-node/5-of-7 quorum intersection + **general threshold quorum theorem** (any two >n/2 subsets intersect), majority-of-3 (finite + symbolic `0/1` theorem), **epoch ratchet** (monotone, idempotent, rejects old, advances newer), **replay-guard seen-set** (`admitPacket`: replay rejected, new marks seen, preserves old, preserves nodup and length grows by 1), **DTN store-and-forward queue** (`enqueue` length, `deliverOne` custody transfer, head preservation, total conservation, delivered length +1), **combined epoch+replay `ingestPacket`** (epoch monotone, advances newer, replay keeps seen, new pair marked), causal-cone partial order (refl/trans/**antisymm**), latency monotonicity, **64B frame byte-offset tiling** (all 9 fields contiguous, ends at 64) | Chỉ là mô hình đại số/hữu hạn + Python reference; chưa có crypto/hardware/consensus đầy đủ |
 | (nền tảng) | `Basic.lean` | 10 | Lemma hữu tỉ dùng chung | không phải định lý của repo |
 
-Tổng: **386** theorem/lemma công khai (Basic 10 + 376 định lý model); AuditMain kiểm tra 376 định lý model, bao gồm axiom của các helper được dùng bắc cầu; `neuralese-remediation`
+Tổng: **390** theorem/lemma công khai (Basic 10 + 380 định lý model); AuditMain kiểm tra 380 định lý model, bao gồm axiom của các helper được dùng bắc cầu; `neuralese-remediation`
 là snapshot sao chép không có mã riêng; `holoneuralese-science` là workbench
 benchmark, không có mô hình Lean.
 
