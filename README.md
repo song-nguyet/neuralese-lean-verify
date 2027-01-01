@@ -31,7 +31,8 @@ Có thể chọn toolchain: `LEAN_BIN=/path/to/lean/bin ./verify.sh`.
 ## Phạm vi và kết quả kiểm toán
 
 Báo cáo chi tiết theo từng repo, commit SHA, phát hiện và giới hạn:
-**[AUDIT.md](AUDIT.md)**.
+**[AUDIT.md](AUDIT.md)**. Mức độ tương đương code thật ↔ model Lean và lộ trình giải tích liên tục:
+**[EQUIVALENCE.md](EQUIVALENCE.md)**.
 
 Tóm tắt:
 
