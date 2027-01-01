@@ -8,7 +8,7 @@
 
 1. Rebuilt and audited every Lean theorem in this repository with
    `decide +kernel` instead of `decide +native`.
-2. Checked **all 352 model declarations** with a Lean program
+2. Checked **all 353 model declarations** with a Lean program
    (`AuditMain.lean`) that reads private module data and collects transitive
    axioms. Result: **0 errors**, only Lean's standard axioms
    `propext`, `Classical.choice`, `Quot.sound`; no `sorryAx`, no native
@@ -194,7 +194,8 @@ workbench, not one of the 13 core repos.
   every `λ ≥ 0` (reducing to `corrSq` at `λ = 0`), strictly below one for
   positive ridge, zero exactly when the unregularized covariance is zero,
   symmetric in its two vectors, invariant under sign changes of either
-  vector, and handles zero dimension. The finite dot product also has
+  vector, nonincreasing as the positive ridge parameter increases, and
+  handles zero dimension. The finite dot product also has
   additivity and scalar homogeneity laws on both arguments.
 - **Scope:** The symbolic model works with exact rational inputs. The Rust f32
   Jacobi eigensolver, ridge whitening, spectral CCA and empirical claims have
@@ -250,7 +251,7 @@ workbench, not one of the 13 core repos.
    invariance, Holo abstract unbinding's inverse premise, JKO quadratic
    potential, UCB 2-D blocks). They are valid Lean theorems, but their evidence
    strength for the implemented systems is limited.
-3. **No native axioms remain:** all 352 live model theorem declarations use only
+3. **No native axioms remain:** all 353 live model theorem declarations use only
    `propext`, `Classical.choice`, and `Quot.sound` (plus no `sorryAx`).
    The previous `decide +native` annotations were converted to `decide +kernel`
    and the full transitive audit passes.
