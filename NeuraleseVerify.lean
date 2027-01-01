@@ -13,3 +13,4 @@ import NeuraleseVerify.JEPA
 import NeuraleseVerify.NeuraleseSDK
 import NeuraleseVerify.PocketLab
 import NeuraleseVerify.UniversalCognitiveBus
+import NeuraleseVerify.ExoNeuralese
