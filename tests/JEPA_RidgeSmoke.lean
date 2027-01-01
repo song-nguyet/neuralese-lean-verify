@@ -35,3 +35,18 @@ example {n : Nat} (u v : Fin n → Rat) (lambda slope : Rat) (h : 0 < lambda) :
       linearPredictorRidgeLoss u v lambda (linearPredictorRidgeSlope u v lambda) ↔
       slope = linearPredictorRidgeSlope u v lambda :=
   linear_predictor_ridge_loss_eq_min_iff_fin u v lambda slope h
+
+
+private def ridgeTarget : Fin 2 → Rat := fun i => if i.val = 0 then 2 else 1
+example : ridgeCorrSq predictor ridgeTarget 1 = 4 / 9 := by decide +kernel
+example : ridgeCorrSq zeroPredictor ridgeTarget 1 = 0 := by decide +kernel
+example : ridgeCorrSq (n := 0) (fun _ => 1) (fun _ => 2) 2 = 0 := by decide +kernel
+example : ridgeCorrSq predictor (fun i => -ridgeTarget i) (1 / 2) = 64 / 121 := by decide +kernel
+example : ridgeCorrSq predictor ridgeTarget 0 = 16 / 25 := by decide +kernel
+example {n : Nat} (u v : Fin n → Rat) (lambda : Rat) (h : 0 ≤ lambda) :
+    ridgeCorrSq u v lambda ≤ 1 := ridge_corr_sq_le_one_fin u v lambda h
+example {n : Nat} (u v : Fin n → Rat) (lambda : Rat) (h : 0 < lambda) :
+    0 ≤ ridgeCorrSq u v lambda := ridge_corr_sq_nonneg_fin u v lambda h
+example {n : Nat} (u v : Fin n → Rat) :
+    ridgeCorrSq u v 0 = corrSq (dotFin u v) (dotFin u u) (dotFin v v) :=
+  ridge_corr_sq_zero_ridge u v
