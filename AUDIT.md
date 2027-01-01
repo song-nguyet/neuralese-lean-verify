@@ -8,7 +8,7 @@
 
 1. Rebuilt and audited every Lean theorem in this repository with
    `decide +kernel` instead of `decide +native`.
-2. Checked **all 341 model declarations** with a Lean program
+2. Checked **all 345 model declarations** with a Lean program
    (`AuditMain.lean`) that reads private module data and collects transitive
    axioms. Result: **0 errors**, only Lean's standard axioms
    `propext`, `Classical.choice`, `Quot.sound`; no `sorryAx`, no native
@@ -250,7 +250,7 @@ workbench, not one of the 13 core repos.
    invariance, Holo abstract unbinding's inverse premise, JKO quadratic
    potential, UCB 2-D blocks). They are valid Lean theorems, but their evidence
    strength for the implemented systems is limited.
-3. **No native axioms remain:** all 341 live model theorem declarations use only
+3. **No native axioms remain:** all 345 live model theorem declarations use only
    `propext`, `Classical.choice`, and `Quot.sound` (plus no `sorryAx`).
    The previous `decide +native` annotations were converted to `decide +kernel`
    and the full transitive audit passes.

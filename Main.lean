@@ -21,7 +21,7 @@ def entries : List (String × String) :=
     ("jepa-neuralese", "JEPA.lean: Cauchy-Schwarz and squared normalized inner-product bound on Fin n for every dimension, including zero; correlation equality for nonzero proportional vectors; exact scalar least-squares and positive ridge loss and optimality; ridge correlation bounded in [0,1], strictly below 1 for positive ridge, symmetric, sign-invariant, additive/scalar-homogeneous dot product, and zero iff covariance is zero"),
     ("neuralese-sdk", "NeuraleseSDK.lean: 52/76-byte wire layouts, SPEC_V01 header decode, keyed_mac64 tag + tamper rejection"),
     ("neuralese-pocket-lab", "PocketLab.lean: X25519 RFC 7748 vectors #1 + DH + low-order zero, VEC_V02/03/04 headers"),
-    ("universal-cognitive-bus", "UniversalCognitiveBus.lean: ¬¬ sheafification idempotent on 32 masks, SO(3) Casimir norm invariance, orthogonal inner-product invariance, 16x bulk ratio"),
+    ("universal-cognitive-bus", "UniversalCognitiveBus.lean: ¬¬ sheafification idempotent on 32 masks, SO(3) Casimir norm invariance, orthogonal inner-product invariance, rotation identity/scale laws, 16x bulk ratio"),
     ("exo-neuralese", "ExoNeuralese.lean: 2-of-3 erasure recovery, parity single-bit detection, OTP involution, 4-node quorum intersection, causal cone transitivity, latency monotonicity, 64B frame") ]
 
 def main : IO Unit := do
