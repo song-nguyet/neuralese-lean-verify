@@ -83,4 +83,33 @@ magic(4) + version(1) + flags(1) + src(4) + dst(4) + epoch(8) +
 payload(24) + parity(6) + tag(12) = 64. -/
 theorem exo_frame_size : 4 + 1 + 1 + 4 + 4 + 8 + 24 + 6 + 12 = 64 := by decide
 
+
+def popcountN (n : Nat) (x : Nat) : Nat :=
+  (List.range n).foldl (fun acc i => acc + ((x / 2^i) % 2)) 0
+
+/-- Any two quorums of at least 5 out of 7 nodes (f=2 Byzantine tolerance)
+intersect. -/
+theorem quorum_intersection_7 :
+    (List.range 128).all (fun a => (List.range 128).all (fun b =>
+      !(popcountN 7 a >= 5 && popcountN 7 b >= 5) || Nat.land a b != 0)) = true := by
+  decide +kernel
+
+def parity8 (x : Nat) : Nat := popcountN 8 x % 2
+
+/-- Any single-bit flip in an 8-bit word changes its parity. -/
+theorem parity8_detects_single_flip :
+    (List.range 256).all (fun x => (List.range 8).all (fun b =>
+      parity8 (Nat.xor x (2^b)) != parity8 x)) = true := by
+  decide +kernel
+
+def maj3 (a b c : Nat) : Nat := if a + b + c >= 2 then 1 else 0
+
+/-- Majority-of-3 recovers either bit when any pair agrees. -/
+theorem majority_agrees_with_any_pair :
+    (List.range 2).all (fun a => (List.range 2).all (fun b => (List.range 2).all (fun c =>
+      (!(a == b) || maj3 a b c == a) &&
+      (!(a == c) || maj3 a b c == a) &&
+      (!(b == c) || maj3 a b c == b)))) = true := by
+  decide +kernel
+
 end Neuralese.Exo
