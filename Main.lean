@@ -10,7 +10,7 @@ Every theorem imported here is checked by Lean's kernel during `lake build`.
 def entries : List (String × String) :=
   [ ("neuralese-stego-sspj", "SSPJ.lean: projector idempotence, Pythagoras, all-hop principal invariance, tail annihilation"),
     ("axiom-latentshark", "AxiomShark.lean: ProofForge ε/Π/congruence + all-n-hop SSPJ certificates"),
-    ("holoneuralese", "HoloNeuralese.lean: C4 convolution and exact unbinding; arbitrary-length rational list shifts are invertible, isometric, injective and agree with C4 shifts; rational rotations with inner-product, identity, determinant and scale laws"),
+    ("holoneuralese", "HoloNeuralese.lean: C4 convolution and exact unbinding; arbitrary-length rational list shifts are invertible, isometric, injective and agree with C4 shifts; rational rotations with inner-product, identity, determinant and scale laws; convolution zero/bilinear and norm nonneg"),
     ("category-topos-neuralese", "CategoryTopos.lean: 9 sieves, 729/729 Heyting adjunction, 7 EM failures, Glivenko, sieve closure under meet/join/imp/neg/j, Lawvere–Tierney"),
     ("sheaf-neuralese", "SheafCohomology.lean: δ₁∘δ₀=0, H⁰=constants, Hodge orthogonality, frustrated holonomy"),
     ("yang-mills-rg-neuralese", "YangMillsRG.lean: SO(3) rotation orthogonality, cyclic trace, plaquette gauge invariance, RG charge conservation"),
