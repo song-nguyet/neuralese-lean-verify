@@ -84,3 +84,8 @@ example : ridgeCorrSq predictor ridgeTarget 1 ≤
 example {n : Nat} (u v : Fin n → Rat) {lambda : Rat} (h : 0 ≤ lambda) :
     ridgeCorrSq u v lambda ≤ corrSq (dotFin u v) (dotFin u u) (dotFin v v) :=
   ridge_corr_sq_le_corr_sq_fin u v h
+example {n : Nat} (v : Fin n → Rat) : dotFin (fun _ => 0) v = 0 := dotFin_zero_left v
+example {n : Nat} (u : Fin n → Rat) : dotFin u (fun _ => 0) = 0 := dotFin_zero_right u
+example {n : Nat} (u v : Fin n → Rat) (lambda : Rat) :
+    ridgeCorrSq (fun i => -u i) (fun i => -v i) lambda = ridgeCorrSq u v lambda :=
+  ridge_corr_sq_neg_both u v lambda
