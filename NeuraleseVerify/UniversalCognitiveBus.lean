@@ -118,4 +118,23 @@ theorem so3_two_angle_scale (ca sa cb sb t x y z : Rat) :
        t * (rotSO3 ca sa cb sb x y z).2.2) := by
   simp [rotSO3, Holo.rot]; grind
 
+theorem rotVec_zero (c s : Rat) : rotVec c s 0 0 0 = (0, 0, 0) := by
+  simp [rotVec] <;> grind
+
+theorem so3_two_angle_zero (ca sa cb sb : Rat) :
+    rotSO3 ca sa cb sb 0 0 0 = (0, 0, 0) := by
+  simp [rotSO3, Holo.rot] <;> grind
+
+theorem rotVec_neg (c s x y z : Rat) :
+    rotVec c s (-x) (-y) (-z) =
+      (-(rotVec c s x y z).1, -(rotVec c s x y z).2.1, -(rotVec c s x y z).2.2) := by
+  simp [rotVec] <;> grind
+
+theorem so3_two_angle_neg (ca sa cb sb x y z : Rat) :
+    rotSO3 ca sa cb sb (-x) (-y) (-z) =
+      (-(rotSO3 ca sa cb sb x y z).1,
+       -(rotSO3 ca sa cb sb x y z).2.1,
+       -(rotSO3 ca sa cb sb x y z).2.2) := by
+  simp [rotSO3, Holo.rot] <;> grind
+
 end Neuralese.UCB
